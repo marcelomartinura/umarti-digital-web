@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiencia del colaborador y transformación de la empresa | Umarti Digital</title>
+<meta name="description" content="La experiencia del colaborador también es transformación. Cinco dimensiones a revisar: roles, información, coordinación, participación y aprendizaje.">
+<link rel="canonical" href="https://www.umartidigital.com/hub/experiencia-del-colaborador/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Umarti Digital">
+<meta property="og:locale" content="es_LA">
+<meta property="og:title" content="Una transformación también se mide en cómo se siente trabajar en una empresa">
+<meta property="og:description" content="La experiencia del colaborador también es transformación. Cinco dimensiones a revisar: roles, información, coordinación, participación y aprendizaje.">
+<meta property="og:url" content="https://www.umartidigital.com/hub/experiencia-del-colaborador/">
+<meta property="og:image" content="https://www.umartidigital.com/assets/img/umarti-logo.png">
+<meta name="theme-color" content="#0B1E2F">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/styles.css?v=202611301707">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Una transformación también se mide en cómo se siente trabajar en una empresa", "description": "La experiencia del colaborador también es transformación. Cinco dimensiones a revisar: roles, información, coordinación, participación y aprendizaje.", "image": "https://www.umartidigital.com/assets/img/hub/experiencia-del-colaborador.jpg", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "inLanguage": "es", "articleSection": "Gestión y Operaciones", "mainEntityOfPage": "https://www.umartidigital.com/hub/experiencia-del-colaborador/", "author": {"@type": "Person", "name": "Marcelo", "url": "https://www.umartidigital.com/sobre-umarti/"}, "publisher": {"@id": "https://www.umartidigital.com/#organizacion", "@type": "Organization", "name": "Umarti Digital", "logo": {"@type": "ImageObject", "url": "https://www.umartidigital.com/assets/img/umarti-logo.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.umartidigital.com/"}, {"@type": "ListItem", "position": 2, "name": "Hub", "item": "https://www.umartidigital.com/hub/"}, {"@type": "ListItem", "position": 3, "name": "Una transformación también se mide en cómo se siente trabajar en una empresa", "item": "https://www.umartidigital.com/hub/experiencia-del-colaborador/"}]}</script>
+<script>
+(function () {
+  var host = location.hostname;
+  if (host !== 'umartidigital.com' && host !== 'www.umartidigital.com') {
+    // Sitio temporal u otro dominio: no indexar y no medir.
+    var m = document.createElement('meta');
+    m.name = 'robots'; m.content = 'noindex, nofollow';
+    document.head.appendChild(m);
+    return;
+  }
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-MS7PXD6NQR';
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date());
+
+  // Envío exitoso de un formulario: contact.php vuelve con ?enviado=1&lead=1&lo=<origen>&li=<interes>&lp=<ruta>.
+  // Se limpian esos parámetros de la URL antes del config, para que no queden en la page_view.
+  var q = new URLSearchParams(location.search), lead = null;
+  if (q.get('enviado') === '1' && q.get('lead') === '1') {
+    lead = {
+      origen: q.get('lo') || '',
+      interes: q.get('li') || '',
+      page_location: location.origin + (q.get('lp') || location.pathname)
+    };
+    ['lead', 'lo', 'li', 'lp'].forEach(function (k) { q.delete(k); });
+    var rest = q.toString();
+    history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+  }
+  gtag('config', 'G-MS7PXD6NQR');
+  if (lead) gtag('event', 'generate_lead', lead);
+
+  // Clics en enlaces de correo, actuales y futuros (un solo listener delegado).
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="mailto:"]') : null;
+    if (!a) return;
+    var zona = a.closest('footer') ? 'pie' : a.closest('header') ? 'encabezado' : '';
+    if (!zona) {
+      var sec = a.closest('section, aside, article');
+      var h = sec ? sec.querySelector('h1, h2, h3') : null;
+      zona = (sec && sec.id) || (h ? h.textContent.trim() : '') || location.pathname;
+    }
+    var texto = (a.textContent || '').trim().slice(0, 60);
+    gtag('event', 'clic_correo', {
+      link_url: a.getAttribute('href').split('?')[0],
+      ubicacion: (zona + (texto ? ' | ' + texto : '')).slice(0, 100)
+    });
+  }, true);
+})();
+</script>
+</head>
+<body class="page-post">
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a href="/" class="topbar__logo" aria-label="Umarti Digital, inicio">
+      <img src="/assets/img/umarti-logo-blanco.webp" alt="Umarti Digital" width="160" height="47">
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <ul class="nav__list">
+        <li class="nav__item nav__item--sub">
+          <a href="/#evolucion-digital">Evolución Digital</a>
+          <ul class="nav__sub">
+            <li><a href="/#evolucion-digital">Qué es</a></li>
+            <li><a href="/#metodo">En qué consiste</a></li>
+            <li><a href="/#acciones">Qué acciones implemento</a></li>
+            <li><a href="/#beneficios">Beneficios</a></li>
+          </ul>
+        </li>
+        <li class="nav__item nav__item--sub">
+          <a href="/soluciones/">Soluciones</a>
+          <ul class="nav__sub">
+            <li><a href="/soluciones/">Ecosistema de soluciones</a></li>
+            <li><a href="/presencia-digital/">Presencia y diseño digital</a></li>
+            <li><a href="/servicios/generacion-demanda-agente-ia/">Generación de demanda y agente IA</a></li>
+            <li><a href="/servicios/automatizacion-ia/">Automatización e IA</a></li>
+            <li><a href="/servicios/gestion-digital-ventas/">Gestión digital de ventas</a></li>
+            <li><a href="/servicios/desarrollo-nuevos-productos/">Desarrollo de nuevos productos</a></li>
+            <li><a href="/servicios/software-factory-staffing/">Software Factory y Staffing</a></li>
+          </ul>
+        </li>
+        <li class="nav__item nav__item--sub">
+          <a href="/#para-quien">Para quién</a>
+          <ul class="nav__sub">
+            <li><a href="/industrias/automotriz/">Automotriz y movilidad</a></li>
+            <li><a href="/profesionales/">Profesionales y estudios</a></li>
+            <li><a href="/industrias/#inmobiliarias">Inmobiliarias</a></li>
+            <li><a href="/soluciones/">Pymes y empresas de servicios</a></li>
+            <li><a href="/expansion-latam/">Expansión en Latinoamérica</a></li>
+          </ul>
+        </li>
+        <li class="nav__item"><a href="/hub/" aria-current="page">Hub</a></li>
+        <li class="nav__item"><a href="/sobre-umarti/">Sobre Umarti</a></li>
+      </ul>
+      <a href="/contacto/" class="btn btn--small">Agendar una llamada</a>
+      <details class="menu">
+        <summary aria-label="Abrir menú"><span></span><span></span><span></span></summary>
+        <div class="menu__panel">
+          <p class="menu__title">Evolución Digital</p>
+          <a href="/#evolucion-digital">Qué es</a>
+          <a href="/#metodo">En qué consiste</a>
+          <a href="/#acciones">Qué acciones implemento</a>
+          <a href="/#beneficios">Beneficios</a>
+          <p class="menu__title">Soluciones</p>
+          <a href="/soluciones/">Ecosistema de soluciones</a>
+          <a href="/presencia-digital/">Presencia y diseño digital</a>
+          <a href="/servicios/generacion-demanda-agente-ia/">Generación de demanda y agente IA</a>
+        <a href="/servicios/automatizacion-ia/">Automatización e IA</a>
+          <a href="/servicios/gestion-digital-ventas/">Gestión digital de ventas</a>
+          <a href="/servicios/desarrollo-nuevos-productos/">Desarrollo de nuevos productos</a>
+          <a href="/servicios/software-factory-staffing/">Software Factory y Staffing</a>
+          <p class="menu__title">Para quién</p>
+          <a href="/industrias/automotriz/">Automotriz y movilidad</a>
+          <a href="/profesionales/">Profesionales y estudios</a>
+          <a href="/industrias/#inmobiliarias">Inmobiliarias</a>
+          <a href="/soluciones/">Pymes y empresas de servicios</a>
+          <a href="/expansion-latam/">Expansión en Latinoamérica</a>
+          <p class="menu__title">Umarti</p>
+          <a href="/hub/">Hub</a>
+          <a href="/sobre-umarti/">Sobre Umarti</a>
+          <a href="/contacto/">Contacto</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <article class="post">
+    <header class="post-head">
+      <div class="wrap wrap--post">
+        <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a> <span class="crumbs__sep" aria-hidden="true">/</span> <a href="/hub/">Hub</a></nav>
+        <p class="eyebrow">Gestión y Operaciones</p>
+        <h1>Una transformación también se mide en cómo se siente trabajar en una empresa</h1>
+        <p class="post-head__meta">Por <a href="/sobre-umarti/">Marcelo</a> · <time datetime="2026-11-30">30 de noviembre de 2026</time> · 4 min de lectura</p>
+      </div>
+    </header>
+    <figure class="post-cover">
+      <picture><source srcset="/assets/img/hub/experiencia-del-colaborador.webp" type="image/webp"><img src="/assets/img/hub/experiencia-del-colaborador.jpg" alt="Equipo de cuatro personas conversando y sonriendo alrededor de una laptop en una oficina" width="1600" height="368" fetchpriority="high"></picture>
+    </figure>
+    <div class="wrap wrap--post">
+      <div class="post-body">
+        <p class="post-intro">La evolución de una organización no depende solamente de la incorporación de nuevas tecnologías o del rediseño de sus procesos.</p>
+<p>También requiere comprender cómo trabajan las personas y qué condiciones necesitan para desarrollar sus responsabilidades. Una empresa puede tener el mejor sistema y un proceso bien documentado, pero si el día a día de su equipo sigue siendo confuso, la transformación se queda a mitad de camino.</p>
+
+<h2>El costo invisible de un trabajo difícil</h2>
+<p>Cuando los colaboradores deben resolver constantemente problemas de coordinación, buscar información dispersa o compensar procesos poco claros, la organización pierde oportunidades de mejorar. Ese esfuerzo rara vez aparece en un reporte, pero se nota en las demoras, en los errores, en el desgaste del equipo y, tarde o temprano, en la atención al cliente.</p>
+<p>Por eso la experiencia del colaborador no es un tema aparte de la experiencia del cliente. Son dos caras de lo mismo: un equipo que trabaja con claridad atiende mejor.</p>
+
+<h2>Señales de que la experiencia del equipo necesita atención</h2>
+<p>No hace falta una encuesta compleja para detectarlas. Suelen aparecer en el día a día:</p>
+<ul>
+  <li><strong>Las mismas preguntas se repiten todos los días</strong>: quién tiene un dato, en qué estado está un pedido, a quién le toca responder.</li>
+  <li><strong>Los problemas se resuelven "a pulmón"</strong>, gracias a la buena voluntad de algunas personas y no a un proceso que funcione.</li>
+  <li><strong>Las áreas se pasan el trabajo sin contexto</strong> y el cliente termina repitiendo su historia.</li>
+  <li><strong>Los cambios llegan sin explicación</strong> y el equipo se entera cuando ya están en marcha.</li>
+</ul>
+<p>Por eso, una transformación debería considerar cinco dimensiones.</p>
+
+<h2>Claridad de roles y responsabilidades</h2>
+<p>Cada persona necesita saber qué le corresponde, hasta dónde decide y a quién recurrir cuando algo se sale de lo habitual. Cuando eso no está claro, las tareas quedan en tierra de nadie o se hacen dos veces.</p>
+<p>En un equipo comercial, por ejemplo, conviene definir quién responde la primera consulta, quién hace el seguimiento y en qué momento interviene un supervisor. En posventa, quién informa al cliente sobre el estado de su vehículo y quién autoriza un trabajo adicional.</p>
+
+<h2>Disponibilidad de información</h2>
+<p>Buena parte del tiempo de un equipo se va en buscar, pedir y confirmar datos. Cuando la información del cliente, del inventario o del servicio está repartida entre sistemas, planillas y conversaciones de WhatsApp, cada tarea simple se vuelve más larga.</p>
+<p>Tener la información en un solo lugar, actualizada y accesible para quien la necesita, es una de las mejoras que más alivia el trabajo diario. También es una de las condiciones para que la tecnología rinda, como planteaba en <a href="/hub/personas-transformacion-digital/">la transformación también se nota en cómo trabaja la gente</a>.</p>
+
+<h2>Coordinación entre áreas</h2>
+<p>Muchos de los problemas que vive un cliente nacen en el paso de un área a otra: de ventas a administración, de administración a entregas, de recepción al taller. Si ese traspaso depende de mensajes sueltos o de la memoria de alguien, algo se pierde en el camino.</p>
+<p>Acordar qué información se entrega en cada traspaso, en qué formato y en qué plazo reduce fricciones entre equipos y evita que el cliente perciba una empresa desordenada.</p>
+
+<h2>Participación de los equipos</h2>
+<p>Las personas que hacen el trabajo todos los días son las que mejor conocen dónde se traba. Incluirlas en el diagnóstico y en el diseño de los cambios mejora las soluciones y facilita la adopción, porque nadie defiende mejor un proceso que quien ayudó a construirlo.</p>
+<p>Puede ser tan simple como reunir a asesores comerciales y de servicio para mapear juntos un proceso, antes de decidir qué cambiar. Es el punto de partida de un análisis <a href="/hub/as-is-to-be-procesos-comerciales/">AS IS y TO BE</a>.</p>
+
+<h2>Oportunidades de aprendizaje</h2>
+<p>Una herramienta nueva sin capacitación genera frustración. Pero el aprendizaje no se limita a explicar un sistema: también incluye entender por qué cambia un proceso, compartir buenas prácticas entre colegas y tener espacio para hacer preguntas.</p>
+<p>Los equipos que aprenden de forma continua se adaptan mejor a los cambios y proponen mejoras por su cuenta.</p>
+
+<h2>Preguntas para revisar en tu empresa</h2>
+<ul>
+  <li>¿Cada persona del equipo sabe con claridad qué le toca y hasta dónde decide?</li>
+  <li>¿Cuánto tiempo se dedica a buscar información en lugar de usarla?</li>
+  <li>¿Qué traspasos entre áreas generan más reclamos o demoras?</li>
+  <li>¿El equipo participó en el diseño de los últimos cambios?</li>
+  <li>¿Hay espacios para aprender y compartir lo que funciona?</li>
+</ul>
+
+<h2>Transformar también es mejorar el trabajo</h2>
+<p>Comprender estas dimensiones permite diseñar cambios que respondan tanto a las necesidades del negocio como a las de las personas.</p>
+<p class="pull">Transformar una organización también significa mejorar la experiencia de quienes la hacen posible.</p>
+
+      </div>
+
+      <aside class="post-offer">
+        <div>
+          <p class="eyebrow">Pymes y empresas de servicios</p>
+          <h2>¿Qué procesos te están costando tiempo y margen?</h2>
+          <p>Reviso procesos, sistemas y canales de tu empresa y te entrego un informe con hallazgos, el mapa de tus procesos y las oportunidades priorizadas.</p>
+        </div>
+        <a href="/diagnostico/digitalizacion/" class="btn">Diagnóstico de digitalización</a>
+      </aside>
+
+
+      <div class="post-author">
+        <picture><source srcset="/assets/img/marcelo.webp" type="image/webp"><img src="/assets/img/marcelo.jpg" alt="" width="72" height="72"></picture>
+        <div>
+          <p class="post-author__name">Marcelo</p>
+          <p>Consultor en evolución digital. Ayudo a empresas a ordenar sus procesos, automatizar con inteligencia artificial e integrar su tecnología para vender y atender mejor.</p>
+        </div>
+      </div>
+
+      <nav class="related post-related" aria-label="Relacionado">
+        <p class="related__title">Relacionado</p>
+        <a href="/servicios/evolucion-digital/">Método Evolución Digital</a>
+        <a href="/hub/personas-transformacion-digital/">La transformación también se nota en cómo trabaja la gente</a>
+        <a href="/hub/futuro-del-trabajo-se-disena/">El futuro del trabajo también se diseña</a>
+        <a href="/hub/">Más notas del Hub</a>
+      </nav>
+    </div>
+  </article>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img src="/assets/img/umarti-logo-blanco.webp" alt="Umarti Digital" width="140" height="41" loading="lazy">
+        <p>Ordeno procesos, automatizo con inteligencia artificial y conecto la tecnología de empresas de distintas industrias. Para que tu equipo venda más y atienda mejor, sin sumar carga operativa.</p>
+        <a class="footer__sub" href="/profesionales/" aria-label="Umarti Digital Profesionales">
+          <picture><source srcset="/assets/img/umarti-profesionales-dark.webp" type="image/webp"><img src="/assets/img/umarti-profesionales-dark.png" alt="Umarti Digital Profesionales" width="180" height="61" loading="lazy"></picture>
+        </a>
+        <div class="footer__social">
+          <a href="https://www.linkedin.com/company/umarti-digital/" target="_blank" rel="noopener" aria-label="Umarti Digital en LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+          <a href="https://www.facebook.com/umartidigital/" target="_blank" rel="noopener" aria-label="Umarti Digital en Facebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg></a>
+          <a href="https://www.instagram.com/umartidigital/" target="_blank" rel="noopener" aria-label="Umarti Digital en Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <p class="footer__title">Servicios</p>
+        <a href="/#evolucion-digital">Evolución Digital</a>
+        <a href="/soluciones/">Ecosistema de soluciones</a>
+        <a href="/presencia-digital/">Presencia y diseño digital</a>
+        <a href="/profesionales/">Umarti Profesionales</a>
+        <a href="/expansion-latam/">Expansión en Latinoamérica</a>
+        <p class="footer__title footer__title--next">Para quién</p>
+        <a href="/diagnostico/">Por dónde empezar</a>
+        <a href="/industrias/automotriz/">Automotriz y movilidad</a>
+        <a href="/industrias/">Todas las industrias</a>
+      </div>
+      <div>
+        <p class="footer__title">Soluciones</p>
+        <a href="/servicios/generacion-demanda-agente-ia/">Generación de demanda y agente IA</a>
+        <a href="/servicios/automatizacion-ia/">Automatización e IA</a>
+        <a href="/servicios/gestion-digital-ventas/">Gestión digital de ventas</a>
+        <a href="/servicios/desarrollo-nuevos-productos/">Nuevos productos</a>
+        <a href="/servicios/software-factory-staffing/">Software Factory y Staffing</a>
+      </div>
+      <div>
+        <p class="footer__title">Ubicación</p>
+        <p>Querétaro, MÉXICO</p>
+        <p>Ciudad de Buenos Aires, ARGENTINA</p>
+        <a href="mailto:hola@umartidigital.com">hola@umartidigital.com</a>
+        <a href="https://wa.me/524425307129?text=Hola%2C%20quiero%20conversar%20sobre%20la%20consultor%C3%ADa%20de%20Umarti%20Digital." target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 Umarti Digital</p>
+      <a href="/privacidad/">Términos y privacidad</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
