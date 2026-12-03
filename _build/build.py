@@ -55,6 +55,12 @@ PAGES = [
          h1="Evolución Digital: plan integral de transformación digital",
          lead="Diseño e implemento procesos digitales que mejoran la eficiencia, ordenan la operación y hacen crecer el negocio, con una hoja de ruta clara de qué hacer primero.",
          crumb="Evolución Digital"),
+    dict(path="/servicios/tecnologia-digital/", file="tecnologia-digital.html", nav="servicios", parent="servicios",
+         title="Tecnología & Digital: sitio web, contenido, marketplaces, automatización y canal digital | Umarti Digital",
+         description="Plan Tecnología & Digital de Umarti Digital: estrategia digital y web, contenido, gestión de marketplaces, implementación tecnológica y automatización, y gestión del canal digital para empresas de movilidad, inmobiliarias y otras industrias.",
+         h1="Tecnología & Digital",
+         lead="Sitio web, contenido, marketplaces, automatización y gestión del canal digital, para que lo digital genere oportunidades y la operación funcione con menos tareas manuales.",
+         crumb="Tecnología & Digital"),
     dict(path="/industrias/", file="industrias.html", nav="industrias",
          title="Industrias: automotriz y movilidad, inmobiliarias, profesionales y empresas de servicios | Umarti Digital",
          description="Consultoría de evolución digital para la industria automotriz y la movilidad, inmobiliarias, profesionales y estudios, pymes y empresas de servicios.",
@@ -189,15 +195,15 @@ CTA_TEMA = {
 }
 SERVICIO_TEMA = {
     "Customer Journey y Ventas": ("/servicios/#nuevos-negocios", "Plan Nuevos negocios"),
-    "Tecnología e IA": ("/servicios/#tecnologia", "Plan Tecnología & Digital"),
+    "Tecnología e IA": ("/servicios/tecnologia-digital/", "Plan Tecnología & Digital"),
     "Gestión y Operaciones": ("/servicios/#diagnostico", "Plan Diagnóstico y optimización de procesos"),
-    "Marketing y Contenido": ("/servicios/#tecnologia", "Plan Tecnología & Digital"),
+    "Marketing y Contenido": ("/servicios/tecnologia-digital/", "Plan Tecnología & Digital"),
 }
 
 # Páginas de servicio anteriores, unificadas en los planes (también redirigen 301 en .htaccess).
 SERVICIOS_VIEJOS = {
-    "/servicios/automatizacion-ia/": ("/servicios/#tecnologia", "Plan Tecnología & Digital"),
-    "/servicios/gestion-digital-ventas/": ("/servicios/#tecnologia", "Plan Tecnología & Digital"),
+    "/servicios/automatizacion-ia/": ("/servicios/tecnologia-digital/", "Plan Tecnología & Digital"),
+    "/servicios/gestion-digital-ventas/": ("/servicios/tecnologia-digital/", "Plan Tecnología & Digital"),
     "/servicios/generacion-demanda-agente-ia/": ("/soluciones/", "Ecosistema de partners"),
     "/servicios/desarrollo-nuevos-productos/": ("/servicios/#nuevos-negocios", "Plan Nuevos negocios"),
     "/servicios/software-factory-staffing/": ("/soluciones/", "Ecosistema de partners"),

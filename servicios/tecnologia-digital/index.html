@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tecnología &amp; Digital: sitio web, contenido, marketplaces, automatización y canal digital | Umarti Digital</title>
+<meta name="description" content="Plan Tecnología &amp; Digital de Umarti Digital: estrategia digital y web, contenido, gestión de marketplaces, implementación tecnológica y automatización, y gestión del canal digital para empresas de movilidad, inmobiliarias y otras industrias.">
+<link rel="canonical" href="https://www.umartidigital.com/servicios/tecnologia-digital/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Umarti Digital">
+<meta property="og:locale" content="es_LA">
+<meta property="og:title" content="Tecnología &amp; Digital: sitio web, contenido, marketplaces, automatización y canal digital | Umarti Digital">
+<meta property="og:description" content="Plan Tecnología &amp; Digital de Umarti Digital: estrategia digital y web, contenido, gestión de marketplaces, implementación tecnológica y automatización, y gestión del canal digital para empresas de movilidad, inmobiliarias y otras industrias.">
+<meta property="og:url" content="https://www.umartidigital.com/servicios/tecnologia-digital/">
+<meta property="og:image" content="https://www.umartidigital.com/assets/img/umarti-logo.png">
+<meta name="theme-color" content="#0B1E2F">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/styles.css?v=202612031344">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.umartidigital.com/"}, {"@type": "ListItem", "position": 2, "name": "Servicios y planes", "item": "https://www.umartidigital.com/servicios/"}, {"@type": "ListItem", "position": 3, "name": "Tecnología & Digital", "item": "https://www.umartidigital.com/servicios/tecnologia-digital/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Tecnología & Digital", "description": "Plan Tecnología & Digital de Umarti Digital: estrategia digital y web, contenido, gestión de marketplaces, implementación tecnológica y automatización, y gestión del canal digital para empresas de movilidad, inmobiliarias y otras industrias.", "url": "https://www.umartidigital.com/servicios/tecnologia-digital/", "serviceType": "Tecnología & Digital", "provider": {"@id": "https://www.umartidigital.com/#organizacion"}, "areaServed": ["MX", "AR", "Latinoamérica", "ES"], "audience": {"@type": "BusinessAudience", "audienceType": "Empresas automotrices, de movilidad e inmobiliarias"}}</script>
+<script>
+(function () {
+  var host = location.hostname;
+  if (host !== 'umartidigital.com' && host !== 'www.umartidigital.com') {
+    // Sitio temporal u otro dominio: no indexar y no medir.
+    var m = document.createElement('meta');
+    m.name = 'robots'; m.content = 'noindex, nofollow';
+    document.head.appendChild(m);
+    return;
+  }
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-MS7PXD6NQR';
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date());
+
+  // Envío exitoso de un formulario: contact.php vuelve con ?enviado=1&lead=1&lo=<origen>&li=<interes>&lp=<ruta>.
+  // Se limpian esos parámetros de la URL antes del config, para que no queden en la page_view.
+  var q = new URLSearchParams(location.search), lead = null;
+  if (q.get('enviado') === '1' && q.get('lead') === '1') {
+    lead = {
+      origen: q.get('lo') || '',
+      interes: q.get('li') || '',
+      page_location: location.origin + (q.get('lp') || location.pathname)
+    };
+    ['lead', 'lo', 'li', 'lp'].forEach(function (k) { q.delete(k); });
+    var rest = q.toString();
+    history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+  }
+  gtag('config', 'G-MS7PXD6NQR');
+  if (lead) gtag('event', 'generate_lead', lead);
+
+  // Clics en enlaces de correo, actuales y futuros (un solo listener delegado).
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="mailto:"]') : null;
+    if (!a) return;
+    var zona = a.closest('footer') ? 'pie' : a.closest('header') ? 'encabezado' : '';
+    if (!zona) {
+      var sec = a.closest('section, aside, article');
+      var h = sec ? sec.querySelector('h1, h2, h3') : null;
+      zona = (sec && sec.id) || (h ? h.textContent.trim() : '') || location.pathname;
+    }
+    var texto = (a.textContent || '').trim().slice(0, 60);
+    gtag('event', 'clic_correo', {
+      link_url: a.getAttribute('href').split('?')[0],
+      ubicacion: (zona + (texto ? ' | ' + texto : '')).slice(0, 100)
+    });
+  }, true);
+})();
+</script>
+</head>
+<body class="page-inner">
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a href="/" class="topbar__logo" aria-label="Umarti Digital, inicio">
+      <img src="/assets/img/umarti-logo-blanco.webp" alt="Umarti Digital" width="160" height="47">
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <ul class="nav__list">
+        <li class="nav__item nav__item--sub">
+          <a href="/#evolucion-digital">Evolución Digital</a>
+          <ul class="nav__sub">
+            <li><a href="/#evolucion-digital">Qué es</a></li>
+            <li><a href="/#metodo">En qué consiste</a></li>
+            <li><a href="/#acciones">Qué acciones implemento</a></li>
+            <li><a href="/#beneficios">Beneficios</a></li>
+            <li><a href="/servicios/">Planes</a></li>
+          </ul>
+        </li>
+        <li class="nav__item nav__item--sub">
+          <a href="/servicios/" aria-current="page">Servicios</a>
+          <ul class="nav__sub">
+            <li><a href="/servicios/tecnologia-digital/">Tecnología &amp; Digital</a></li>
+            <li><a href="/servicios/#nuevos-negocios">Nuevos negocios</a></li>
+            <li><a href="/servicios/#diagnostico">Diagnóstico y optimización de procesos</a></li>
+            <li><a href="/servicios/evolucion-digital/">Evolución Digital (integral)</a></li>
+            <li><a href="/soluciones/">Ecosistema de partners</a></li>
+            <li><a href="/presencia-digital/">Presencia y diseño digital</a></li>
+          </ul>
+        </li>
+        <li class="nav__item nav__item--sub">
+          <a href="/#para-quien">Para quién</a>
+          <ul class="nav__sub">
+            <li><a href="/industrias/automotriz/">Automotriz y movilidad</a></li>
+            <li><a href="/profesionales/">Profesionales y estudios</a></li>
+            <li><a href="/industrias/#inmobiliarias">Inmobiliarias</a></li>
+            <li><a href="/soluciones/">Pymes y empresas de servicios</a></li>
+            <li><a href="/expansion-latam/">Startups y expansión LATAM</a></li>
+          </ul>
+        </li>
+        <li class="nav__item"><a href="/hub/">Hub</a></li>
+        <li class="nav__item"><a href="/sobre-umarti/">Sobre Umarti</a></li>
+      </ul>
+      <a href="/contacto/" class="btn btn--small">Agendar una llamada</a>
+      <details class="menu">
+        <summary aria-label="Abrir menú"><span></span><span></span><span></span></summary>
+        <div class="menu__panel">
+          <p class="menu__title">Evolución Digital</p>
+          <a href="/#evolucion-digital">Qué es</a>
+          <a href="/#metodo">En qué consiste</a>
+          <a href="/#acciones">Qué acciones implemento</a>
+          <a href="/#beneficios">Beneficios</a>
+          <a href="/servicios/">Planes</a>
+          <p class="menu__title">Servicios</p>
+          <a href="/servicios/tecnologia-digital/">Tecnología &amp; Digital</a>
+          <a href="/servicios/#nuevos-negocios">Nuevos negocios</a>
+          <a href="/servicios/#diagnostico">Diagnóstico y optimización de procesos</a>
+          <a href="/servicios/evolucion-digital/">Evolución Digital (integral)</a>
+          <a href="/soluciones/">Ecosistema de partners</a>
+          <a href="/presencia-digital/">Presencia y diseño digital</a>
+          <p class="menu__title">Para quién</p>
+          <a href="/industrias/automotriz/">Automotriz y movilidad</a>
+          <a href="/profesionales/">Profesionales y estudios</a>
+          <a href="/industrias/#inmobiliarias">Inmobiliarias</a>
+          <a href="/soluciones/">Pymes y empresas de servicios</a>
+          <a href="/expansion-latam/">Startups y expansión LATAM</a>
+          <p class="menu__title">Umarti</p>
+          <a href="/hub/">Hub</a>
+          <a href="/sobre-umarti/">Sobre Umarti</a>
+          <a href="/contacto/">Contacto</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a> <span class="crumbs__sep" aria-hidden="true">/</span> <a href="/servicios/">Servicios y planes</a> <span class="crumbs__sep" aria-hidden="true">/</span> <span aria-current="page">Tecnología &amp; Digital</span></nav>
+      <h1>Tecnología &amp; Digital</h1>
+      <p class="page-head__lead">Sitio web, contenido, marketplaces, automatización y gestión del canal digital, para que lo digital genere oportunidades y la operación funcione con menos tareas manuales.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap td-intro">
+      <div>
+        <p class="eyebrow eyebrow--dark">Plan 1</p>
+        <h2>Tres frentes, un mismo objetivo: que lo digital venda</h2>
+        <p class="section__lead">Ordeno tu presencia digital, implemento la tecnología que te hace falta y gestiono el canal para que genere oportunidades medibles. Puedes contratar el plan completo o empezar por un frente.</p>
+        <nav class="td-index" aria-label="En esta página">
+          <a href="#estrategias">1. Estrategias digitales y web</a>
+          <a href="#implementacion">2. Implementación tecnológica y automatización</a>
+          <a href="#canal">3. Gestión del canal digital</a>
+        </nav>
+      </div>
+      <aside class="td-price">
+        <p class="plan-card__price"><span>Precio desde</span> Muy pronto</p>
+        <a class="btn" href="/contacto/">Agendar una llamada</a>
+        <a class="link link--dark" href="/servicios/">Ver los cuatro planes</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--mist" id="estrategias">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--dark">1 · Estrategias digitales y web</p>
+      <h2>Tu sitio, tu contenido y tus marketplaces, trabajando juntos</h2>
+      <div class="td-cols3">
+        <article class="td-card">
+          <h3>Sitio web</h3>
+          <ul class="td-list">
+            <li><strong>Análisis del sitio actual.</strong> Evalúo el rendimiento, la experiencia de usuario y las oportunidades de mejora.</li>
+            <li><strong>Journey y puntos de contacto.</strong> Diseño el recorrido del cliente y los puntos de contacto digitales y físicos.</li>
+            <li><strong>Mapa de plataformas.</strong> Identifico e integro las plataformas clave de tu ecosistema digital.</li>
+            <li><strong>Unificación y estructura ideal.</strong> Defino y unifico la estructura ideal de tu sitio web.</li>
+            <li><strong>Diseño del sitio web con IA.</strong> Un sitio moderno, estratégico y pensado para convertir.</li>
+          </ul>
+        </article>
+        <article class="td-card">
+          <h3>Contenido</h3>
+          <ul class="td-list">
+            <li><strong>Contenido digital.</strong> Contenido relevante y atractivo para tus canales digitales.</li>
+            <li><strong>Notas editoriales.</strong> Artículos que informan, educan y posicionan tu marca.</li>
+            <li><strong>Estructura y planificación.</strong> Organizo y planifico el contenido para mantener consistencia y alcance.</li>
+            <li><strong>Análisis y optimización.</strong> Mido resultados y ajusto para mejorar el rendimiento.</li>
+          </ul>
+        </article>
+        <article class="td-card">
+          <h3>Marketplaces</h3>
+          <p class="td-card__intro">Gestiono tu presencia en los portales y marketplaces de tu industria, para que tu oferta llegue a donde ya están buscando tus clientes.</p>
+          <ol class="td-steps">
+            <li><strong>Gestión administrativa.</strong> Alta de cuentas y contacto con cada marketplace.</li>
+            <li><strong>Publicaciones.</strong> Diseño de publicaciones y carga de tu oferta o inventario.</li>
+            <li><strong>Análisis de resultados y mejoras.</strong> Reportes, optimización y ajuste de la estrategia.</li>
+          </ol>
+        </article>
+      </div>
+      <p class="td-foot"><strong>Estrategia, contenido y tecnología</strong> trabajando juntos: más visibilidad, más clientes y mejores resultados.</p>
+    </div>
+  </section>
+
+  <section class="section section--ink" id="implementacion">
+    <div class="wrap">
+      <p class="eyebrow">2 · Implementación tecnológica y automatización</p>
+      <h2>De la tarea manual a un proceso que funciona solo</h2>
+      <div class="td-cols4">
+        <div class="td-col">
+          <h3>Qué problemas abordo</h3>
+          <ul class="ticks ticks--light">
+            <li>Respuestas lentas o fuera de horario</li>
+            <li>Tareas manuales y repetitivas</li>
+            <li>Información dispersa y sin trazabilidad</li>
+            <li>Falta de seguimiento y de visibilidad del proceso</li>
+          </ul>
+        </div>
+        <div class="td-col">
+          <h3>Qué implemento</h3>
+          <ul class="ticks ticks--light">
+            <li>Automatización de consultas y respuestas</li>
+            <li>Integración de canales y sistemas</li>
+            <li>Captura y actualización de información</li>
+            <li>Recordatorios, citas y seguimiento</li>
+            <li>Soporte operativo, reportes y alertas</li>
+          </ul>
+        </div>
+        <div class="td-col">
+          <h3>Cómo acompaño</h3>
+          <ol class="td-num">
+            <li>Diagnóstico y definición del proceso</li>
+            <li>Diseño de la solución e integración</li>
+            <li>Pruebas y validación</li>
+            <li>Documentación y capacitación del equipo</li>
+            <li>Seguimiento y mejora continua</li>
+          </ol>
+        </div>
+        <div class="td-col">
+          <h3>Resultados esperados</h3>
+          <ul class="ticks ticks--light">
+            <li>Respuestas más rápidas y consistentes</li>
+            <li>Menos tareas manuales y más productividad</li>
+            <li>Más trazabilidad y control de la operación</li>
+            <li>Mejor experiencia del cliente</li>
+            <li>Procesos más simples, eficientes y escalables</li>
+          </ul>
+        </div>
+      </div>
+      <p class="td-enfoque"><strong>Mi enfoque:</strong> identifico oportunidades de automatización, implemento la solución adecuada y acompaño su adopción para que los resultados se sostengan.</p>
+
+      <h3 class="td-sub">Para que la tecnología se use de verdad</h3>
+      <div class="td-adopt">
+        <div><h4>Definición de champions</h4><p>Identifico referentes clave para impulsar el cambio.</p></div>
+        <div><h4>Manuales y documentación</h4><p>Guías claras y prácticas para cada proceso y herramienta.</p></div>
+        <div><h4>Infografías y materiales visuales</h4><p>Recursos simples que facilitan la comprensión y las decisiones.</p></div>
+        <div><h4>Pruebas y validación</h4><p>Pruebo, ajusto y valido las soluciones antes de salir a producción.</p></div>
+        <div><h4>Nuevos procesos</h4><p>Diseño e implemento procesos más eficientes y alineados al negocio.</p></div>
+        <div><h4>Capacitaciones</h4><p>Entreno a los equipos para asegurar la adopción y el uso efectivo.</p></div>
+        <div><h4>Automatización e integraciones</h4><p>Integro sistemas para eliminar tareas manuales.</p></div>
+        <div><h4>Soporte y mejora continua</h4><p>Acompaño y optimizo para maximizar los resultados.</p></div>
+      </div>
+      <ul class="td-results">
+        <li>Adopción efectiva y rápida</li>
+        <li>Procesos más eficientes y automatizados</li>
+        <li>Mejor experiencia para el cliente</li>
+        <li>Menos errores y más control</li>
+        <li>Más productividad y ahorro de costos</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="canal">
+    <div class="wrap">
+      <div class="planes-top">
+        <div>
+          <p class="eyebrow eyebrow--dark">3 · Gestión del canal digital</p>
+          <h2 data-for="mov">Experiencias digitales que conectan, atraen y venden</h2>
+          <h2 data-for="inm" hidden>Soluciones digitales para inmobiliarias</h2>
+          <h2 data-for="gen" hidden>Gestión del canal digital para industrias y servicios</h2>
+          <p class="section__lead" data-for="mov">Diseño, desarrollo y gestión integral del canal digital para generar más oportunidades, una mejor experiencia y resultados medibles.</p>
+          <p class="section__lead" data-for="inm" hidden>Diseño, desarrollo y gestión integral del canal digital para captar más interesados, mejorar la experiencia de los clientes y acelerar la comercialización de propiedades.</p>
+          <p class="section__lead" data-for="gen" hidden>Diseño, implementación y gestión integral del canal digital para atraer, gestionar y fidelizar clientes, optimizar la operación y potenciar el crecimiento.</p>
+        </div>
+        <div class="ind-tabs" role="tablist" aria-label="Elige tu industria">
+          <button type="button" role="tab" aria-selected="true" data-ind="mov">Movilidad</button>
+          <button type="button" role="tab" aria-selected="false" data-ind="inm">Inmobiliarias</button>
+          <button type="button" role="tab" aria-selected="false" data-ind="gen">Otras industrias</button>
+        </div>
+      </div>
+
+      <div class="td-canal">
+        <article class="td-card">
+          <h3 data-for="mov">Rediseño y desarrollo de sitios web con IA</h3>
+          <h3 data-for="inm" hidden>Sitios web inmobiliarios</h3>
+          <h3 data-for="gen" hidden>Rediseño y desarrollo de plataformas digitales</h3>
+          <p class="td-card__intro" data-for="mov">Sitios modernos, centrados en el usuario y pensados para convertir.</p>
+          <p class="td-card__intro" data-for="inm" hidden>Plataformas modernas, atractivas y orientadas a la conversión.</p>
+          <p class="td-card__intro" data-for="gen" hidden>Sitios, portales y experiencias digitales orientadas al negocio y al cliente.</p>
+          <ul class="ticks" data-for="mov">
+            <li>Diagnóstico y definición de objetivos</li>
+            <li>UX/UI orientado a conversión</li>
+            <li>Arquitectura de contenidos</li>
+            <li>Desarrollo y mejoras con herramientas de IA</li>
+            <li>SEO, analítica y optimización continua</li>
+            <li>Integración con CRM y otros sistemas</li>
+          </ul>
+          <ul class="ticks" data-for="inm" hidden>
+            <li>Diseño centrado en la búsqueda de propiedades</li>
+            <li>Ficha de propiedad optimizada (fotos, recorridos, planos y video)</li>
+            <li>Integración con CRM y portales inmobiliarios</li>
+            <li>Contacto y solicitudes de visita en línea</li>
+            <li>SEO y posicionamiento en buscadores</li>
+            <li>Analítica y mejora continua</li>
+          </ul>
+          <ul class="ticks" data-for="gen" hidden>
+            <li>Diagnóstico y definición de objetivos</li>
+            <li>UX/UI centrado en la experiencia del cliente</li>
+            <li>Arquitectura y desarrollo de plataformas</li>
+            <li>Integración con sistemas (ERP, CRM y otros)</li>
+            <li>SEO, analítica y optimización continua</li>
+            <li>Evolución y mejora con IA</li>
+          </ul>
+        </article>
+        <article class="td-card">
+          <h3>Gestión del canal digital</h3>
+          <p class="td-card__intro" data-for="mov">Estrategia, operación y mejora continua para potenciar el rendimiento del canal.</p>
+          <p class="td-card__intro" data-for="inm" hidden>Estrategia, operación y optimización para generar más oportunidades de negocio.</p>
+          <p class="td-card__intro" data-for="gen" hidden>Estrategia, operación y mejora continua para generar más oportunidades y mejores resultados.</p>
+          <ul class="ticks" data-for="mov">
+            <li>Estrategia y plan de captación (orgánico y pago)</li>
+            <li>Gestión de contenidos y campañas</li>
+            <li>Optimización del embudo de conversión</li>
+            <li>Automatización de leads y comunicaciones</li>
+            <li>Analítica, seguimiento y mejora de resultados</li>
+          </ul>
+          <ul class="ticks" data-for="inm" hidden>
+            <li>Estrategia de captación (orgánica y paga)</li>
+            <li>Campañas en buscadores, redes sociales y portales</li>
+            <li>Automatización del seguimiento de interesados</li>
+            <li>Calificación y asignación de oportunidades</li>
+            <li>Contenidos y comunicación con potenciales clientes</li>
+            <li>Medición de resultados (leads, conversión y ventas)</li>
+          </ul>
+          <ul class="ticks" data-for="gen" hidden>
+            <li>Estrategia y plan de captación</li>
+            <li>Gestión de contenidos y campañas</li>
+            <li>Automatización de procesos y comunicaciones</li>
+            <li>Seguimiento de oportunidades y clientes</li>
+            <li>Analítica, medición y optimización</li>
+            <li>Fidelización y desarrollo de cartera</li>
+          </ul>
+        </article>
+        <div class="td-outcomes">
+          <p data-for="mov"><span>Más leads calificados</span><span>Mayor conversión</span><span>Canal digital más rentable</span></p>
+          <p data-for="inm" hidden><span>Más interesados calificados</span><span>Mayor conversión de oportunidades</span><span>Gestión comercial más eficiente</span></p>
+          <p data-for="gen" hidden><span>Más clientes y oportunidades</span><span>Mayor eficiencia operativa</span><span>Crecimiento sostenible del negocio</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist section--tight">
+    <div class="wrap related">
+      <p class="related__title">También te puede interesar</p>
+      <a href="/servicios/">Todos los planes</a>
+      <a href="/soluciones/">Ecosistema de partners</a>
+      <a href="/servicios/evolucion-digital/">Evolución Digital (integral)</a>
+    </div>
+  </section>
+
+  <script>
+  (function () {
+    var tabs = document.querySelectorAll("#canal .ind-tabs [data-ind]");
+    function elegir(ind) {
+      tabs.forEach(function (t) { t.setAttribute("aria-selected", t.getAttribute("data-ind") === ind ? "true" : "false"); });
+      document.querySelectorAll("#canal [data-for]").forEach(function (el) { el.hidden = el.getAttribute("data-for") !== ind; });
+    }
+    tabs.forEach(function (t) { t.addEventListener("click", function () { elegir(t.getAttribute("data-ind")); }); });
+    var map = { movilidad: "mov", automotriz: "mov", inmobiliarias: "inm", otras: "gen" };
+    var q = map[new URLSearchParams(location.search).get("industria")];
+    if (q) elegir(q);
+  })();
+  </script>
+
+  <section class="cta-band">
+    <div class="wrap cta-band__inner">
+      <div>
+        <h2>¿Por dónde empezar?</h2>
+        <p>Un primer paso concreto, con alcance y entregable definidos, según tu tipo de empresa.</p>
+      </div>
+      <div class="cta-band__actions">
+        <a href="/diagnostico/" class="btn">Ver por dónde empezar</a>
+        <a class="link" href="https://wa.me/524425307129?text=Hola%2C%20quiero%20conversar%20sobre%20la%20consultor%C3%ADa%20de%20Umarti%20Digital." target="_blank" rel="noopener">o escríbeme por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img src="/assets/img/umarti-logo-blanco.webp" alt="Umarti Digital" width="140" height="41" loading="lazy">
+        <p>Ordeno procesos, automatizo con inteligencia artificial y conecto la tecnología de empresas de distintas industrias. Para que tu equipo venda más y atienda mejor, sin sumar carga operativa.</p>
+        <a class="footer__sub" href="/profesionales/" aria-label="Umarti Digital Profesionales">
+          <picture><source srcset="/assets/img/umarti-profesionales-dark.webp" type="image/webp"><img src="/assets/img/umarti-profesionales-dark.png" alt="Umarti Digital Profesionales" width="180" height="61" loading="lazy"></picture>
+        </a>
+        <div class="footer__social">
+          <a href="https://www.linkedin.com/company/umarti-digital/" target="_blank" rel="noopener" aria-label="Umarti Digital en LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+          <a href="https://www.facebook.com/umartidigital/" target="_blank" rel="noopener" aria-label="Umarti Digital en Facebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg></a>
+          <a href="https://www.instagram.com/umartidigital/" target="_blank" rel="noopener" aria-label="Umarti Digital en Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <p class="footer__title">Servicios</p>
+        <a href="/servicios/">Servicios y planes</a>
+        <a href="/soluciones/">Ecosistema de partners</a>
+        <a href="/presencia-digital/">Presencia y diseño digital</a>
+        <a href="/profesionales/">Umarti Profesionales</a>
+        <a href="/expansion-latam/">Startups y expansión LATAM</a>
+        <p class="footer__title footer__title--next">Para quién</p>
+        <a href="/diagnostico/">Por dónde empezar</a>
+        <a href="/industrias/automotriz/">Automotriz y movilidad</a>
+        <a href="/industrias/">Todas las industrias</a>
+      </div>
+      <div>
+        <p class="footer__title">Planes</p>
+        <a href="/servicios/tecnologia-digital/">Tecnología &amp; Digital</a>
+        <a href="/servicios/#nuevos-negocios">Nuevos negocios</a>
+        <a href="/servicios/#diagnostico">Diagnóstico y optimización de procesos</a>
+        <a href="/servicios/evolucion-digital/">Evolución Digital (integral)</a>
+      </div>
+      <div>
+        <p class="footer__title">Ubicación</p>
+        <p>Querétaro, MÉXICO</p>
+        <p>Ciudad de Buenos Aires, ARGENTINA</p>
+        <a href="mailto:hola@umartidigital.com">hola@umartidigital.com</a>
+        <a href="https://wa.me/524425307129?text=Hola%2C%20quiero%20conversar%20sobre%20la%20consultor%C3%ADa%20de%20Umarti%20Digital." target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 Umarti Digital</p>
+      <a href="/privacidad/">Términos y privacidad</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
