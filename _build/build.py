@@ -61,6 +61,12 @@ PAGES = [
          h1="Tecnología & Digital",
          lead="Sitio web, contenido, marketplaces, automatización y gestión del canal digital, para que lo digital genere oportunidades y la operación funcione con menos tareas manuales.",
          crumb="Tecnología & Digital"),
+    dict(path="/servicios/nuevos-negocios/", file="nuevos-negocios.html", nav="servicios", parent="servicios",
+         title="Nuevos negocios: lanzamiento de formatos, momentos WOW y experiencia phigital | Umarti Digital",
+         description="Plan Nuevos negocios de Umarti Digital: creación y lanzamiento de nuevos formatos y unidades de negocio, momentos WOW en el journey del cliente y diseño de una experiencia phigital que une canales digitales y atención física.",
+         h1="Nuevos negocios",
+         lead="Nuevos formatos y unidades de negocio, momentos que sorprenden al cliente y una experiencia que une lo digital con lo presencial.",
+         crumb="Nuevos negocios"),
     dict(path="/industrias/", file="industrias.html", nav="industrias",
          title="Industrias: automotriz y movilidad, inmobiliarias, profesionales y empresas de servicios | Umarti Digital",
          description="Consultoría de evolución digital para la industria automotriz y la movilidad, inmobiliarias, profesionales y estudios, pymes y empresas de servicios.",
@@ -194,7 +200,7 @@ CTA_TEMA = {
     "Marketing y Contenido": "¿Tus canales digitales generan ventas o solo visitas?",
 }
 SERVICIO_TEMA = {
-    "Customer Journey y Ventas": ("/servicios/#nuevos-negocios", "Plan Nuevos negocios"),
+    "Customer Journey y Ventas": ("/servicios/nuevos-negocios/", "Plan Nuevos negocios"),
     "Tecnología e IA": ("/servicios/tecnologia-digital/", "Plan Tecnología & Digital"),
     "Gestión y Operaciones": ("/servicios/#diagnostico", "Plan Diagnóstico y optimización de procesos"),
     "Marketing y Contenido": ("/servicios/tecnologia-digital/", "Plan Tecnología & Digital"),
@@ -205,7 +211,7 @@ SERVICIOS_VIEJOS = {
     "/servicios/automatizacion-ia/": ("/servicios/tecnologia-digital/", "Plan Tecnología & Digital"),
     "/servicios/gestion-digital-ventas/": ("/servicios/tecnologia-digital/", "Plan Tecnología & Digital"),
     "/servicios/generacion-demanda-agente-ia/": ("/soluciones/", "Ecosistema de partners"),
-    "/servicios/desarrollo-nuevos-productos/": ("/servicios/#nuevos-negocios", "Plan Nuevos negocios"),
+    "/servicios/desarrollo-nuevos-productos/": ("/servicios/nuevos-negocios/", "Plan Nuevos negocios"),
     "/servicios/software-factory-staffing/": ("/soluciones/", "Ecosistema de partners"),
     "/servicios/evolucion-digital/": ("/servicios/evolucion-digital/", "Plan Evolución Digital"),
 }

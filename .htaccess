@@ -31,7 +31,7 @@ RewriteRule ^digitalizacion-de-procesos/?$ https://www.umartidigital.com/digital
 RewriteRule ^(marketing-digital|marketing|desarrollo-web-y-digital|desarrollo-digital)/?$ https://www.umartidigital.com/presencia-digital/ [R=301,L]
 RewriteRule ^(experiencia-wow|experiencia-del-cliente-automotriz)/?$ https://www.umartidigital.com/hub/experiencia-del-cliente/ [R=301,L]
 RewriteRule ^automatizacion-de-procesos-en-la-industria-automotriz-utilizando-la-tecnologia/?$ https://www.umartidigital.com/hub/automatizacion-procesos-automotriz/ [R=301,L]
-RewriteRule ^gestion-de-proyectos-y-producto/?$ https://www.umartidigital.com/servicios/#nuevos-negocios [R=301,NE,L]
+RewriteRule ^gestion-de-proyectos-y-producto/?$ https://www.umartidigital.com/servicios/nuevos-negocios/ [R=301,L]
 RewriteRule ^(blog1|blog-list)/?$ https://www.umartidigital.com/hub/ [R=301,L]
 RewriteRule ^blog(/.*)?$ https://www.umartidigital.com/hub/ [R=301,L]
 RewriteRule ^terminos-y-condiciones/?$ https://www.umartidigital.com/privacidad/ [R=301,L]
@@ -39,7 +39,7 @@ RewriteRule ^(info-general|eng|services|onboarding-mexico)/?$ https://www.umarti
 
 # 3b. Páginas de servicio unificadas en los planes (diciembre 2026)
 RewriteRule ^servicios/(automatizacion-ia|gestion-digital-ventas)/?$ https://www.umartidigital.com/servicios/tecnologia-digital/ [R=301,L]
-RewriteRule ^servicios/desarrollo-nuevos-productos/?$ https://www.umartidigital.com/servicios/#nuevos-negocios [R=301,NE,L]
+RewriteRule ^servicios/desarrollo-nuevos-productos/?$ https://www.umartidigital.com/servicios/nuevos-negocios/ [R=301,L]
 RewriteRule ^servicios/(generacion-demanda-agente-ia|software-factory-staffing)/?$ https://www.umartidigital.com/soluciones/ [R=301,L]
 
 # >>> notas del sitio anterior (generado)
