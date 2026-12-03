@@ -67,6 +67,12 @@ PAGES = [
          h1="Nuevos negocios",
          lead="Nuevos formatos y unidades de negocio, momentos que sorprenden al cliente y una experiencia que une lo digital con lo presencial.",
          crumb="Nuevos negocios"),
+    dict(path="/servicios/diagnostico-procesos/", file="diagnostico-procesos.html", nav="servicios", parent="servicios",
+         title="Diagnóstico y optimización de procesos: mapeos, journeys y automatización | Umarti Digital",
+         description="Plan Diagnóstico y optimización de procesos de Umarti Digital: mapa de customer journey, puntos de contacto, mapeo de datos y sistemas, flujos As Is y To Be, y automatización de procesos con IA.",
+         h1="Diagnóstico y optimización de procesos",
+         lead="Mapeo tus procesos, tus datos y tus sistemas, detecto dónde se pierde tiempo y dinero, y defino qué automatizar primero.",
+         crumb="Diagnóstico y optimización de procesos"),
     dict(path="/industrias/", file="industrias.html", nav="industrias",
          title="Industrias: automotriz y movilidad, inmobiliarias, profesionales y empresas de servicios | Umarti Digital",
          description="Consultoría de evolución digital para la industria automotriz y la movilidad, inmobiliarias, profesionales y estudios, pymes y empresas de servicios.",
@@ -202,7 +208,7 @@ CTA_TEMA = {
 SERVICIO_TEMA = {
     "Customer Journey y Ventas": ("/servicios/nuevos-negocios/", "Plan Nuevos negocios"),
     "Tecnología e IA": ("/servicios/tecnologia-digital/", "Plan Tecnología & Digital"),
-    "Gestión y Operaciones": ("/servicios/#diagnostico", "Plan Diagnóstico y optimización de procesos"),
+    "Gestión y Operaciones": ("/servicios/diagnostico-procesos/", "Plan Diagnóstico y optimización de procesos"),
     "Marketing y Contenido": ("/servicios/tecnologia-digital/", "Plan Tecnología & Digital"),
 }
 
