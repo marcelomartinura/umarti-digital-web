@@ -74,10 +74,10 @@ PAGES = [
          lead="Mapeo tus procesos, tus datos y tus sistemas, detecto dónde se pierde tiempo y dinero, y defino qué automatizar primero.",
          crumb="Diagnóstico y optimización de procesos"),
     dict(path="/industrias/", file="industrias.html", nav="industrias",
-         title="Industrias: automotriz y movilidad, inmobiliarias, profesionales y empresas de servicios | Umarti Digital",
-         description="Consultoría de evolución digital para la industria automotriz y la movilidad, inmobiliarias, profesionales y estudios, pymes y empresas de servicios.",
+         title="Industrias: automotriz, movilidad, inmobiliarias, profesionales y empresas de servicios | Umarti Digital",
+         description="Consultoría de evolución digital para automotriz, movilidad, inmobiliarias, profesionales y estudios, pymes, empresas de servicios y startups.",
          h1="Para quién trabajo",
-         lead="El método nació en la industria automotriz y hoy acompaña a empresas de distintos sectores donde vender y atender bien lo es todo.",
+         lead="Acompaño a empresas de distintos sectores donde vender y atender bien lo es todo.",
          crumb="Para quién"),
     dict(path="/industrias/automotriz/", file="automotriz.html", nav="industrias", hero_bg="/assets/img/hero-automotriz.webp", parent="industrias",
          title="Servicios de consultoría automotriz en México para agencias | Umarti Digital",
@@ -85,6 +85,18 @@ PAGES = [
          h1="Consultoría automotriz para concesionarios y grupos automotrices",
          lead="Servicios de consultoría automotriz para agencias de autos, concesionarios y grupos automotrices que quieren vender más, atender mejor y ganar eficiencia.",
          crumb="Automotriz"),
+    dict(path="/industrias/movilidad/", file="movilidad.html", nav="industrias", parent="industrias",
+         title="Consultoría para empresas de movilidad: camiones, maquinaria, motos, flotas y posventa | Umarti Digital",
+         description="Consultoría de evolución digital para empresas de movilidad: distribuidores de camiones, maquinaria y motos, posventa, importadoras, flotas y transporte. Procesos, automatización con IA y canal digital.",
+         h1="Consultoría para empresas de movilidad",
+         lead="Camiones y flotillas, maquinaria, motos, posventa, transporte y movilidad eléctrica: procesos ordenados, atención más rápida y tecnología que trabaja para tu equipo.",
+         crumb="Movilidad"),
+    dict(path="/industrias/inmobiliarias/", file="inmobiliarias.html", nav="industrias", parent="industrias",
+         title="Consultoría para inmobiliarias: captación, CRM, agentes de IA y canal digital | Umarti Digital",
+         description="Consultoría de evolución digital para inmobiliarias, desarrolladoras y administradoras: captación y seguimiento de interesados, CRM inmobiliario, agentes de IA, sitio web y gestión del canal digital.",
+         h1="Consultoría para inmobiliarias",
+         lead="Más interesados calificados, seguimiento ordenado hasta la operación y una experiencia mejor para compradores, vendedores e inquilinos.",
+         crumb="Inmobiliarias"),
     dict(path="/hub/", file="hub.html", nav="hub", form=True,
          title="Hub Evolución Digital: análisis y tendencias por industria | Umarti Digital",
          description="Análisis, guías y tendencias sobre la evolución digital de las empresas, organizados por industria y por tema" + (", con debate en la Comunidad Umarti." if COMUNIDAD_URL else "."),
@@ -1318,6 +1330,7 @@ def render(page, layout, content=None):
                .replace("{{page_header}}", page_header(page) if page["path"] != "/" else "")
                .replace("{{cta_band}}", cta_band())
                .replace("{{cta_band:auto}}", cta_band("auto"))
+           .replace("{{cta_band:inmo}}", cta_band("inmo"))
                .replace("{{ofertas_html}}", ofertas_html())
                .replace("{{faq_html}}", faq_html(PAGE_FAQ.get(page.get("faq"))))
                .replace("{{hub_cards_3}}", hub_cards(3))
