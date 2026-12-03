@@ -44,48 +44,17 @@ PAGES = [
          og_title="Evolución digital para empresas | Umarti Digital",
          description="Consultoría de evolución digital para empresas: optimización de procesos, automatización con inteligencia artificial, integración tecnológica y un ecosistema de soluciones con un solo interlocutor."),
     dict(path="/servicios/", file="servicios.html", nav="servicios",
-         title="Servicios adicionales: IA, ventas, nuevos productos y software | Umarti Digital",
-         description="Automatización con IA, gestión digital de ventas, desarrollo de nuevos productos y Software Factory y Staffing para empresas automotrices, de movilidad e inmobiliarias, como complemento de la Evolución Digital.",
-         h1="Servicios adicionales", crumb="Servicios adicionales",
-         lead="Complementan la Evolución Digital, mi servicio principal. Se contratan por separado o como parte del mismo programa."),
-    dict(path="/servicios/evolucion-digital/", file="evolucion-digital.html", nav="",
+         title="Planes de consultoría: tecnología, nuevos negocios, procesos y evolución digital | Umarti Digital",
+         description="Cuatro planes de consultoría para empresas de movilidad, inmobiliarias y otras industrias: Tecnología & Digital, Nuevos negocios, Diagnóstico y optimización de procesos y Evolución Digital integral, con un ecosistema de partners especializados.",
+         h1="Servicios y planes", crumb="Servicios y planes",
+         lead="Umarti Digital es la solución: estrategia, procesos y tecnología con un solo interlocutor, y un ecosistema de partners especializados cuando hace falta."),
+    dict(path="/servicios/evolucion-digital/", file="evolucion-digital.html", nav="servicios", parent="servicios",
          faq="EVOLUCION",
-         title="Plan de transformación digital: método Evolución Digital | Umarti Digital",
-         description="Plan de transformación digital y optimización tecnológica para empresas automotrices, de movilidad e inmobiliarias: relevamiento de procesos, roadmap, automatización, integración de sistemas e inteligencia de negocio.",
-         h1="Plan de transformación digital: método Evolución Digital",
+         title="Evolución Digital: plan integral de transformación digital | Umarti Digital",
+         description="Evolución Digital, el plan integral de Umarti Digital: diagnóstico, procesos, tecnología, nuevos negocios, implementación y mejora continua para empresas de movilidad, inmobiliarias y otras industrias. A cotizar según alcance.",
+         h1="Evolución Digital: plan integral de transformación digital",
          lead="Diseño e implemento procesos digitales que mejoran la eficiencia, ordenan la operación y hacen crecer el negocio, con una hoja de ruta clara de qué hacer primero.",
          crumb="Evolución Digital"),
-    dict(path="/servicios/automatizacion-ia/", file="automatizacion-ia.html", nav="servicios", parent="servicios",
-         faq="IA",
-         title="Agentes conversacionales con IA y automatización de procesos | Umarti Digital",
-         description="Agentes de inteligencia artificial para WhatsApp, web y redes que atienden, califican y dan seguimiento a leads 24/7 en concesionarios e inmobiliarias, más automatización de cotizaciones, campañas e integración con CRM y ERP.",
-         h1="Agentes conversacionales con IA y automatización de procesos",
-         lead="Atienden, califican y dan seguimiento a tus clientes las 24 horas, en WhatsApp, web y redes, y convierten cada conversación en una acción concreta dentro de tu operación.",
-         crumb="Automatización e IA"),
-    dict(path="/servicios/gestion-digital-ventas/", file="gestion-digital-ventas.html", faq="VENTAS", nav="servicios", parent="servicios",
-         title="Gestión digital de ventas: CRM, leads y embudo comercial | Umarti Digital",
-         description="Consultoría en gestión digital de ventas: proceso comercial, CRM, seguimiento de leads, campañas y métricas del embudo, para que cada oportunidad tenga dueño y se mida hasta la venta.",
-         h1="Gestión digital de ventas",
-         lead="Ordeno el proceso comercial digital de punta a punta, para que cada lead tenga dueño y se mida hasta la venta.",
-         crumb="Gestión digital de ventas"),
-    dict(path="/servicios/generacion-demanda-agente-ia/", file="generacion-demanda-agente-ia.html", faq="DEMANDA", nav="servicios", parent="servicios",
-         title="Generación de demanda y agente conversacional con IA | Umarti Digital",
-         description="Generación de demanda, marketing digital y un agente conversacional con IA que atiende 24/7, precalifica leads, agenda citas y envía propuestas, integrados en un solo plan.",
-         h1="Generación de demanda y agente conversacional con IA",
-         lead="Integro generación de demanda, marketing digital, inteligencia artificial y tecnología para que lleguen más oportunidades y ninguna quede sin respuesta.",
-         crumb="Generación de demanda y agente IA"),
-    dict(path="/servicios/desarrollo-nuevos-productos/", file="desarrollo-nuevos-productos.html", faq="PRODUCTOS", nav="servicios", parent="servicios",
-         title="Desarrollo de nuevos productos, unidades de negocio y gestión de proyectos | Umarti Digital",
-         description="Diseño y lanzamiento de nuevos productos, formatos híbridos, unidades de seminuevos y MVPs digitales, nuevos puntos de venta y canales digitales, con modelo de negocio, experiencia del cliente y gestión del proyecto.",
-         h1="Desarrollo de nuevos productos",
-         lead="De la idea al lanzamiento: nuevos productos, formatos y unidades de negocio, con su estrategia comercial.",
-         crumb="Desarrollo de nuevos productos"),
-    dict(path="/servicios/software-factory-staffing/", file="software-factory-staffing.html", nav="servicios", parent="servicios",
-         title="Software Factory y Staffing: desarrollo a medida y talento tecnológico | Umarti Digital",
-         description="Desarrollo de software a medida, integraciones y perfiles tecnológicos que se suman a tu equipo, a través de partners especializados en desarrollo y talento tecnológico.",
-         h1="Software Factory y Staffing",
-         lead="Desarrollo de software a medida y talento tecnológico que se suma a tu equipo, a través de partners especializados.",
-         crumb="Software Factory y Staffing"),
     dict(path="/industrias/", file="industrias.html", nav="industrias",
          title="Industrias: automotriz y movilidad, inmobiliarias, profesionales y empresas de servicios | Umarti Digital",
          description="Consultoría de evolución digital para la industria automotriz y la movilidad, inmobiliarias, profesionales y estudios, pymes y empresas de servicios.",
@@ -164,12 +133,12 @@ PAGES = [
          h1="Diagnóstico de digitalización",
          lead="Para pymes y empresas de servicios que quieren ordenar procesos, conectar sus herramientas y saber dónde la tecnología realmente suma.",
          crumb="Digitalización"),
-    dict(path="/soluciones/", file="soluciones.html", nav="", form=True, faq="SOLUCIONES",
+    dict(path="/soluciones/", file="soluciones.html", nav="servicios", parent="servicios", form=True, faq="SOLUCIONES",
          title="Ecosistema de soluciones: consultoría, automatización, IA, ERP y software a medida | Umarti Digital",
          description="Consultoría en procesos y automatización, integración tecnológica, diseño digital, agentes de IA, generación de demanda, ERP con IA y software a medida, integrados en un solo plan y con un solo interlocutor.",
          h1="Un ecosistema de soluciones para que tu empresa sea más eficiente",
          lead="Consultoría, automatización, inteligencia artificial, gestión y desarrollo a medida, integrados en un solo plan. Diagnostico qué necesitas y coordino a partners especializados para implementarlo.",
-         crumb="Ecosistema de soluciones"),
+         crumb="Ecosistema de partners"),
     dict(path="/expansion-latam/", file="expansion-latam.html", nav="", form=True,
          title="LATAM Market Expansion: expansión de startups y empresas tecnológicas en Latinoamérica | Umarti Digital",
          description="Acompaño a startups y empresas tecnológicas a ingresar y crecer en México y Latinoamérica: estrategia de entrada, desarrollo de negocios, alianzas, country manager externo y representación comercial.",
@@ -184,7 +153,7 @@ PAGES = [
 ]
 
 PARENTS = {
-    "servicios": ("Servicios adicionales", "/servicios/"),
+    "servicios": ("Servicios y planes", "/servicios/"),
     "industrias": ("Para quién", "/industrias/"),
     "hub": ("Hub", "/hub/"),
     "presencia": ("Presencia digital", "/presencia-digital/"),
@@ -219,10 +188,20 @@ CTA_TEMA = {
     "Marketing y Contenido": "¿Tus canales digitales generan ventas o solo visitas?",
 }
 SERVICIO_TEMA = {
-    "Customer Journey y Ventas": ("/servicios/gestion-digital-ventas/", "Gestión digital de ventas"),
-    "Tecnología e IA": ("/servicios/automatizacion-ia/", "Automatización e IA"),
-    "Gestión y Operaciones": ("/servicios/evolucion-digital/", "Método Evolución Digital"),
-    "Marketing y Contenido": ("/servicios/generacion-demanda-agente-ia/", "Generación de demanda y agente IA"),
+    "Customer Journey y Ventas": ("/servicios/#nuevos-negocios", "Plan Nuevos negocios"),
+    "Tecnología e IA": ("/servicios/#tecnologia", "Plan Tecnología & Digital"),
+    "Gestión y Operaciones": ("/servicios/#diagnostico", "Plan Diagnóstico y optimización de procesos"),
+    "Marketing y Contenido": ("/servicios/#tecnologia", "Plan Tecnología & Digital"),
+}
+
+# Páginas de servicio anteriores, unificadas en los planes (también redirigen 301 en .htaccess).
+SERVICIOS_VIEJOS = {
+    "/servicios/automatizacion-ia/": ("/servicios/#tecnologia", "Plan Tecnología & Digital"),
+    "/servicios/gestion-digital-ventas/": ("/servicios/#tecnologia", "Plan Tecnología & Digital"),
+    "/servicios/generacion-demanda-agente-ia/": ("/soluciones/", "Ecosistema de partners"),
+    "/servicios/desarrollo-nuevos-productos/": ("/servicios/#nuevos-negocios", "Plan Nuevos negocios"),
+    "/servicios/software-factory-staffing/": ("/soluciones/", "Ecosistema de partners"),
+    "/servicios/evolucion-digital/": ("/servicios/evolucion-digital/", "Plan Evolución Digital"),
 }
 
 
@@ -1238,10 +1217,12 @@ def articulo_html(a):
 """) if COMUNIDAD_URL else ""
     body = articulo_body(a)
     mins = minutos_lectura(body)
-    rels = list(a["relacionados"])
+    rels = [SERVICIOS_VIEJOS.get(u, (u, t)) for u, t in a["relacionados"]]
     serv = SERVICIO_TEMA.get(a["categoria"])
     if serv and not any(u.startswith("/servicios/") for u, _ in rels):
         rels.insert(0, serv)
+    vistos = set()
+    rels = [r for r in rels if not (r[0] in vistos or vistos.add(r[0]))]
     rel = "\n".join(f'        <a href="{u}">{e(t)}</a>' for u, t in rels)
     page = articulo_page(a)
     trail = crumbs(page)
@@ -1367,6 +1348,9 @@ def render(page, layout, content=None):
            .replace("{{year}}", str(YEAR))
            .replace("{{scripts}}", FORM_SCRIPT if page.get("form") else "")
            .replace("{{content}}", content))
+    for viejo, (nuevo, _) in SERVICIOS_VIEJOS.items():
+        if viejo != nuevo:
+            out = out.replace(f'href="{viejo}"', f'href="{nuevo}"')
     assert "{{" not in out, f"Marcador sin reemplazar en {page['path']}"
     return out
 
