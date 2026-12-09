@@ -449,6 +449,13 @@ PAGE_FAQ = {
 
 # Artículos publicados en el Hub. El cuerpo vive en _build/articulos/<slug>.html.
 # "fecha" es la de publicación original (ISO). "old" es la URL del sitio viejo (para la 301).
+
+def img_v(nombre):
+    """Huella del archivo de imagen del Hub, para que la CDN sirva la versión nueva cuando cambia."""
+    import hashlib
+    f = ROOT / "assets" / "img" / "hub" / f"{nombre}.jpg"
+    return hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.exists() else "1"
+
 ARTICULOS = [
     dict(slug="indicadores-gestion-empresarial",
          titulo="Indicadores de gestión: medir más no significa gestionar mejor",
@@ -1074,7 +1081,7 @@ def hub_cards(n=None, lista=None):
         ind = dict(HUB_INDUSTRIAS).get(industria_de(a), "")
         out.append(f"""        <article class="topic topic--post" data-ind="{industria_de(a)}" data-tema="{e(a['categoria'])}">
           <a class="topic__img" href="/hub/{a['slug']}/" tabindex="-1" aria-hidden="true">
-            <picture><source srcset="/assets/img/hub/{a['imagen']}.webp" type="image/webp"><img src="/assets/img/hub/{a['imagen']}.jpg" alt="" width="1600" height="368" loading="lazy"></picture>
+            <picture><source srcset="/assets/img/hub/{a['imagen']}.webp?v={img_v(a['imagen'])}" type="image/webp"><img src="/assets/img/hub/{a['imagen']}.jpg?v={img_v(a['imagen'])}" alt="" width="1600" height="368" loading="lazy"></picture>
           </a>
           <p class="topic__cat">{e(ind)} · {e(a['categoria'])}</p>
           <h3><a href="/hub/{a['slug']}/">{e(a['titulo'])}</a></h3>
@@ -1302,7 +1309,7 @@ def articulo_html(a):
       </div>
     </header>
     <figure class="post-cover">
-      <picture><source srcset="/assets/img/hub/{a['imagen']}.webp" type="image/webp"><img src="/assets/img/hub/{a['imagen']}.jpg" alt="{e(a['imagen_alt'])}" width="1600" height="368" fetchpriority="high"></picture>
+      <picture><source srcset="/assets/img/hub/{a['imagen']}.webp?v={img_v(a['imagen'])}" type="image/webp"><img src="/assets/img/hub/{a['imagen']}.jpg?v={img_v(a['imagen'])}" alt="{e(a['imagen_alt'])}" width="1600" height="368" fetchpriority="high"></picture>
     </figure>
     <div class="wrap wrap--post">
       <div class="post-body">
