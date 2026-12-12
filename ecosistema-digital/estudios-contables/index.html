@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/styles.css?v=202612121331">
+<link rel="stylesheet" href="/assets/css/styles.css?v=202612121346">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.umartidigital.com/"}, {"@type": "ListItem", "position": 2, "name": "Ecosistema Digital", "item": "https://www.umartidigital.com/ecosistema-digital/"}, {"@type": "ListItem", "position": 3, "name": "Estudios contables", "item": "https://www.umartidigital.com/ecosistema-digital/estudios-contables/"}]}</script>
 <script>
 (function () {
@@ -164,23 +164,42 @@
     </div>
   </section>
 
-  <section class="section section--tight">
+  <section class="section section--tight" id="ejemplo">
     <div class="wrap eco-demo">
       <div>
         <p class="eyebrow eyebrow--dark">El sitio de ejemplo</p>
         <h2>Así puede verse tu estudio</h2>
-        <p>Un sitio pensado para contadores: servicios por área, educación financiera, cursos, espacio para anunciantes y acceso de clientes. Navégalo como lo haría un cliente.</p>
-        <div class="landing-actions">
-          <a class="btn" href="/ecosistema-digital/demo/estudio-contable/" target="_blank" rel="noopener">Ver el sitio de ejemplo</a>
-          <a class="link link--dark" href="#presupuesto">Quiero uno así</a>
+        <p>Un sitio pensado para contadores: servicios por área, educación financiera, cursos, espacio para anunciantes y acceso de clientes. Déjame tus datos y navégalo como lo haría un cliente.</p>
+        <div class="eco-gate" data-demo="/ecosistema-digital/demo/estudio-contable/">
+          <div class="eco-gate__abierto" hidden>
+            <p class="eco-gate__ok">Listo, ya puedes ver el sitio de ejemplo.</p>
+            <div class="landing-actions">
+              <a class="btn" href="/ecosistema-digital/demo/estudio-contable/" target="_blank" rel="noopener">Abrir el sitio de ejemplo</a>
+              <a class="link link--dark" href="#presupuesto">Quiero uno así</a>
+            </div>
+          </div>
+          <div class="eco-gate__cerrado">
+            <div class="notice notice--error" id="demo-error" role="alert" hidden>No se pudo enviar. Revisa tu nombre y tu email.</div>
+            <form class="form eco-gate__form" action="/contact.php" method="post">
+              <input type="hidden" name="origen" value="ecosistema-contables">
+              <input type="hidden" name="interes" value="demo-ecosistema">
+              <input type="hidden" name="demo" value="estudio-contable">
+              <div class="form__row">
+                <label>Tu nombre<input type="text" name="nombre" required autocomplete="name"></label>
+                <label>Email<input type="email" name="email" required autocomplete="email"></label>
+              </div>
+              <div class="form__row">
+                <label><span>WhatsApp <span class="optional">(opcional)</span></span><input type="tel" name="telefono" autocomplete="tel"></label>
+                <label><span>Tu estudio <span class="optional">(opcional)</span></span><input type="text" name="empresa" autocomplete="organization"></label>
+              </div>
+              <label class="hp" aria-hidden="true">No completar<input type="text" name="sitio" tabindex="-1" autocomplete="off"></label>
+              <button type="submit" class="btn">Ver el sitio de ejemplo</button>
+              <p class="form__legal">Al enviar aceptas el <a href="/privacidad/">aviso de privacidad</a>.</p>
+            </form>
+          </div>
         </div>
-        <ul class="ticks">
-          <li>Un contador independiente o un estudio con varios socios</li>
-          <li>Tus servicios, tu equipo, tus colores y tu logo</li>
-          <li>Listo para el celular</li>
-        </ul>
       </div>
-      <a class="eco-demo__img" href="/ecosistema-digital/demo/estudio-contable/" target="_blank" rel="noopener" aria-label="Abrir el sitio de ejemplo de estudio contable">
+      <a class="eco-demo__img" href="#ejemplo" data-demo-link aria-label="Sitio de ejemplo de estudio contable">
         <picture><source srcset="/assets/img/ecosistema/demo-estudio-contable.webp" type="image/webp"><img src="/assets/img/ecosistema/demo-estudio-contable.jpg" alt="Página de inicio del sitio de ejemplo de un estudio contable" width="1280" height="800" loading="lazy"></picture>
       </a>
     </div>
@@ -201,14 +220,32 @@
     </div>
   </section>
 
-  <section class="section section--mist section--tight">
+  <section class="section">
     <div class="wrap startup-band">
       <div>
-        <p class="eyebrow eyebrow--dark">Paquetes</p>
-        <h2>Desde USD 200 de alta y USD 50 por mes</h2>
-        <p>Esencial, Profesional o Integral, con dominio y alojamiento incluidos. Cursos y CRM en el paquete Integral.</p>
+        <p class="eyebrow eyebrow--dark">Blog</p>
+        <h2>Contenidos que le traen tráfico a tu sitio</h2>
+        <p>Notas de impuestos, vencimientos y finanzas para pymes, escritas por Umarti Digital y publicadas en tu blog. Te ayudan a aparecer en Google y le dan a tus clientes un motivo para volver. Incluido en todos los paquetes.</p>
       </div>
-      <a class="btn" href="/ecosistema-digital/#paquetes">Comparar paquetes</a>
+    </div>
+  </section>
+
+  <section class="section section--mist section--tight">
+    <div class="wrap">
+      <div class="planes-top">
+        <div>
+          <p class="eyebrow eyebrow--dark">Paquetes</p>
+          <h2>Elige cómo empezar</h2>
+        </div>
+        <a class="link link--dark" href="/ecosistema-digital/#paquetes">Ver qué incluye cada paquete</a>
+      </div>
+      <div class="eco-paq">
+        <div><h3>Esencial</h3><p class="eco-paq__precio">USD 200 <span>+ USD 50 por mes</span></p><p>Sitio de tu estudio, dominio, blog y herramientas.</p></div>
+        <div><h3>Profesional</h3><p class="eco-paq__precio">USD 350 <span>+ USD 100 por mes</span></p><p>Suma agenda de consultas, landing page y agente con IA.</p></div>
+        <div><h3>Integral</h3><p class="eco-paq__precio">USD 500 <span>+ USD 200 por mes</span></p><p>Suma CRM de clientes, cursos y revisión mensual.</p></div>
+        <div class="eco-paq--top"><h3>A medida</h3><p class="eco-paq__precio">A cotizar</p><p>Diseño propio e integraciones con tus sistemas.</p></div>
+      </div>
+      <p class="eco-nota">Alta más abono mensual, con contrato mínimo de 12 meses.</p>
     </div>
   </section>
 
@@ -322,8 +359,20 @@
   (function () {
     var q = new URLSearchParams(location.search);
     var ok = document.getElementById('form-ok'), err = document.getElementById('form-error');
-    if (ok && q.get('enviado') === '1') ok.hidden = false;
-    if (err && q.get('enviado') === '0') err.hidden = false;
+    var demo = q.get('form') === 'demo';
+    if (ok && !demo && q.get('enviado') === '1') ok.hidden = false;
+    if (err && !demo && q.get('enviado') === '0') err.hidden = false;
+    var gate = document.querySelector('.eco-gate');
+    if (gate) {
+      if ((demo && q.get('enviado') === '1') || /(^|;\s*)eco_demo=1/.test(document.cookie)) {
+        gate.querySelector('.eco-gate__abierto').hidden = false;
+        gate.querySelector('.eco-gate__cerrado').hidden = true;
+        var img = document.querySelector('[data-demo-link]');
+        if (img) { img.href = gate.getAttribute('data-demo'); img.target = '_blank'; img.rel = 'noopener'; }
+      } else if (demo && q.get('enviado') === '0') {
+        document.getElementById('demo-error').hidden = false;
+      }
+    }
     var interes = document.getElementById('interes');
     if (interes && q.get('interes')) interes.value = q.get('interes');
   })();

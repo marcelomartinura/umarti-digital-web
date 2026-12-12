@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/styles.css?v=202612121331">
+<link rel="stylesheet" href="/assets/css/styles.css?v=202612121346">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.umartidigital.com/"}, {"@type": "ListItem", "position": 2, "name": "Servicios y planes", "item": "https://www.umartidigital.com/servicios/"}, {"@type": "ListItem", "position": 3, "name": "Ecosistema Digital", "item": "https://www.umartidigital.com/ecosistema-digital/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Ecosistema Digital", "description": "Sitios prediseñados por rubro con dominio, agenda de turnos, agente de atención con IA, CRM, cursos, blog y herramientas. Para odontología, estudios contables, salud, comercios y pymes.", "url": "https://www.umartidigital.com/ecosistema-digital/", "serviceType": "Ecosistema Digital", "provider": {"@id": "https://www.umartidigital.com/#organizacion"}, "areaServed": ["MX", "AR", "Latinoamérica", "ES"], "audience": {"@type": "BusinessAudience", "audienceType": "Empresas automotrices, de movilidad e inmobiliarias"}}</script>
 <script>
@@ -370,8 +370,20 @@
   (function () {
     var q = new URLSearchParams(location.search);
     var ok = document.getElementById('form-ok'), err = document.getElementById('form-error');
-    if (ok && q.get('enviado') === '1') ok.hidden = false;
-    if (err && q.get('enviado') === '0') err.hidden = false;
+    var demo = q.get('form') === 'demo';
+    if (ok && !demo && q.get('enviado') === '1') ok.hidden = false;
+    if (err && !demo && q.get('enviado') === '0') err.hidden = false;
+    var gate = document.querySelector('.eco-gate');
+    if (gate) {
+      if ((demo && q.get('enviado') === '1') || /(^|;\s*)eco_demo=1/.test(document.cookie)) {
+        gate.querySelector('.eco-gate__abierto').hidden = false;
+        gate.querySelector('.eco-gate__cerrado').hidden = true;
+        var img = document.querySelector('[data-demo-link]');
+        if (img) { img.href = gate.getAttribute('data-demo'); img.target = '_blank'; img.rel = 'noopener'; }
+      } else if (demo && q.get('enviado') === '0') {
+        document.getElementById('demo-error').hidden = false;
+      }
+    }
     var interes = document.getElementById('interes');
     if (interes && q.get('interes')) interes.value = q.get('interes');
   })();

@@ -1281,8 +1281,20 @@ FORM_SCRIPT = """<script>
   (function () {
     var q = new URLSearchParams(location.search);
     var ok = document.getElementById('form-ok'), err = document.getElementById('form-error');
-    if (ok && q.get('enviado') === '1') ok.hidden = false;
-    if (err && q.get('enviado') === '0') err.hidden = false;
+    var demo = q.get('form') === 'demo';
+    if (ok && !demo && q.get('enviado') === '1') ok.hidden = false;
+    if (err && !demo && q.get('enviado') === '0') err.hidden = false;
+    var gate = document.querySelector('.eco-gate');
+    if (gate) {
+      if ((demo && q.get('enviado') === '1') || /(^|;\\s*)eco_demo=1/.test(document.cookie)) {
+        gate.querySelector('.eco-gate__abierto').hidden = false;
+        gate.querySelector('.eco-gate__cerrado').hidden = true;
+        var img = document.querySelector('[data-demo-link]');
+        if (img) { img.href = gate.getAttribute('data-demo'); img.target = '_blank'; img.rel = 'noopener'; }
+      } else if (demo && q.get('enviado') === '0') {
+        document.getElementById('demo-error').hidden = false;
+      }
+    }
     var interes = document.getElementById('interes');
     if (interes && q.get('interes')) interes.value = q.get('interes');
   })();

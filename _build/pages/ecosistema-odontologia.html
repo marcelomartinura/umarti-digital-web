@@ -1,22 +1,41 @@
 {{page_header}}
 
-  <section class="section section--tight">
+  <section class="section section--tight" id="ejemplo">
     <div class="wrap eco-demo">
       <div>
         <p class="eyebrow eyebrow--dark">El sitio de ejemplo</p>
         <h2>Así puede verse tu clínica</h2>
-        <p>Un sitio pensado para odontología: tratamientos, equipo, turnos en línea, herramientas para pacientes y blog. Navégalo como lo haría un paciente.</p>
-        <div class="landing-actions">
-          <a class="btn" href="/ecosistema-digital/demo/odontologia/" target="_blank" rel="noopener">Ver el sitio de ejemplo</a>
-          <a class="link link--dark" href="#presupuesto">Quiero uno así</a>
+        <p>Un sitio pensado para odontología: tratamientos, equipo, turnos en línea, herramientas para pacientes y blog. Déjame tus datos y navégalo como lo haría un paciente.</p>
+        <div class="eco-gate" data-demo="/ecosistema-digital/demo/odontologia/">
+          <div class="eco-gate__abierto" hidden>
+            <p class="eco-gate__ok">Listo, ya puedes ver el sitio de ejemplo.</p>
+            <div class="landing-actions">
+              <a class="btn" href="/ecosistema-digital/demo/odontologia/" target="_blank" rel="noopener">Abrir el sitio de ejemplo</a>
+              <a class="link link--dark" href="#presupuesto">Quiero uno así</a>
+            </div>
+          </div>
+          <div class="eco-gate__cerrado">
+            <div class="notice notice--error" id="demo-error" role="alert" hidden>No se pudo enviar. Revisa tu nombre y tu email.</div>
+            <form class="form eco-gate__form" action="/contact.php" method="post">
+              <input type="hidden" name="origen" value="ecosistema-odontologia">
+              <input type="hidden" name="interes" value="demo-ecosistema">
+              <input type="hidden" name="demo" value="odontologia">
+              <div class="form__row">
+                <label>Tu nombre<input type="text" name="nombre" required autocomplete="name"></label>
+                <label>Email<input type="email" name="email" required autocomplete="email"></label>
+              </div>
+              <div class="form__row">
+                <label><span>WhatsApp <span class="optional">(opcional)</span></span><input type="tel" name="telefono" autocomplete="tel"></label>
+                <label><span>Tu clínica <span class="optional">(opcional)</span></span><input type="text" name="empresa" autocomplete="organization"></label>
+              </div>
+              <label class="hp" aria-hidden="true">No completar<input type="text" name="sitio" tabindex="-1" autocomplete="off"></label>
+              <button type="submit" class="btn">Ver el sitio de ejemplo</button>
+              <p class="form__legal">Al enviar aceptas el <a href="/privacidad/">aviso de privacidad</a>.</p>
+            </form>
+          </div>
         </div>
-        <ul class="ticks">
-          <li>Un consultorio o una clínica con varios profesionales</li>
-          <li>Tus textos, fotos, colores y logo</li>
-          <li>Listo para el celular</li>
-        </ul>
       </div>
-      <a class="eco-demo__img" href="/ecosistema-digital/demo/odontologia/" target="_blank" rel="noopener" aria-label="Abrir el sitio de ejemplo de odontología">
+      <a class="eco-demo__img" href="#ejemplo" data-demo-link aria-label="Sitio de ejemplo de odontología">
         <picture><source srcset="/assets/img/ecosistema/demo-odontologia.webp" type="image/webp"><img src="/assets/img/ecosistema/demo-odontologia.jpg" alt="Página de inicio del sitio de ejemplo de una clínica odontológica" width="1280" height="800" loading="lazy"></picture>
       </a>
     </div>
@@ -31,36 +50,45 @@
         <div><h3>Turnos en línea</h3><p>El paciente elige día y horario, y recibe la confirmación y el recordatorio.</p></div>
         <div><h3>Agente de atención con IA</h3><p>Responde preguntas frecuentes por WhatsApp y en la web, y ofrece turnos.</p></div>
         <div><h3>CRM de pacientes</h3><p>Seguimiento de presupuestos, tratamientos en curso y controles pendientes.</p></div>
-        <div><h3>Blog de salud bucal</h3><p>Notas de prevención, estética y odontopediatría para tus pacientes.</p></div>
+        <div><h3>Cursos y capacitaciones</h3><p>Charlas y cursos para pacientes o colegas, publicados en tu sitio.</p></div>
         <div><h3>Dominio y alojamiento</h3><p>Tu dirección propia, sin que te ocupes de nada técnico.</p></div>
       </div>
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap split">
-      <div class="split__head">
-        <p class="eyebrow eyebrow--dark">Herramientas para tus pacientes</p>
-        <h2>Conversor de nomenclatura dental</h2>
-        <p>Un odontograma interactivo que traduce el número de una pieza entre los sistemas FDI, Universal y Palmer. Va dentro de tu sitio, con el diseño de tu clínica.</p>
-        <p><a class="link link--dark" href="https://umartiorigen.com/recursos/conversor-de-nomenclatura-dental/" target="_blank" rel="noopener">Probar la herramienta en Umarti Origen</a></p>
+    <div class="wrap eco-extras">
+      <div class="eco-extra">
+        <p class="eyebrow eyebrow--dark">Herramientas</p>
+        <h2>Incluye herramientas digitales para tus pacientes</h2>
+        <p>Herramientas útiles dentro de tu sitio, con el diseño de tu clínica. Se suman con un código y se actualizan solas cuando las mejoramos.</p>
+        <p class="eco-extra__ej"><span>Ver un ejemplo:</span> <a class="link link--dark" href="https://umartiorigen.com/recursos/conversor-de-nomenclatura-dental/" target="_blank" rel="noopener">Nomenclador dental</a></p>
       </div>
-      <ul class="ticks">
-        <li>Se suma a tu sitio con un código, sin desarrollos.</li>
-        <li>Se actualiza sola cuando la mejoramos.</li>
-        <li>Lleva un espacio de publicidad de Umarti Origen, a la vista.</li>
-      </ul>
+      <div class="eco-extra">
+        <p class="eyebrow eyebrow--dark">Blog</p>
+        <h2>Contenidos que le traen tráfico a tu sitio</h2>
+        <p>Notas de salud bucal, prevención y estética, escritas por Umarti Digital y publicadas en tu blog. Te ayudan a aparecer en Google y le dan a tus pacientes un motivo para volver.</p>
+        <p class="eco-extra__ej"><span>Incluido</span> en todos los paquetes</p>
+      </div>
     </div>
   </section>
 
   <section class="section section--mist section--tight">
-    <div class="wrap startup-band">
-      <div>
-        <p class="eyebrow eyebrow--dark">Paquetes</p>
-        <h2>Desde USD 200 de alta y USD 50 por mes</h2>
-        <p>Esencial, Profesional o Integral, con dominio y alojamiento incluidos. Turnos en línea y agente con IA desde el paquete Profesional.</p>
+    <div class="wrap">
+      <div class="planes-top">
+        <div>
+          <p class="eyebrow eyebrow--dark">Paquetes</p>
+          <h2>Elige cómo empezar</h2>
+        </div>
+        <a class="link link--dark" href="/ecosistema-digital/#paquetes">Ver qué incluye cada paquete</a>
       </div>
-      <a class="btn" href="/ecosistema-digital/#paquetes">Comparar paquetes</a>
+      <div class="eco-paq">
+        <div><h3>Esencial</h3><p class="eco-paq__precio">USD 200 <span>+ USD 50 por mes</span></p><p>Sitio de tu clínica, dominio, blog y herramientas.</p></div>
+        <div><h3>Profesional</h3><p class="eco-paq__precio">USD 350 <span>+ USD 100 por mes</span></p><p>Suma turnos en línea, landing page y agente con IA.</p></div>
+        <div><h3>Integral</h3><p class="eco-paq__precio">USD 500 <span>+ USD 200 por mes</span></p><p>Suma CRM de pacientes, cursos y revisión mensual.</p></div>
+        <div class="eco-paq--top"><h3>A medida</h3><p class="eco-paq__precio">A cotizar</p><p>Diseño propio e integraciones con tus sistemas.</p></div>
+      </div>
+      <p class="eco-nota">Alta más abono mensual, con contrato mínimo de 12 meses.</p>
     </div>
   </section>
 

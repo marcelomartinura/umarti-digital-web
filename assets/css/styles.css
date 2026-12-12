@@ -1105,3 +1105,27 @@ button.chip--on { background: var(--ink); color: var(--white); }
 @media (max-width: 760px) { .eco-demo { grid-template-columns: 1fr; } .eco-rubros { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .eco-piezas { grid-template-columns: 1fr; } }
 .eco-demo h2 { margin-bottom: 14px; }
+/* Ecosistema Digital: acceso al sitio de ejemplo, herramientas y blog, paquetes compactos */
+.eco-gate { margin-top: 22px; }
+.eco-gate__form { gap: 12px; }
+.eco-gate__form .btn { justify-self: start; }
+.eco-gate__form .form__legal { margin: 0; }
+.eco-gate__ok { font-weight: 700; color: var(--teal-deep); margin: 0 0 14px; }
+.eco-extras { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.eco-extra { background: var(--mist); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; }
+.eco-extra h2 { font-size: clamp(1.35rem, 2.2vw, 1.7rem); margin-bottom: 10px; }
+.eco-extra > p:not(.eyebrow) { color: var(--slate); }
+.eco-extra .eco-extra__ej { margin: auto 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--ink); font-weight: 600; }
+.eco-extra__ej span { color: var(--slate); font-weight: 400; }
+.eco-paq { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 6px; }
+.eco-paq > div { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.eco-paq h3 { font-size: 1rem; margin: 0 0 4px; }
+.eco-paq p { margin: 0; color: var(--slate); font-size: .88rem; }
+.eco-paq .eco-paq__precio { color: var(--ink); font-weight: 800; font-size: 1.05rem; margin: 0 0 8px; }
+.eco-paq__precio span { font-weight: 600; font-size: .82rem; color: var(--slate); }
+.eco-paq .eco-paq--top { background: var(--ink); border-color: var(--ink); }
+.eco-paq--top h3, .eco-paq--top .eco-paq__precio { color: var(--white) !important; }
+.eco-paq--top p { color: rgba(255,255,255,.75) !important; }
+@media (max-width: 1000px) { .eco-paq { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .eco-extras { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .eco-paq { grid-template-columns: 1fr; } }

@@ -21,10 +21,13 @@ const ORIGENES = ['contacto' => '/contacto/', 'hub' => '/hub/',
 $origen = $_POST['origen'] ?? 'contacto';
 $volverA = ORIGENES[$origen] ?? '/contacto/';
 
+$esDemo = ($_POST['interes'] ?? '') === 'demo-ecosistema';
+
 function volver($ok, $lead = false) {
-    global $volverA, $origen;
+    global $volverA, $origen, $esDemo;
     $ancla = (strpos($volverA, '/presencia-digital/') === 0 || strpos($volverA, '/ecosistema-digital/') === 0 || $volverA === '/digitalizacion-optimizada/' || $volverA === '/profesionales/') ? '#presupuesto' : (($volverA === '/expansion-latam/' || $volverA === '/soluciones/') ? '#reunion' : (strpos($volverA, '/diagnostico/') === 0 ? '#diagnostico' : ''));
-    $q = 'enviado=' . ($ok ? '1' : '0');
+    if ($esDemo) $ancla = '#ejemplo';
+    $q = 'enviado=' . ($ok ? '1' : '0') . ($esDemo ? '&form=demo' : '');
     if ($ok && $lead) {
         // Datos para el evento generate_lead de GA4. Solo origen, interés y la página: nada personal.
         $interes = preg_replace('/[^a-z0-9-]/', '', strtolower((string)($_POST['interes'] ?? '')));
@@ -56,6 +59,25 @@ $limpiar = function ($v, $max = 300) {
 $nombre = $limpiar($_POST['nombre'] ?? '');
 $email  = filter_var(trim($_POST['email'] ?? ''), FILTER_VALIDATE_EMAIL);
 $interesRaw = $_POST['interes'] ?? '';
+
+if ($esDemo) {
+    // Pedido de acceso al sitio de ejemplo de Ecosistema Digital: deja sus datos y ve la demo.
+    $demos = ['odontologia' => 'odontología', 'estudio-contable' => 'estudio contable'];
+    $demo = $_POST['demo'] ?? '';
+    if ($nombre === '' || !$email || !isset($demos[$demo])) volver(false);
+    $empresa  = $limpiar($_POST['empresa'] ?? '');
+    $telefono = $limpiar($_POST['telefono'] ?? '', 40);
+    $asunto = "Vio el sitio de ejemplo de {$demos[$demo]}: $nombre";
+    $cuerpo = "Pidió ver el sitio de ejemplo de Ecosistema Digital ({$demos[$demo]})\nNombre: $nombre\nEmail: $email\nWhatsApp: $telefono\nClínica o estudio: $empresa\n";
+    $cabeceras = "From: Umarti Digital <" . REMITENTE . ">\r\n"
+               . "Reply-To: $email\r\n"
+               . "Content-Type: text/plain; charset=UTF-8\r\n";
+    $ok = mail(DESTINO, '=?UTF-8?B?' . base64_encode($asunto) . '?=', $cuerpo, $cabeceras);
+    // La cookie abre los sitios de ejemplo (ver .htaccess). Dura 90 días.
+    setcookie('eco_demo', '1', ['expires' => time() + 90 * 86400, 'path' => '/', 'secure' => true, 'samesite' => 'Lax']);
+    // Ve el ejemplo aunque el correo falle; generate_lead solo si el envío fue real.
+    volver(true, $ok);
+}
 
 if ($interesRaw === 'newsletter') {
     if ($nombre === '' || !$email) volver(false);

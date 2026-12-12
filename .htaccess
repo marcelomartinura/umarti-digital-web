@@ -42,6 +42,16 @@ RewriteRule ^servicios/(automatizacion-ia|gestion-digital-ventas)/?$ https://www
 RewriteRule ^servicios/desarrollo-nuevos-productos/?$ https://www.umartidigital.com/servicios/nuevos-negocios/ [R=301,L]
 RewriteRule ^servicios/(generacion-demanda-agente-ia|software-factory-staffing)/?$ https://www.umartidigital.com/soluciones/ [R=301,L]
 
+# 3c. Sitios de ejemplo de Ecosistema Digital: solo con la cookie que deja el formulario
+#     de la página del rubro (contact.php). Sin cookie, vuelve al formulario.
+RewriteCond %{HTTP_COOKIE} !(^|;\s*)eco_demo=1(;|$)
+RewriteRule ^ecosistema-digital/demo/odontologia(/.*)?$ /ecosistema-digital/odontologia/#ejemplo [R=302,NE,L,E=ECO_GATE:1]
+RewriteCond %{HTTP_COOKIE} !(^|;\s*)eco_demo=1(;|$)
+RewriteRule ^ecosistema-digital/demo/estudio-contable(/.*)?$ /ecosistema-digital/estudios-contables/#ejemplo [R=302,NE,L,E=ECO_GATE:1]
+<IfModule mod_headers.c>
+  Header always set Cache-Control "no-store" env=ECO_GATE
+</IfModule>
+
 # >>> notas del sitio anterior (generado)
 RewriteRule ^colaboradores\-motivados\-el\-motor\-silencioso\-de\-las\-empresas\-que\-crecen\-copy/?$ https://www.umartidigital.com/hub/colaboradores-motivados/ [R=301,L]
 RewriteRule ^la\-movilidad\-en\-transicion\-los\-retos\-digitales\-que\-marcaran\-el\-futuro\-del\-sector\-automotriz/?$ https://www.umartidigital.com/hub/movilidad-en-transicion/ [R=301,L]

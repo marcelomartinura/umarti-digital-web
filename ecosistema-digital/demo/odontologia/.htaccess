@@ -1,3 +1,8 @@
 <Files "config.php">
   Require all denied
 </Files>
+
+# Sitio de ejemplo con acceso por formulario: que ni el navegador ni la CDN lo guarden.
+<IfModule mod_headers.c>
+  Header set Cache-Control "private, no-store"
+</IfModule>
