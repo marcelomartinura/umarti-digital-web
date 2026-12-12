@@ -116,6 +116,7 @@ PAGES = [
          title="Ecosistema Digital: sitio web, turnos, agente con IA y CRM para tu rubro | Umarti Digital",
          description="Sitios prediseñados por rubro con dominio, agenda de turnos, agente de atención con IA, CRM, cursos, blog y herramientas. Para odontología, estudios contables, salud, comercios y pymes.",
          head_logo="/assets/img/umarti-ecosistema-dark",
+         hero_img=("/assets/img/ecosistema/hero-ecosistema", 1100, 663, "Sitio web de una clínica en una computadora y un agente de atención con IA en el celular"),
          h1="Cuenta con la estructura digital que soñaste",
          lead="Tu sitio prediseñado para tu rubro, con dominio, agenda, agente con IA, CRM y herramientas: todo lo digital de tu negocio en un solo ecosistema.",
          crumb="Ecosistema Digital"),
@@ -123,6 +124,7 @@ PAGES = [
          title="Sitio web para odontólogos y clínicas dentales con turnos en línea | Umarti Digital",
          description="Sitio web prediseñado para consultorios y clínicas odontológicas: tratamientos, equipo, turnos en línea, agente de atención con IA, CRM de pacientes y herramientas.",
          head_logo="/assets/img/umarti-ecosistema-dark",
+         hero_img=("/assets/img/ecosistema/hero-odontologia", 900, 675, "Consultorio odontológico con sillón dental"),
          h1="El ecosistema digital de tu clínica odontológica",
          lead="Un sitio pensado para odontología, con turnos en línea, atención con IA y seguimiento de pacientes. Míralo funcionando antes de decidir.",
          crumb="Odontología"),
@@ -1152,6 +1154,22 @@ def page_header(page):
     if page.get("head_logo", "").endswith("ecosistema-dark"):
         cls += ' page-head--eco'
     style = f' style="--hero-bg:url({bg})"' if bg else ''
+    fig = page.get("hero_img")
+    if fig:
+        import hashlib
+        src, w, h, alt = fig
+        v = hashlib.md5((ROOT / src.lstrip("/")).with_suffix(".jpg").read_bytes()).hexdigest()[:8]
+        cls += ' page-head--split'
+        return f"""  <section class="page-head{cls}"{style}>
+    <div class="wrap page-head__split">
+      <div>
+      <nav class="crumbs" aria-label="Ruta">{trail}</nav>
+{head_logo(page)}      <h1>{e(page["h1"])}</h1>
+      <p class="page-head__lead">{e(page["lead"])}</p>
+      </div>
+      <picture class="page-head__fig"><source srcset="{src}.webp?v={v}" type="image/webp"><img src="{src}.jpg?v={v}" alt="{e(alt)}" width="{w}" height="{h}" fetchpriority="high"></picture>
+    </div>
+  </section>"""
     return f"""  <section class="page-head{cls}"{style}>
     <div class="wrap">
       <nav class="crumbs" aria-label="Ruta">{trail}</nav>

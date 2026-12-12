@@ -1150,3 +1150,10 @@ a.eco-cliente:hover { transform: translateY(-3px); border-color: var(--teal); }
 a.eco-cliente .eco-cliente__link::after { content: " →"; }
 .eco-cliente--pronto .eco-cliente__link { color: rgba(255,255,255,.6); }
 @media (max-width: 760px) { .eco-clientes { grid-template-columns: 1fr; } }
+/* Encabezado con imagen al costado (Ecosistema Digital) */
+.page-head__split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 48px; align-items: center; }
+.page-head__fig { display: block; }
+.page-head__fig img { display: block; width: 100%; height: auto; border-radius: 20px; }
+.page-head--split h1 { font-size: clamp(2.2rem, 4.2vw, 3.4rem); }
+.page-head--split::after { display: none; }
+@media (max-width: 900px) { .page-head__split { grid-template-columns: 1fr; gap: 28px; } }
