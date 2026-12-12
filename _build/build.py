@@ -115,18 +115,21 @@ PAGES = [
     dict(path="/ecosistema-digital/", file="ecosistema-digital.html", nav="servicios", parent="servicios", form=True,
          title="Ecosistema Digital: sitio web, turnos, agente con IA y CRM para tu rubro | Umarti Digital",
          description="Sitios prediseñados por rubro con dominio, agenda de turnos, agente de atención con IA, CRM, cursos, blog y herramientas. Para odontología, estudios contables, salud, comercios y pymes.",
+         head_logo="/assets/img/umarti-ecosistema-dark",
          h1="Cuenta con la estructura digital que soñaste",
          lead="Tu sitio prediseñado para tu rubro, con dominio, agenda, agente con IA, CRM y herramientas: todo lo digital de tu negocio en un solo ecosistema.",
          crumb="Ecosistema Digital"),
     dict(path="/ecosistema-digital/odontologia/", file="ecosistema-odontologia.html", nav="servicios", parent="ecosistema", form=True,
          title="Sitio web para odontólogos y clínicas dentales con turnos en línea | Umarti Digital",
          description="Sitio web prediseñado para consultorios y clínicas odontológicas: tratamientos, equipo, turnos en línea, agente de atención con IA, CRM de pacientes y herramientas.",
+         head_logo="/assets/img/umarti-ecosistema-dark",
          h1="El ecosistema digital de tu clínica odontológica",
          lead="Un sitio pensado para odontología, con turnos en línea, atención con IA y seguimiento de pacientes. Míralo funcionando antes de decidir.",
          crumb="Odontología"),
     dict(path="/ecosistema-digital/estudios-contables/", file="ecosistema-contables.html", nav="servicios", parent="ecosistema", form=True,
          title="Sitio web para contadores y estudios contables | Umarti Digital",
          description="Sitio web prediseñado para contadores y estudios contables: servicios por área, consultas ordenadas, cursos de educación financiera, agente con IA y CRM de clientes.",
+         head_logo="/assets/img/umarti-ecosistema-dark",
          h1="El ecosistema digital de tu estudio contable",
          lead="Un sitio pensado para contadores, con servicios por área, cursos y consultas ordenadas. Míralo funcionando antes de decidir.",
          crumb="Estudios contables"),
@@ -1124,6 +1127,11 @@ def head_logo(page):
     src = page.get("head_logo")
     if not src:
         return ""
+    if "ecosistema" in src:
+        import hashlib
+        v = hashlib.md5((ROOT / src.lstrip("/")).with_suffix(".png").read_bytes()).hexdigest()[:8]
+        return (f'      <picture class="page-head__logo page-head__logo--eco"><source srcset="{src}.webp?v={v}" type="image/webp">'
+                f'<img src="{src}.png?v={v}" alt="Umarti Digital Ecosistema Digital" width="900" height="191"></picture>\n')
     return (f'      <picture class="page-head__logo"><source srcset="{src}.webp" type="image/webp">'
             f'<img src="{src}.png" alt="Umarti Digital Profesionales" width="300" height="102"></picture>\n')
 
@@ -1141,6 +1149,8 @@ def page_header(page):
     trail = ' <span class="crumbs__sep" aria-hidden="true">/</span> '.join(parts)
     bg = page.get("hero_bg")
     cls = ' page-head--img' if bg else ''
+    if page.get("head_logo", "").endswith("ecosistema-dark"):
+        cls += ' page-head--eco'
     style = f' style="--hero-bg:url({bg})"' if bg else ''
     return f"""  <section class="page-head{cls}"{style}>
     <div class="wrap">

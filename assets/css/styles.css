@@ -1129,3 +1129,12 @@ button.chip--on { background: var(--ink); color: var(--white); }
 @media (max-width: 1000px) { .eco-paq { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .eco-extras { grid-template-columns: 1fr; } }
 @media (max-width: 420px) { .eco-paq { grid-template-columns: 1fr; } }
+/* Ecosistema Digital: identidad propia de la sección */
+.page-head--eco { position: relative; overflow: hidden; background:
+  radial-gradient(60% 120% at 92% 10%, rgba(23,187,189,.28), transparent 60%),
+  radial-gradient(40% 80% at 70% 120%, rgba(23,187,189,.14), transparent 70%), var(--ink);
+  border-bottom: 4px solid var(--teal); }
+.page-head--eco::after { content: ""; position: absolute; right: -120px; top: 50%; width: 460px; height: 460px; transform: translateY(-50%); border-radius: 50%; border: 36px solid rgba(23,187,189,.10); pointer-events: none; }
+.page-head--eco .wrap { position: relative; z-index: 1; }
+.page-head__logo--eco img { width: 380px; margin: 6px 0 22px; }
+@media (max-width: 560px) { .page-head__logo--eco img { width: 270px; } .page-head--eco::after { display: none; } }
