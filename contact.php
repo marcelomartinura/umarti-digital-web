@@ -93,7 +93,7 @@ if ($interesRaw === 'newsletter') {
              : ($interesRaw === 'profesionales' ? 'Propuesta Umarti Profesionales'
              : ($interesRaw === 'ecosistema-digital' ? 'Propuesta Ecosistema Digital'
              : ($interesRaw === 'expansion' ? 'Reunión LATAM Market Expansion'
-             : ($interesRaw === 'soluciones' ? 'Diagnóstico ecosistema de soluciones'
+             : ($interesRaw === 'soluciones' ? 'Diagnóstico con partners especializados'
              : ($interesRaw === 'diag-auto' ? 'Diagnóstico de procesos comerciales (automotriz)'
              : ($interesRaw === 'diag-inmo' ? 'Diagnóstico de captación y seguimiento (inmobiliaria)'
              : ($interesRaw === 'diag-pymes' ? 'Diagnóstico de digitalización (pyme)' : 'Agendar una llamada de 20 minutos')))))))));
