@@ -1081,3 +1081,27 @@ button.chip--on { background: var(--ink); color: var(--white); }
 .sectors--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 1000px) { .sectors--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .sectors--4 { grid-template-columns: 1fr; } }
+
+/* Ecosistema Digital */
+.eco-rubros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+.eco-rubro { display: block; text-decoration: none; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--white); color: var(--ink); transition: border-color .2s, transform .2s; }
+.eco-rubro strong { display: block; font-stretch: 110%; }
+.eco-rubro span { font-size: .85rem; color: var(--slate); }
+.eco-rubro:hover { border-color: var(--teal); }
+.eco-rubro--on { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.eco-rubro--on span { color: var(--teal); }
+.eco-rubro--on:hover { transform: translateY(-2px); }
+.eco-nota { margin: 16px 0 0; color: var(--slate); font-size: .95rem; }
+.eco-piezas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 8px; }
+.eco-piezas div { background: var(--white); border-radius: 16px; padding: 22px; border-top: 3px solid var(--teal); }
+.eco-piezas h3 { font-size: 1.05rem; margin-bottom: 6px; }
+.eco-piezas p { color: var(--slate); font-size: .93rem; margin: 0; }
+.eco-demo { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; align-items: center; }
+.eco-demo__img { display: block; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 60px -36px rgba(11,30,47,.45); transition: transform .2s; }
+.eco-demo__img:hover { transform: translateY(-3px); }
+.eco-demo__img img { display: block; width: 100%; height: auto; }
+.eco-demo .ticks { margin-top: 20px; }
+@media (max-width: 1000px) { .eco-rubros { grid-template-columns: repeat(3, minmax(0, 1fr)); } .eco-piezas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .eco-demo { grid-template-columns: 1fr; } .eco-rubros { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .eco-piezas { grid-template-columns: 1fr; } }
+.eco-demo h2 { margin-bottom: 14px; }

@@ -1,0 +1,92 @@
+{{page_header}}
+
+  <section class="section section--tight">
+    <div class="wrap eco-demo">
+      <div>
+        <p class="eyebrow eyebrow--dark">El sitio de ejemplo</p>
+        <h2>Así puede verse tu estudio</h2>
+        <p>Un sitio pensado para contadores: servicios por área, educación financiera, cursos, espacio para anunciantes y acceso de clientes. Navégalo como lo haría un cliente.</p>
+        <div class="landing-actions">
+          <a class="btn" href="/ecosistema-digital/demo/estudio-contable/" target="_blank" rel="noopener">Ver el sitio de ejemplo</a>
+          <a class="link link--dark" href="#presupuesto">Quiero uno así</a>
+        </div>
+        <ul class="ticks">
+          <li>Un contador independiente o un estudio con varios socios</li>
+          <li>Tus servicios, tu equipo, tus colores y tu logo</li>
+          <li>Listo para el celular</li>
+        </ul>
+      </div>
+      <a class="eco-demo__img" href="/ecosistema-digital/demo/estudio-contable/" target="_blank" rel="noopener" aria-label="Abrir el sitio de ejemplo de estudio contable">
+        <picture><source srcset="/assets/img/ecosistema/demo-estudio-contable.webp" type="image/webp"><img src="/assets/img/ecosistema/demo-estudio-contable.jpg" alt="Página de inicio del sitio de ejemplo de un estudio contable" width="1280" height="800" loading="lazy"></picture>
+      </a>
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--dark">Qué incluye para estudios contables</p>
+      <h2>Tu estudio ordenado hacia afuera y hacia adentro</h2>
+      <div class="eco-piezas">
+        <div><h3>Sitio de tu estudio</h3><p>Servicios contables, impositivos y laborales, explicados por área.</p></div>
+        <div><h3>Consultas ordenadas</h3><p>Formulario por tipo de consulta y horario preferido, que llega a tu correo.</p></div>
+        <div><h3>Cursos y capacitaciones</h3><p>Educación financiera para tus clientes y nuevos ingresos para el estudio.</p></div>
+        <div><h3>Agente de atención con IA</h3><p>Responde dudas frecuentes y deriva cada consulta a quien corresponde.</p></div>
+        <div><h3>CRM de clientes</h3><p>Seguimiento de pedidos, documentación pendiente y vencimientos.</p></div>
+        <div><h3>Espacio para anunciantes</h3><p>Banners y contenidos patrocinados, si quieres sumar ingresos.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist section--tight">
+    <div class="wrap startup-band">
+      <div>
+        <p class="eyebrow eyebrow--dark">Paquetes</p>
+        <h2>Desde USD 200 de alta y USD 50 por mes</h2>
+        <p>Esencial, Profesional o Integral, con dominio y alojamiento incluidos. Cursos y CRM en el paquete Integral.</p>
+      </div>
+      <a class="btn" href="/ecosistema-digital/#paquetes">Comparar paquetes</a>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap startup-band">
+      <div>
+        <p class="eyebrow eyebrow--dark">¿Todavía no quieres invertir?</p>
+        <h2>Suma tu ficha gratis al directorio de contadores</h2>
+        <p>Aparece en el directorio con tu especialidad y tu ciudad, y cuando quieras activas tu miniweb.</p>
+      </div>
+      <a class="btn btn--ghost" href="https://profesionales.umartidigital.com/sumate/">Sumar mi ficha gratis</a>
+    </div>
+  </section>
+
+  <section class="section section--mist" id="presupuesto">
+    <div class="wrap split">
+      <div class="split__head">
+        <h2>Pide tu propuesta</h2>
+        <p>Cuéntame tu rubro y lo que necesitas, y te escribo para conversar. Si prefieres, escríbeme directo por WhatsApp.</p>
+        <div class="landing-actions">{{whatsapp_button}}</div>
+      </div>
+      <div>
+        <div class="notice notice--ok" id="form-ok" role="status" hidden>¡Gracias! Recibí tus datos y te escribo pronto.</div>
+        <div class="notice notice--error" id="form-error" role="alert" hidden>No se pudo enviar. Revisa los datos o escríbeme por WhatsApp.</div>
+        <form class="form" action="/contact.php" method="post">
+          <input type="hidden" name="origen" value="ecosistema-contables">
+          <input type="hidden" name="interes" value="ecosistema-digital">
+          <div class="form__row">
+            <label>Tu nombre<input type="text" name="nombre" required autocomplete="name"></label>
+            <label>Rubro o actividad<input type="text" name="empresa" required autocomplete="organization" value="Estudio contable"></label>
+          </div>
+          <div class="form__row">
+            <label>Email<input type="email" name="email" required autocomplete="email"></label>
+            <label><span>WhatsApp <span class="optional">(opcional)</span></span><input type="tel" name="telefono" autocomplete="tel"></label>
+          </div>
+          <label><span>¿Qué paquete te interesa o qué necesitas? <span class="optional">(opcional)</span></span><textarea name="mensaje" rows="4"></textarea></label>
+          <label class="hp" aria-hidden="true">No completar<input type="text" name="sitio" tabindex="-1" autocomplete="off"></label>
+          <p class="form__legal">Al enviar aceptas el <a href="/privacidad/">aviso de privacidad</a>.</p>
+          <button type="submit" class="btn">Quiero mi propuesta</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+{{cta_band}}

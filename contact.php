@@ -13,14 +13,17 @@ const ORIGENES = ['contacto' => '/contacto/', 'hub' => '/hub/',
                   'soluciones' => '/soluciones/',
                   'diag-auto' => '/diagnostico/procesos-comerciales/',
                   'diag-inmo' => '/diagnostico/captacion-inmobiliaria/',
-                  'diag-pymes' => '/diagnostico/digitalizacion/'];
+                  'diag-pymes' => '/diagnostico/digitalizacion/',
+                  'ecosistema-digital' => '/ecosistema-digital/',
+                  'ecosistema-odontologia' => '/ecosistema-digital/odontologia/',
+                  'ecosistema-contables' => '/ecosistema-digital/estudios-contables/'];
 
 $origen = $_POST['origen'] ?? 'contacto';
 $volverA = ORIGENES[$origen] ?? '/contacto/';
 
 function volver($ok, $lead = false) {
     global $volverA, $origen;
-    $ancla = (strpos($volverA, '/presencia-digital/') === 0 || $volverA === '/digitalizacion-optimizada/' || $volverA === '/profesionales/') ? '#presupuesto' : (($volverA === '/expansion-latam/' || $volverA === '/soluciones/') ? '#reunion' : (strpos($volverA, '/diagnostico/') === 0 ? '#diagnostico' : ''));
+    $ancla = (strpos($volverA, '/presencia-digital/') === 0 || strpos($volverA, '/ecosistema-digital/') === 0 || $volverA === '/digitalizacion-optimizada/' || $volverA === '/profesionales/') ? '#presupuesto' : (($volverA === '/expansion-latam/' || $volverA === '/soluciones/') ? '#reunion' : (strpos($volverA, '/diagnostico/') === 0 ? '#diagnostico' : ''));
     $q = 'enviado=' . ($ok ? '1' : '0');
     if ($ok && $lead) {
         // Datos para el evento generate_lead de GA4. Solo origen, interés y la página: nada personal.
@@ -66,11 +69,12 @@ if ($interesRaw === 'newsletter') {
              : ($interesRaw === 'presencia' ? 'Presupuesto de presencia digital'
              : ($interesRaw === 'digitalizacion' ? 'Propuesta de digitalización optimizada'
              : ($interesRaw === 'profesionales' ? 'Propuesta Umarti Profesionales'
+             : ($interesRaw === 'ecosistema-digital' ? 'Propuesta Ecosistema Digital'
              : ($interesRaw === 'expansion' ? 'Reunión LATAM Market Expansion'
              : ($interesRaw === 'soluciones' ? 'Diagnóstico ecosistema de soluciones'
              : ($interesRaw === 'diag-auto' ? 'Diagnóstico de procesos comerciales (automotriz)'
              : ($interesRaw === 'diag-inmo' ? 'Diagnóstico de captación y seguimiento (inmobiliaria)'
-             : ($interesRaw === 'diag-pymes' ? 'Diagnóstico de digitalización (pyme)' : 'Agendar una llamada de 20 minutos'))))))));
+             : ($interesRaw === 'diag-pymes' ? 'Diagnóstico de digitalización (pyme)' : 'Agendar una llamada de 20 minutos')))))))));
     $mensaje  = mb_substr(trim((string)($_POST['mensaje'] ?? '')), 0, 3000);
     if ($interesRaw === 'expansion') {
         $extra = "Sitio web: " . $limpiar($_POST['web'] ?? '') . "\nMercado objetivo: " . $limpiar($_POST['mercado'] ?? '')
