@@ -1194,3 +1194,25 @@ a.eco-cliente .eco-cliente__link::after { content: " →"; }
 .form .form__check input { width: 20px; height: 20px; flex: 0 0 20px; margin: 2px 0 0; padding: 0; accent-color: var(--teal-deep); }
 .form .form__check a { color: var(--teal-deep); }
 .notice a { color: inherit; font-weight: 800; }
+.demo-acceso__ok p { margin: 0 0 10px; font-weight: 400; }
+.notice.demo-acceso__ok a.btn { margin-top: 6px; background: var(--ink); color: var(--white); border-color: var(--ink); }
+
+/* Se adapta a tu profesión (/ecosistema-digital/ y /demo/) */
+.eco-adapta { margin: 22px 0 26px; padding: 18px 22px; border-radius: 14px; background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--teal); }
+.eco-adapta p { margin: 0 0 12px; color: var(--slate); max-width: 70ch; }
+.eco-adapta strong { color: var(--ink); }
+.eco-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.eco-chips li { padding: 4px 12px; border-radius: 999px; background: var(--mist); color: var(--ink); font-size: .85rem; font-weight: 700; }
+
+/* Pantallas de autorización y acceso a la demo (demo/autorizar.php) */
+.demo-admin { min-height: 100vh; display: grid; place-items: start center; padding: 48px 16px; background: var(--mist); }
+.demo-admin__card { width: 100%; max-width: 620px; background: var(--white); border-radius: 18px; border: 1px solid var(--line); padding: clamp(22px, 5vw, 40px); }
+.demo-admin h1 { font-size: clamp(1.6rem, 4vw, 2.1rem); margin: 6px 0 18px; }
+.demo-admin__ficha { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; margin: 0 0 22px; }
+.demo-admin__ficha dt { font-weight: 700; color: var(--slate); }
+.demo-admin__ficha dd { margin: 0; overflow-wrap: anywhere; }
+.demo-admin .form label { color: var(--ink); }
+.demo-admin .form select, .demo-admin__link input { border: 2px solid var(--line); }
+.demo-admin .form__legal { color: var(--slate); }
+.demo-admin__link { display: grid; gap: 6px; font-weight: 700; margin: 0 0 12px; }
+.demo-admin__link input { font: inherit; font-weight: 400; font-size: .85rem; padding: 10px 12px; border-radius: 10px; width: 100%; }

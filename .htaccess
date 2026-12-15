@@ -55,18 +55,6 @@ RewriteRule ^ecosistema-digital/demo/estudio-contable(/.*)?$ /ecosistema-digital
   Header always set Cache-Control "no-store" env=ECO_GATE
 </IfModule>
 
-# 3d. Demo de Umarti Profesionales (/demo/dental/): solo con la cookie umarti_demo que deja
-#     el formulario de /demo/ (contact.php, interes=acceso-demo). Sin cookie, las páginas
-#     (/, index.html, panel.html, precios.html) vuelven a /demo/ con la página pedida en
-#     "ir" y el país (?pais=) intacto (QSA). Los recursos de assets/ quedan libres.
-#     Va en este .htaccess (y no en demo/dental/) porque un .htaccess con RewriteEngine en
-#     una subcarpeta anula las reglas de este (HTTPS, www, no indexar el sitio temporal).
-RewriteCond %{HTTP_COOKIE} !(^|;\s*)umarti_demo=1(;|$)
-RewriteRule ^demo/dental/((index|panel|precios)\.html)?$ /demo/?ir=$1 [R=302,QSA,L,E=DEMO_GATE:1]
-<IfModule mod_headers.c>
-  Header always set Cache-Control "no-store" env=DEMO_GATE
-</IfModule>
-
 # >>> notas del sitio anterior (generado)
 RewriteRule ^colaboradores\-motivados\-el\-motor\-silencioso\-de\-las\-empresas\-que\-crecen\-copy/?$ https://www.umartidigital.com/hub/colaboradores-motivados/ [R=301,L]
 RewriteRule ^la\-movilidad\-en\-transicion\-los\-retos\-digitales\-que\-marcaran\-el\-futuro\-del\-sector\-automotriz/?$ https://www.umartidigital.com/hub/movilidad-en-transicion/ [R=301,L]
@@ -102,10 +90,20 @@ RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
 
 # ---------------------------------------------------------------------------
+# 7. Demo de Umarti Profesionales: /demo/dental/ (y index, panel y precios .html) se sirven
+#    por demo/ver.php, que valida la cookie firmada (HMAC) y hace readfile() del HTML, o
+#    vuelve a /demo/ (solicitud de acceso). La URL no cambia; los assets/ quedan libres.
+#    Va después de HTTPS y www para que nunca se redirija a la URL interna de ver.php.
+#    Acá y no en demo/dental/: un .htaccess con RewriteEngine en una subcarpeta anula las
+#    reglas de este. Detalle del flujo en demo/LEEME.md.
+RewriteRule ^demo/dental/(?:(index|panel|precios)\.html)?$ /demo/ver.php?p=$1 [QSA,L]
+
+# ---------------------------------------------------------------------------
 # No exponer archivos del repositorio ni el generador
 RedirectMatch 404 ^/\.git
 RedirectMatch 404 ^/_build
 RedirectMatch 404 ^/README\.md$
+RedirectMatch 404 ^/demo/(lib\.php|LEEME\.md)$
 
 # Página 404 propia (responde con código 404 real)
 ErrorDocument 404 /404.html

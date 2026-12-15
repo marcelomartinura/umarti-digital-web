@@ -6,8 +6,8 @@
 <title data-t-titulo="sitio">Sonrisa Querétaro · Consultorio dental (demo)</title>
 <meta name="description" content="Sitio de demostración de Umarti Profesionales: consultorio dental ficticio en Querétaro con agenda de citas en línea, WhatsApp y blog.">
 <meta name="robots" content="noindex, nofollow">
-<script>/* Acceso: sin la cookie del formulario de /demo/ vuelve a la página de acceso (respaldo del .htaccess). */
-(function(){if(location.protocol!=="file:"&&!/(^|;\s*)umarti_demo=1(;|$)/.test(document.cookie)){var q=new URLSearchParams(location.search),p=q.get("pais");location.replace("/demo/?ir="+(p?"&pais="+encodeURIComponent(p):"")+location.hash);}})();</script>
+<script>/* Acceso: sin la cookie de acceso vuelve a /demo/. Respaldo: la firma la valida demo/ver.php (ver .htaccess). */
+(function(){if(location.protocol!=="file:"&&!/(^|;\s*)umarti_demo=[^;]/.test(document.cookie)){var q=new URLSearchParams(location.search),p=q.get("pais");location.replace("/demo/?ir="+(p?"&pais="+encodeURIComponent(p):"")+location.hash);}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -24,6 +24,7 @@
       <a href="panel.html">Panel (plan Integral)</a>
       <a href="precios.html">Planes y precios</a>
     </nav>
+    <span class="demo-bar__adapta">Ejemplo para odontología: lo adaptamos a tu profesión. <a href="/ecosistema-digital/#presupuesto">Quiero el mío adaptado</a></span>
   </div>
 </div>
 
@@ -82,6 +83,19 @@
           </g>
         </svg>
       </div>
+    </div>
+  </section>
+
+  <section class="demo-adapta" aria-label="Se adapta a tu profesión">
+    <div class="wrap demo-adapta__box">
+      <div>
+        <p class="demo-adapta__tag">Ejemplo · rubro odontología</p>
+        <p class="demo-adapta__txt"><strong>Este es un ejemplo para el rubro odontología.</strong> Lo adaptamos a cualquier profesional o negocio según lo que necesites: colores, textos, contenido, herramientas, agenda y panel.</p>
+        <ul class="demo-adapta__chips" aria-label="Ejemplos de rubros">
+          <li>Contadores</li><li>Psicólogos</li><li>Nutricionistas</li><li>Clínicas estéticas</li><li>Fisioterapeutas</li><li>Médicos</li><li>Abogados</li><li>Y tu negocio</li>
+        </ul>
+      </div>
+      <a class="btn btn-primary" href="/ecosistema-digital/#presupuesto">Quiero el mío adaptado</a>
     </div>
   </section>
 

@@ -301,3 +301,16 @@ section[id] { scroll-margin-top: 72px; }
 /* Selector de país de la demo (lo agrega assets/pais.js en la franja superior) */
 .demo-pais { display: inline-flex; align-items: center; gap: 8px; font-size: .82rem; color: #cfe0ee; }
 .demo-pais select { font: inherit; font-weight: 700; color: #12263a; background: #fff; border: 0; border-radius: 999px; padding: .3em 1.8em .3em .8em; width: auto; cursor: pointer; }
+
+/* Se adapta a tu profesión (bloque de la demo) */
+.demo-bar__adapta { flex-basis: 100%; color: #cfe3f1; }
+.demo-bar__adapta a { color: #9fd8c0; opacity: 1; font-weight: 700; text-decoration: underline; }
+.demo-adapta { padding: 28px 0; background: var(--blue-soft); }
+.demo-adapta__box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; }
+.demo-adapta__box > div { flex: 1 1 520px; min-width: 0; }
+.demo-adapta__tag { display: inline-block; margin: 0 0 8px; padding: 3px 10px; border-radius: 999px; background: var(--ink); color: #9fd8c0; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.demo-adapta__txt { margin: 0 0 12px; color: var(--ink-2); }
+.demo-adapta__txt strong { color: var(--ink); }
+.demo-adapta__chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.demo-adapta__chips li { padding: 4px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: .85rem; font-weight: 600; color: var(--ink); }
+.demo-adapta--panel { margin: 0 0 20px; padding: 20px; border-radius: var(--radius); }
