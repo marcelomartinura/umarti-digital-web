@@ -1,4 +1,4 @@
-# Demo de Umarti Profesionales. El acceso con cookie está en el .htaccess de la raíz
+# Demo de Umarti Ecosistema Digital. El acceso con cookie está en el .htaccess de la raíz
 # (bloque 3d): aquí NO va RewriteEngine, porque anularía las reglas de la raíz.
 <IfModule mod_headers.c>
   # Nunca indexar la demo

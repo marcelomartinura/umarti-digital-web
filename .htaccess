@@ -90,7 +90,7 @@ RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
 
 # ---------------------------------------------------------------------------
-# 7. Demo de Umarti Profesionales: /demo/dental/ (y index, panel y precios .html) se sirven
+# 7. Demo de Umarti Ecosistema Digital: /demo/dental/ (y index, panel y precios .html) se sirven
 #    por demo/ver.php, que valida la cookie firmada (HMAC) y hace readfile() del HTML, o
 #    vuelve a /demo/ (solicitud de acceso). La URL no cambia; los assets/ quedan libres.
 #    Va después de HTTPS y www para que nunca se redirija a la URL interna de ver.php.

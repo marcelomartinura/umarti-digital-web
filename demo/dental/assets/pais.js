@@ -1,4 +1,4 @@
-/* Demo Umarti Profesionales · configuración por país.
+/* Demo Umarti Ecosistema Digital · configuración por país.
    Un mismo sitio para México (mx), Argentina (ar) y otro país / Latam (latam).
    Elección: ?pais=mx|ar|latam en la URL; si no viene, se detecta por la zona horaria.
    El HTML trae el texto de México; aquí solo se reemplaza lo que cambia en cada país:
