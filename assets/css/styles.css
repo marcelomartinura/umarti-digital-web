@@ -1157,3 +1157,9 @@ a.eco-cliente .eco-cliente__link::after { content: " →"; }
 .page-head--split h1 { font-size: clamp(2.2rem, 4.2vw, 3.4rem); }
 .page-head--split::after { display: none; }
 @media (max-width: 900px) { .page-head__split { grid-template-columns: 1fr; gap: 28px; } }
+/* Paquete que todavía no está disponible */
+.plan-card--pronto { position: relative; border-style: dashed; }
+.plan-card__badge { position: absolute; top: 18px; right: 18px; padding: 4px 10px; border-radius: 999px; background: var(--ink); color: var(--teal); font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.plan-card--pronto .plan-card__price { background: transparent; border: 1px dashed var(--line); }
+.eco-paq .eco-paq--pronto { border-style: dashed; background: transparent; }
+.eco-paq--pronto .eco-paq__precio { color: var(--teal-deep); }
