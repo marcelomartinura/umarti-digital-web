@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Panel de seguimiento (demo)</title>
+<title data-t-titulo="panel">Panel de seguimiento (demo)</title>
 <meta name="description" content="Demo del panel de seguimiento de Umarti Profesionales (plan Integral) con datos ficticios de un consultorio dental.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,12 +29,12 @@
   <aside class="panel-side">
     <a class="logo" href="index.html">
       <svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#1f6fb2"/><path d="M11 10c2.3-1.2 4.6 0 7 0s4.7-1.2 7 0c2.3 1.2 2.3 5.8 1.2 9.2-1.2 2.4-1.2 7-3.5 7-1.2 0-1.2-4.6-4.7-4.6s-3.5 4.6-4.7 4.6c-2.3 0-2.3-4.6-3.5-7C8.7 15.8 8.7 11.2 11 10z" fill="#fff"/><circle cx="27" cy="9" r="3" fill="#7fd3b1"/></svg>
-      <span>Sonrisa Querétaro<small>Panel de seguimiento</small></span>
+      <span><span data-clinica>Sonrisa Querétaro</span><small>Panel de seguimiento</small></span>
     </a>
     <div class="tabs" role="tablist" aria-label="Secciones del panel">
       <button class="tab" role="tab" aria-selected="true" aria-controls="v-resumen" id="t-resumen">Resumen del mes</button>
       <button class="tab" role="tab" aria-selected="false" aria-controls="v-pacientes" id="t-pacientes">Pacientes <span class="count" id="c-pacientes"></span></button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="v-citas" id="t-citas">Próximas citas <span class="count" id="c-citas"></span></button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="v-citas" id="t-citas"><span data-t="p_citas_tab">Próximas citas</span> <span class="count" id="c-citas"></span></button>
       <button class="tab" role="tab" aria-selected="false" aria-controls="v-recontactar" id="t-recontactar">Recontactar <span class="count" id="c-recontactar"></span></button>
       <button class="tab" role="tab" aria-selected="false" aria-controls="v-resenas" id="t-resenas">Reseñas <span class="count" id="c-resenas"></span></button>
       <button class="tab" role="tab" aria-selected="false" aria-controls="v-red" id="t-red">Red Dental <span class="tag amber" style="font-size:.65rem">Próximamente</span></button>
@@ -53,8 +53,8 @@
     <!-- Resumen -->
     <section class="view active" id="v-resumen" role="tabpanel" aria-labelledby="t-resumen" style="padding:0">
       <div class="kpis">
-        <div class="kpi"><div class="label">Visitas al sitio</div><div class="value">1,240</div><div class="delta up">▲ 18 % vs. mes anterior</div></div>
-        <div class="kpi"><div class="label">Citas reservadas en línea</div><div class="value">58</div><div class="delta up">▲ 12 citas más</div></div>
+        <div class="kpi"><div class="label">Visitas al sitio</div><div class="value" data-t="p_visitas">1,240</div><div class="delta up">▲ 18 % vs. mes anterior</div></div>
+        <div class="kpi"><div class="label" data-t="p_kpi_citas">Citas reservadas en línea</div><div class="value">58</div><div class="delta up" data-t="p_kpi_citas_d">▲ 12 citas más</div></div>
         <div class="kpi"><div class="label">Mensajes de WhatsApp</div><div class="value">96</div><div class="delta up">▲ 9 %</div></div>
         <div class="kpi"><div class="label">Reseñas nuevas en Google</div><div class="value">7</div><div class="delta down">▼ 2 menos</div></div>
       </div>
@@ -66,7 +66,7 @@
             <details style="margin-top:10px"><summary class="small" style="cursor:pointer;color:var(--blue);font-weight:700">Ver como tabla</summary><div class="table-wrap" style="margin-top:8px"><table id="chart-table"><thead><tr><th>Semana</th><th class="num">Visitas</th></tr></thead><tbody></tbody></table></div></details>
           </div>
           <div class="panel-card">
-            <h2>De dónde llegan las citas</h2>
+            <h2 data-t="p_origen">De dónde llegan las citas</h2>
             <ul class="list" id="origen"></ul>
           </div>
         </div>
@@ -74,7 +74,7 @@
           <div class="panel-card">
             <h2>Para hacer hoy</h2>
             <ul class="list">
-              <li><span><span class="who">Confirmar 4 citas de mañana</span><br><span class="meta">El recordatorio por correo ya salió</span></span><span class="tag">Citas</span></li>
+              <li><span><span class="who" data-t="p_hoy1">Confirmar 4 citas de mañana</span><br><span class="meta">El recordatorio por correo ya salió</span></span><span class="tag">Citas</span></li>
               <li><span><span class="who">Escribir a 5 pacientes sin volver</span><br><span class="meta">Más de 6 meses desde su última visita</span></span><span class="tag amber">Recontactar</span></li>
               <li><span><span class="who">Pedir reseña a 2 pacientes</span><br><span class="meta">Atendidos esta semana</span></span><span class="tag green">Reseñas</span></li>
             </ul>
@@ -84,8 +84,8 @@
             <p class="small">Lo que Umarti Digital revisa contigo cada mes:</p>
             <ul class="list small">
               <li><span>Nota del blog más leída</span><strong>Limpieza dental</strong></li>
-              <li><span>Búsqueda que más trae visitas</span><strong>"dentista en Querétaro"</strong></li>
-              <li><span>Citas que no se presentaron</span><strong>3 de 58</strong></li>
+              <li><span>Búsqueda que más trae visitas</span><strong data-t="p_busqueda">"dentista en Querétaro"</strong></li>
+              <li><span data-t="p_ausentes_l">Citas que no se presentaron</span><strong>3 de 58</strong></li>
               <li><span>Perfil de Google: llamadas</span><strong>41</strong></li>
             </ul>
           </div>
@@ -104,7 +104,7 @@
     <!-- Próximas citas -->
     <section class="view" id="v-citas" role="tabpanel" aria-labelledby="t-citas" style="padding:0">
       <div class="panel-card">
-        <h2>Próximas citas</h2>
+        <h2 data-t="p_citas_h2">Próximas citas</h2>
         <div class="table-wrap"><table class="stack" id="tabla-citas"><thead><tr><th>Fecha</th><th>Hora</th><th>Paciente</th><th>Tipo</th><th>Reservó por</th><th>Recordatorio</th></tr></thead><tbody></tbody></table></div>
       </div>
     </section>
@@ -115,7 +115,7 @@
         <h2>No volvieron en 6 meses</h2>
         <p class="small muted">Pacientes cuya última visita fue hace más de 6 meses. Un mensaje a tiempo recupera citas de limpieza y control.</p>
         <ul class="list" id="lista-recontactar"></ul>
-        <p class="small muted" style="margin-top:10px">Mensaje sugerido: "Hola, [nombre]. Ya pasaron 6 meses desde tu última limpieza en Sonrisa Querétaro. ¿Te reservamos una cita? Puedes elegir día y hora aquí: [enlace]".</p>
+        <p class="small muted" style="margin-top:10px" data-t="p_msg">Mensaje sugerido: "Hola, [nombre]. Ya pasaron 6 meses desde tu última limpieza en Sonrisa Querétaro. ¿Te reservamos una cita? Puedes elegir día y hora aquí: [enlace]".</p>
       </div>
     </section>
 
@@ -148,13 +148,13 @@
             <h2>Mensajes con tu técnico <span class="tag gray">Laboratorio de ejemplo</span></h2>
             <div class="mock-chat">
               <div class="bubble">Corona de zirconia del paciente 0142 lista para prueba el jueves.</div>
-              <div class="bubble me">Perfecto, ¿me confirmas el color A2?</div>
-              <div class="bubble">Confirmado, A2. Te envío fotos antes de mandarla.</div>
+              <div class="bubble me" data-t="p_chat2">Perfecto, ¿me confirmas el color A2?</div>
+              <div class="bubble" data-t="p_chat3">Confirmado, A2. Te envío fotos antes de mandarla.</div>
             </div>
-            <input type="text" disabled placeholder="Escribe un mensaje..." style="margin-top:10px">
+            <input type="text" disabled placeholder="Escribe un mensaje..." data-ta="placeholder:p_chat_ph" style="margin-top:10px">
           </div>
         </div>
-        <p class="small muted" style="margin-top:16px">¿Eres técnico dental o tienes un depósito? Esta sección estará disponible más adelante.</p>
+        <p class="small muted" style="margin-top:16px" data-t="p_red_pie">¿Eres técnico dental o tienes un depósito? Esta sección estará disponible más adelante.</p>
       </div>
     </section>
   </main>
@@ -170,6 +170,7 @@
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
+<script src="assets/pais.js"></script>
 <script src="assets/panel.js"></script>
 </body>
 </html>

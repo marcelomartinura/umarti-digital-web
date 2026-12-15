@@ -6,11 +6,14 @@
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
   var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
-  var fmt = new Intl.NumberFormat("es-MX");
+  // País de la demo (assets/pais.js): idioma de fechas y nombres ficticios locales.
+  var PAIS = window.DEMO_PAIS, CFG = PAIS.cfg, LOC = CFG.locale;
+  var fmt = { format: PAIS.fmtNum };
+  function P(i) { return "Paciente Ejemplo " + (i < 10 ? "0" : "") + i + " · " + CFG.pacientes[i - 1]; }
 
   function dias(n) { var d = new Date(hoy); d.setDate(d.getDate() + n); return d; }
-  function corta(d) { return d.toLocaleDateString("es-MX", { day: "numeric", month: "short", year: d.getFullYear() !== hoy.getFullYear() ? "numeric" : undefined }); }
-  function diaSemana(d) { return d.toLocaleDateString("es-MX", { weekday: "short", day: "numeric", month: "short" }); }
+  function corta(d) { return d.toLocaleDateString(LOC, { day: "numeric", month: "short", year: d.getFullYear() !== hoy.getFullYear() ? "numeric" : undefined }); }
+  function diaSemana(d) { return d.toLocaleDateString(LOC, { weekday: "short", day: "numeric", month: "short" }); }
   function hace(d) {
     var n = Math.round((hoy - d) / 86400000);
     if (n === 0) return "hoy";
@@ -24,22 +27,22 @@
     clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove("show"); }, 3500);
   }
 
-  var mesTxt = hoy.toLocaleDateString("es-MX", { month: "long", year: "numeric" });
+  var mesTxt = hoy.toLocaleDateString(LOC, { month: "long", year: "numeric" });
   $("#periodo").textContent = "Periodo: " + mesTxt + " · actualizado hoy";
 
   /* Pacientes ficticios (nombres inventados) */
   var pacientes = [
-    { n: "Paciente Ejemplo 01 · Mariana G.", t: "Limpieza", v: -12, c: -2, canal: "WhatsApp" },
-    { n: "Paciente Ejemplo 02 · Jorge R.", t: "Resina (2 piezas)", v: -20, c: -20, canal: "Correo" },
-    { n: "Paciente Ejemplo 03 · Lucía M.", t: "Ortodoncia, control", v: -27, c: -5, canal: "WhatsApp" },
-    { n: "Paciente Ejemplo 04 · Carlos V.", t: "Endodoncia", v: -41, c: -9, canal: "Teléfono" },
-    { n: "Paciente Ejemplo 05 · Fernanda S.", t: "Blanqueamiento", v: -63, c: -63, canal: "Correo" },
-    { n: "Paciente Ejemplo 06 · Ricardo P.", t: "Primera consulta", v: -95, c: -30, canal: "WhatsApp" },
-    { n: "Paciente Ejemplo 07 · Ana L.", t: "Limpieza", v: -190, c: -190, canal: "Correo" },
-    { n: "Paciente Ejemplo 08 · Diego H.", t: "Limpieza", v: -205, c: -150, canal: "WhatsApp" },
-    { n: "Paciente Ejemplo 09 · Paola T.", t: "Resina", v: -232, c: -232, canal: "Teléfono" },
-    { n: "Paciente Ejemplo 10 · Luis A.", t: "Limpieza", v: -260, c: -200, canal: "Correo" },
-    { n: "Paciente Ejemplo 11 · Sofía C.", t: "Primera consulta", v: -300, c: -300, canal: "WhatsApp" }
+    { n: P(1), t: "Limpieza", v: -12, c: -2, canal: "WhatsApp" },
+    { n: P(2), t: "Resina (2 piezas)", v: -20, c: -20, canal: "Correo" },
+    { n: P(3), t: "Ortodoncia, control", v: -27, c: -5, canal: "WhatsApp" },
+    { n: P(4), t: "Endodoncia", v: -41, c: -9, canal: "Teléfono" },
+    { n: P(5), t: "Blanqueamiento", v: -63, c: -63, canal: "Correo" },
+    { n: P(6), t: "Primera consulta", v: -95, c: -30, canal: "WhatsApp" },
+    { n: P(7), t: "Limpieza", v: -190, c: -190, canal: "Correo" },
+    { n: P(8), t: "Limpieza", v: -205, c: -150, canal: "WhatsApp" },
+    { n: P(9), t: "Resina", v: -232, c: -232, canal: "Teléfono" },
+    { n: P(10), t: "Limpieza", v: -260, c: -200, canal: "Correo" },
+    { n: P(11), t: "Primera consulta", v: -300, c: -300, canal: "WhatsApp" }
   ];
   var SEIS_MESES = 182;
 
@@ -71,14 +74,14 @@
 
   /* Próximas citas */
   var citas = [
-    { d: 0, h: "17:30", n: "Paciente Ejemplo 03 · Lucía M.", t: "Ortodoncia, control", por: "Sitio web", r: "Enviado" },
-    { d: 1, h: "09:00", n: "Paciente Ejemplo 12 · Tomás B.", t: "Primera consulta", por: "Sitio web", r: "Enviado" },
-    { d: 1, h: "10:30", n: "Paciente Ejemplo 01 · Mariana G.", t: "Resina", por: "WhatsApp", r: "Enviado" },
-    { d: 1, h: "12:00", n: "Paciente Ejemplo 13 · Elena F.", t: "Limpieza dental", por: "Sitio web", r: "Enviado" },
-    { d: 1, h: "16:00", n: "Paciente Ejemplo 14 · Mateo D.", t: "Urgencia", por: "Sitio web", r: "Enviado" },
-    { d: 2, h: "11:00", n: "Paciente Ejemplo 04 · Carlos V.", t: "Endodoncia (2.ª sesión)", por: "Teléfono", r: "Programado" },
-    { d: 3, h: "13:00", n: "Paciente Ejemplo 15 · Valeria N.", t: "Limpieza dental", por: "Sitio web", r: "Programado" },
-    { d: 4, h: "09:30", n: "Paciente Ejemplo 06 · Ricardo P.", t: "Resina", por: "WhatsApp", r: "Programado" }
+    { d: 0, h: "17:30", n: P(3), t: "Ortodoncia, control", por: "Sitio web", r: "Enviado" },
+    { d: 1, h: "09:00", n: P(12), t: "Primera consulta", por: "Sitio web", r: "Enviado" },
+    { d: 1, h: "10:30", n: P(1), t: "Resina", por: "WhatsApp", r: "Enviado" },
+    { d: 1, h: "12:00", n: P(13), t: "Limpieza dental", por: "Sitio web", r: "Enviado" },
+    { d: 1, h: "16:00", n: P(14), t: "Urgencia", por: "Sitio web", r: "Enviado" },
+    { d: 2, h: "11:00", n: P(4), t: "Endodoncia (2.ª sesión)", por: "Teléfono", r: "Programado" },
+    { d: 3, h: "13:00", n: P(15), t: "Limpieza dental", por: "Sitio web", r: "Programado" },
+    { d: 4, h: "09:30", n: P(6), t: "Resina", por: "WhatsApp", r: "Programado" }
   ];
   (function () {
     var tb = $("#tabla-citas tbody");
@@ -120,12 +123,12 @@
   /* Reseñas pedidas */
   (function () {
     var res = [
-      { n: "Paciente Ejemplo 01 · Mariana G.", d: -2, e: "Dejó reseña", s: 5 },
-      { n: "Paciente Ejemplo 02 · Jorge R.", d: -6, e: "Dejó reseña", s: 5 },
-      { n: "Paciente Ejemplo 03 · Lucía M.", d: -4, e: "Pedida, sin respuesta" },
-      { n: "Paciente Ejemplo 04 · Carlos V.", d: -9, e: "Dejó reseña", s: 4 },
-      { n: "Paciente Ejemplo 12 · Tomás B.", d: -1, e: "Por pedir" },
-      { n: "Paciente Ejemplo 13 · Elena F.", d: -1, e: "Por pedir" }
+      { n: P(1), d: -2, e: "Dejó reseña", s: 5 },
+      { n: P(2), d: -6, e: "Dejó reseña", s: 5 },
+      { n: P(3), d: -4, e: "Pedida, sin respuesta" },
+      { n: P(4), d: -9, e: "Dejó reseña", s: 4 },
+      { n: P(12), d: -1, e: "Por pedir" },
+      { n: P(13), d: -1, e: "Por pedir" }
     ];
     var ul = $("#lista-resenas");
     res.forEach(function (r) {
@@ -146,7 +149,7 @@
     $("#kpi-resenas").innerHTML =
       '<div class="kpi"><div class="label">Pedidas este mes</div><div class="value">' + pedidas + '</div></div>' +
       '<div class="kpi"><div class="label">Recibidas</div><div class="value">' + dejadas + '</div></div>' +
-      '<div class="kpi"><div class="label">Calificación en Google</div><div class="value">4.8</div></div>';
+      '<div class="kpi"><div class="label">Calificación en Google</div><div class="value">' + (PAIS.codigo === "ar" ? "4,8" : "4.8") + '</div></div>';
     $("#c-resenas").textContent = res.filter(function (r) { return r.e === "Por pedir"; }).length + " por pedir";
   })();
 
@@ -201,7 +204,7 @@
   })();
 
   /* Pestañas */
-  var titulos = { resumen: "Resumen del mes", pacientes: "Pacientes", citas: "Próximas citas", recontactar: "Recontactar", resenas: "Reseñas", red: "Red Dental" };
+  var titulos = { resumen: "Resumen del mes", pacientes: "Pacientes", citas: CFG.t.p_citas_tab || "Próximas citas", recontactar: "Recontactar", resenas: "Reseñas", red: "Red Dental" };
   function abrir(id) {
     $$(".tab").forEach(function (t) { t.setAttribute("aria-selected", String(t.id === "t-" + id)); });
     $$(".view").forEach(function (v) { v.classList.toggle("active", v.id === "v-" + id); });
