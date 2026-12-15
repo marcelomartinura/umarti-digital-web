@@ -1185,3 +1185,12 @@ a.eco-cliente .eco-cliente__link::after { content: " →"; }
 @media (max-width: 1000px) { .planes--3 { grid-template-columns: 1fr; max-width: 560px; } .pro-terms { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .pro-demo { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .pro-terms { grid-template-columns: 1fr; } .page-head .landing-actions .btn { flex: 1 1 auto; } }
+
+/* Acceso a la demo de Umarti Profesionales (/demo/) */
+.demo-acceso__lista { margin: 18px 0 0; padding-left: 1.2em; color: var(--slate); max-width: 46ch; }
+.demo-acceso__lista li { margin: 0 0 8px; }
+.demo-acceso__lista strong { color: var(--ink); }
+.form .form__check { display: flex; align-items: flex-start; gap: 10px; font-weight: 400; font-size: 0.92rem; }
+.form .form__check input { width: 20px; height: 20px; flex: 0 0 20px; margin: 2px 0 0; padding: 0; accent-color: var(--teal-deep); }
+.form .form__check a { color: var(--teal-deep); }
+.notice a { color: inherit; font-weight: 800; }

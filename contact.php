@@ -16,7 +16,8 @@ const ORIGENES = ['contacto' => '/contacto/', 'hub' => '/hub/',
                   'diag-pymes' => '/diagnostico/digitalizacion/',
                   'ecosistema-digital' => '/ecosistema-digital/',
                   'ecosistema-odontologia' => '/ecosistema-digital/odontologia/',
-                  'ecosistema-contables' => '/ecosistema-digital/estudios-contables/'];
+                  'ecosistema-contables' => '/ecosistema-digital/estudios-contables/',
+                  'demo-acceso' => '/demo/'];
 
 $origen = $_POST['origen'] ?? 'contacto';
 $volverA = ORIGENES[$origen] ?? '/contacto/';
@@ -77,6 +78,50 @@ if ($esDemo) {
     setcookie('eco_demo', '1', ['expires' => time() + 90 * 86400, 'path' => '/', 'secure' => true, 'samesite' => 'Lax']);
     // Ve el ejemplo aunque el correo falle; generate_lead solo si el envío fue real.
     volver(true, $ok);
+}
+
+if ($interesRaw === 'acceso-demo') {
+    // Acceso a la demo de Umarti Profesionales (/demo/dental/): deja sus datos, recibe la
+    // cookie umarti_demo (ver .htaccess, bloque 3d) y entra a la demo del país que eligió.
+    $paises = ['mx' => 'México', 'ar' => 'Argentina', 'latam' => 'Otro país'];
+    $pais = $_POST['pais'] ?? '';
+    if (!isset($paises[$pais])) $pais = 'latam';
+    // Página de la demo a la que quería ir: [archivo, ancla]
+    $destinos = ['' => ['', ''], 'sitio' => ['', ''], 'index.html' => ['', ''], 'agenda' => ['', '#agenda'],
+                 'panel' => ['panel.html', ''], 'panel.html' => ['panel.html', ''],
+                 'precios' => ['precios.html', ''], 'precios.html' => ['precios.html', '']];
+    $ir = (string)($_POST['ir'] ?? '');
+    if (!isset($destinos[$ir])) $ir = '';
+    $rubro    = $limpiar($_POST['rubro'] ?? '', 120);
+    $telefono = $limpiar($_POST['telefono'] ?? '', 40);
+    $nombre   = mb_substr($nombre, 0, 120);
+    if ($nombre === '' || !$email || $rubro === '' || ($_POST['consentimiento'] ?? '') !== '1') {
+        header('Location: /demo/?enviado=0&pais=' . $pais . ($ir !== '' ? '&ir=' . rawurlencode($ir) : ''), true, 303);
+        exit;
+    }
+    $asunto = "Acceso a la demo de Umarti Profesionales: $nombre ({$paises[$pais]})";
+    $cuerpo = "Dejó sus datos para ver la demo de Umarti Profesionales (consultorio dental)\n"
+            . "Nombre: $nombre\nEmail: $email\nWhatsApp: $telefono\nProfesión o rubro: $rubro\n"
+            . "País: {$paises[$pais]}\nAceptó el aviso de privacidad: sí\n"
+            . "Fecha: " . date('Y-m-d H:i:s T') . "\n";
+    $cabeceras = "From: Umarti Digital <" . REMITENTE . ">\r\n"
+               . "Reply-To: $email\r\n"
+               . "Content-Type: text/plain; charset=UTF-8\r\n";
+    $ok = @mail(DESTINO, '=?UTF-8?B?' . base64_encode($asunto) . '?=', $cuerpo, $cabeceras);
+    if (!$ok) {
+        // No perder al lead: queda en el registro de errores de PHP (hPanel) y, si se puede,
+        // en un archivo fuera de la carpeta pública (al lado de public_html, no se sirve por web).
+        $linea = date('c') . "\tACCESO DEMO SIN CORREO\t$nombre\t$email\t$telefono\t$rubro\t{$paises[$pais]}\n";
+        error_log('umarti: ' . trim($linea));
+        @file_put_contents(dirname(__DIR__) . '/umarti-leads-demo-fallidos.log', $linea, FILE_APPEND | LOCK_EX);
+    }
+    // La cookie abre /demo/dental/ (ver .htaccess). Dura 90 días. Sin HttpOnly: el chequeo
+    // de respaldo en JavaScript de las páginas de la demo la lee.
+    setcookie('umarti_demo', '1', ['expires' => time() + 90 * 86400, 'path' => '/demo/', 'secure' => true, 'samesite' => 'Lax']);
+    [$archivo, $ancla] = $destinos[$ir];
+    header('Cache-Control: no-store');
+    header('Location: /demo/dental/' . $archivo . '?pais=' . $pais . $ancla, true, 303);
+    exit;
 }
 
 if ($interesRaw === 'newsletter') {

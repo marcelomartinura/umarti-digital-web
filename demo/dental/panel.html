@@ -6,6 +6,8 @@
 <title data-t-titulo="panel">Panel de seguimiento (demo)</title>
 <meta name="description" content="Demo del panel de seguimiento de Umarti Profesionales (plan Integral) con datos ficticios de un consultorio dental.">
 <meta name="robots" content="noindex, nofollow">
+<script>/* Acceso: sin la cookie del formulario de /demo/ vuelve a la página de acceso (respaldo del .htaccess). */
+(function(){if(location.protocol!=="file:"&&!/(^|;\s*)umarti_demo=1(;|$)/.test(document.cookie)){var q=new URLSearchParams(location.search),p=q.get("pais");location.replace("/demo/?ir=panel"+(p?"&pais="+encodeURIComponent(p):"")+location.hash);}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">

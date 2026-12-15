@@ -1,0 +1,81 @@
+{{page_header}}
+
+  <section class="section section--mist" id="acceso">
+    <div class="wrap split">
+      <div class="split__head">
+        <p class="eyebrow eyebrow--dark">Demo de Umarti Profesionales</p>
+        <h2>Recorre un consultorio funcionando</h2>
+        <p>Déjanos tus datos y entra a la demo de un consultorio dental con datos ficticios. Vas a poder recorrerla como lo haría un paciente y como la usaría el profesional:</p>
+        <ul class="demo-acceso__lista">
+          <li><strong>El sitio del consultorio</strong>: servicios, equipo, reseñas, blog y WhatsApp.</li>
+          <li><strong>La agenda de turnos</strong>: tipo de turno, día y hora, con confirmación y recordatorio.</li>
+          <li><strong>El panel de seguimiento</strong>: visitas, turnos, mensajes y pacientes para volver a contactar.</li>
+          <li><strong>Los planes y precios</strong>, en la moneda de tu país.</li>
+        </ul>
+        <p>El acceso queda guardado en este navegador durante 90 días.</p>
+      </div>
+      <div>
+        <div class="notice notice--ok" id="demo-ya" role="status" hidden>Ya tienes acceso a la demo. <a href="/demo/dental/" id="demo-ya-link">Entrar a la demo</a></div>
+        <div class="notice notice--error" id="form-error" role="alert" hidden>No pudimos abrir la demo. Revisa tu nombre, tu email, tu rubro y la casilla del aviso de privacidad, y vuelve a intentarlo.</div>
+        <form class="form" action="/contact.php" method="post" id="demo-acceso-form">
+          <input type="hidden" name="origen" value="demo-acceso">
+          <input type="hidden" name="interes" value="acceso-demo">
+          <input type="hidden" name="ir" id="demo-ir" value="">
+          <div class="form__row">
+            <label>Tu nombre<input type="text" name="nombre" required maxlength="120" autocomplete="name"></label>
+            <label>Email<input type="email" name="email" required maxlength="160" autocomplete="email"></label>
+          </div>
+          <div class="form__row">
+            <label><span>WhatsApp <span class="optional">(opcional)</span></span><input type="tel" name="telefono" maxlength="40" autocomplete="tel"></label>
+            <label>Profesión o rubro<input type="text" name="rubro" required maxlength="120" placeholder="Ej.: odontología, nutrición"></label>
+          </div>
+          <label>País
+            <select name="pais" id="demo-pais">
+              <option value="mx">México</option>
+              <option value="ar">Argentina</option>
+              <option value="latam" selected>Otro país</option>
+            </select>
+          </label>
+          <label class="hp" aria-hidden="true">No completar<input type="text" name="sitio" tabindex="-1" autocomplete="off"></label>
+          <label class="form__check"><input type="checkbox" name="consentimiento" value="1" required> <span>Acepto el <a href="/privacidad/" target="_blank" rel="noopener">aviso de privacidad</a> y que Umarti Digital me contacte sobre Umarti Profesionales.</span></label>
+          <button type="submit" class="btn">Entrar a la demo</button>
+          <p class="form__legal">Consultorio, personas y datos de la demo son ficticios.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script>
+  (function () {
+    "use strict";
+    var q = new URLSearchParams(location.search);
+    var IR = { "": "", "sitio": "", "index.html": "", "agenda": "#agenda", "panel": "panel.html", "panel.html": "panel.html", "precios": "precios.html", "precios.html": "precios.html" };
+    var MX = ["America/Mexico_City", "America/Monterrey", "America/Merida", "America/Cancun", "America/Chihuahua", "America/Ciudad_Juarez",
+      "America/Hermosillo", "America/Mazatlan", "America/Matamoros", "America/Ojinaga", "America/Tijuana", "America/Bahia_Banderas",
+      "Mexico/General", "Mexico/BajaNorte", "Mexico/BajaSur"];
+    function detectar() {
+      var tz = "";
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+      if (MX.indexOf(tz) > -1) return "mx";
+      if (tz.indexOf("America/Argentina/") === 0 || ["America/Buenos_Aires", "America/Cordoba", "America/Mendoza", "America/Catamarca", "America/Jujuy", "America/Rosario"].indexOf(tz) > -1) return "ar";
+      return "latam";
+    }
+    // País: el que viene en la URL (desde "Ver demo") o el detectado por la zona horaria
+    var pais = q.get("pais");
+    if (["mx", "ar", "latam"].indexOf(pais) < 0) pais = detectar();
+    document.getElementById("demo-pais").value = pais;
+    // Página de la demo a la que quería ir (sitio, agenda, panel o precios)
+    var ir = q.get("ir") || "";
+    if (!ir && location.hash === "#agenda") ir = "agenda";
+    if (!(ir in IR)) ir = "";
+    document.getElementById("demo-ir").value = ir;
+    // Si ya dejó sus datos en este navegador, entra directo
+    if (/(^|;\s*)umarti_demo=1(;|$)/.test(document.cookie) && q.get("enviado") !== "0") {
+      var d = IR[ir], h = d.charAt(0) === "#" ? d : "", f = h ? "" : d;
+      var url = "/demo/dental/" + f + "?pais=" + pais + h;
+      document.getElementById("demo-ya-link").href = url;
+      document.getElementById("demo-ya").hidden = false;
+      location.replace(url);
+    }
+  })();
+  </script>

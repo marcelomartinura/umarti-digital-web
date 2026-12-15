@@ -24,24 +24,24 @@
       <h2>Así se ve la demo de un consultorio</h2>
       <p class="section__lead">Un consultorio dental de demostración, con datos ficticios, que puedes recorrer como lo haría un paciente: el sitio, la agenda de turnos, el panel de seguimiento y los planes. Se adapta a tu país.</p>
       <div class="pro-demo">
-        <a class="pro-demo__item" href="/demo/dental/" data-ver-demo target="_blank" rel="noopener">
+        <a class="pro-demo__item" href="/demo/" data-ver-demo target="_blank" rel="noopener">
           <picture><source srcset="/assets/img/profesionales/demo-sitio.webp" type="image/webp"><img src="/assets/img/profesionales/demo-sitio.jpg" alt="Página de inicio del sitio de demostración de un consultorio dental, con servicios y botón para reservar turno" width="1120" height="700" loading="lazy"></picture>
           <div><span class="pro-demo__tag">Plan Profesional</span><h3>El sitio de tu rubro</h3><p>Servicios con precios orientativos, equipo, reseñas, blog, ubicación y botón de WhatsApp.</p></div>
         </a>
-        <a class="pro-demo__item" href="/demo/dental/#agenda" data-ver-demo target="_blank" rel="noopener">
+        <a class="pro-demo__item" href="/demo/?ir=agenda" data-ver-demo target="_blank" rel="noopener">
           <picture><source srcset="/assets/img/profesionales/demo-agenda.webp" type="image/webp"><img src="/assets/img/profesionales/demo-agenda.jpg" alt="Agenda de turnos en línea con calendario del mes y horarios disponibles" width="1120" height="700" loading="lazy"></picture>
           <div><span class="pro-demo__tag">Plan Profesional</span><h3>Agenda de turnos</h3><p>El paciente elige tipo de turno, día y hora, y recibe confirmación y recordatorio por correo.</p></div>
         </a>
-        <a class="pro-demo__item" href="/demo/dental/panel.html" data-ver-demo target="_blank" rel="noopener">
+        <a class="pro-demo__item" href="/demo/?ir=panel" data-ver-demo target="_blank" rel="noopener">
           <picture><source srcset="/assets/img/profesionales/demo-panel.webp" type="image/webp"><img src="/assets/img/profesionales/demo-panel.jpg" alt="Panel de seguimiento con visitas al sitio, turnos reservados, mensajes de WhatsApp y reseñas del mes" width="1120" height="700" loading="lazy"></picture>
           <div><span class="pro-demo__tag">Plan Integral</span><h3>Panel de seguimiento</h3><p>Visitas, turnos, mensajes y reseñas del mes, y la lista de pacientes para volver a contactar.</p></div>
         </a>
-        <a class="pro-demo__item" href="/demo/dental/precios.html" data-ver-demo target="_blank" rel="noopener">
+        <a class="pro-demo__item" href="/demo/?ir=precios" data-ver-demo target="_blank" rel="noopener">
           <picture><source srcset="/assets/img/profesionales/demo-precios.webp" type="image/webp"><img src="/assets/img/profesionales/demo-precios.jpg" alt="Página de planes Esencial, Profesional e Integral con precios por país" width="1120" height="700" loading="lazy"></picture>
           <div><span class="pro-demo__tag">Planes</span><h3>Planes y precios</h3><p>Tres planes con alta y abono mensual, en la moneda de tu país.</p></div>
         </a>
       </div>
-      <p class="landing-actions"><a class="btn" href="/demo/dental/" data-ver-demo target="_blank" rel="noopener">Ver la demo completa</a> <a class="btn btn--ghost" href="#presupuesto" data-demo-cta>Solicitar demo</a></p>
+      <p class="landing-actions"><a class="btn" href="/demo/" data-ver-demo target="_blank" rel="noopener">Ver la demo completa</a> <a class="btn btn--ghost" href="#presupuesto" data-demo-cta>Solicitar demo</a></p>
       <p class="eco-nota">Demo con consultorio, personas y datos ficticios.</p>
     </div>
   </section>
@@ -173,7 +173,7 @@
       <div class="split__head">
         <h2>Solicita tu demo</h2>
         <p>Cuéntanos tu rubro y te mostramos en una llamada corta cómo quedaría tu sitio, con tu agenda y tu panel. Sin compromiso.</p>
-        <p><a class="link link--dark" href="/demo/dental/" data-ver-demo target="_blank" rel="noopener">Mientras tanto, mira la demo de un consultorio</a></p>
+        <p><a class="link link--dark" href="/demo/" data-ver-demo target="_blank" rel="noopener">Mientras tanto, mira la demo de un consultorio</a></p>
         <div class="landing-actions">{{whatsapp_button}}</div>
       </div>
       <div>
@@ -253,11 +253,11 @@
       });
       document.getElementById("pro-pais-nota").textContent = NOTA[c] + (auto ? " Detectado por tu zona horaria." : "");
       document.getElementById("pro-pais-form").value = FORM[c];
-      // "Ver demo" abre la demo del mismo país
+      // "Ver demo" lleva a la página de acceso con el país ya elegido
       document.querySelectorAll("[data-ver-demo]").forEach(function (a) {
-        var h = a.getAttribute("href").replace(/\?pais=[a-z]+/, "");
-        var i = h.indexOf("#");
-        a.setAttribute("href", (i > -1 ? h.slice(0, i) : h) + "?pais=" + c + (i > -1 ? h.slice(i) : ""));
+        var u = new URL(a.getAttribute("href"), location.href);
+        u.searchParams.set("pais", c);
+        a.setAttribute("href", u.pathname + u.search + u.hash);
       });
     }
 

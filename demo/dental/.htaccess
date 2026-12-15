@@ -1,0 +1,10 @@
+# Demo de Umarti Profesionales. El acceso con cookie está en el .htaccess de la raíz
+# (bloque 3d): aquí NO va RewriteEngine, porque anularía las reglas de la raíz.
+<IfModule mod_headers.c>
+  # Nunca indexar la demo
+  Header always set X-Robots-Tag "noindex, nofollow"
+  # Las páginas dependen de la cookie de acceso: que ningún caché compartido las guarde
+  <FilesMatch "\.html$">
+    Header set Cache-Control "private, no-cache"
+  </FilesMatch>
+</IfModule>
