@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de seguimiento (demo)</title>
+<meta name="description" content="Demo del panel de seguimiento de Umarti Profesionales (plan Integral) con datos ficticios de un consultorio dental.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/demo.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6fb2'/%3E%3Cpath d='M8 22V12M14 22V8M20 22v-6M26 22V10' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body class="panel-body">
+
+<div class="demo-bar" role="note">
+  <div class="wrap">
+    <span><strong>Sitio de demostración - Umarti Profesionales.</strong> Panel con datos ficticios.</span>
+    <nav aria-label="Navegación de la demo">
+      <a href="index.html">Sitio (plan Profesional)</a>
+      <a href="panel.html" aria-current="page">Panel (plan Integral)</a>
+      <a href="precios.html">Planes y precios</a>
+    </nav>
+  </div>
+</div>
+
+<div class="panel-layout">
+  <aside class="panel-side">
+    <a class="logo" href="index.html">
+      <svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#1f6fb2"/><path d="M11 10c2.3-1.2 4.6 0 7 0s4.7-1.2 7 0c2.3 1.2 2.3 5.8 1.2 9.2-1.2 2.4-1.2 7-3.5 7-1.2 0-1.2-4.6-4.7-4.6s-3.5 4.6-4.7 4.6c-2.3 0-2.3-4.6-3.5-7C8.7 15.8 8.7 11.2 11 10z" fill="#fff"/><circle cx="27" cy="9" r="3" fill="#7fd3b1"/></svg>
+      <span>Sonrisa Querétaro<small>Panel de seguimiento</small></span>
+    </a>
+    <div class="tabs" role="tablist" aria-label="Secciones del panel">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="v-resumen" id="t-resumen">Resumen del mes</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="v-pacientes" id="t-pacientes">Pacientes <span class="count" id="c-pacientes"></span></button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="v-citas" id="t-citas">Próximas citas <span class="count" id="c-citas"></span></button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="v-recontactar" id="t-recontactar">Recontactar <span class="count" id="c-recontactar"></span></button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="v-resenas" id="t-resenas">Reseñas <span class="count" id="c-resenas"></span></button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="v-red" id="t-red">Red Dental <span class="tag amber" style="font-size:.65rem">Próximamente</span></button>
+    </div>
+  </aside>
+
+  <main class="panel-main">
+    <div class="panel-top">
+      <div>
+        <h1 id="view-title">Resumen del mes</h1>
+        <span class="small muted" id="periodo"></span>
+      </div>
+      <span class="tag amber">Datos ficticios de ejemplo</span>
+    </div>
+
+    <!-- Resumen -->
+    <section class="view active" id="v-resumen" role="tabpanel" aria-labelledby="t-resumen" style="padding:0">
+      <div class="kpis">
+        <div class="kpi"><div class="label">Visitas al sitio</div><div class="value">1,240</div><div class="delta up">▲ 18 % vs. mes anterior</div></div>
+        <div class="kpi"><div class="label">Citas reservadas en línea</div><div class="value">58</div><div class="delta up">▲ 12 citas más</div></div>
+        <div class="kpi"><div class="label">Mensajes de WhatsApp</div><div class="value">96</div><div class="delta up">▲ 9 %</div></div>
+        <div class="kpi"><div class="label">Reseñas nuevas en Google</div><div class="value">7</div><div class="delta down">▼ 2 menos</div></div>
+      </div>
+      <div class="panel-grid">
+        <div>
+          <div class="panel-card">
+            <h2>Visitas al sitio por semana <span class="small muted" style="font-weight:600">últimas 8 semanas</span></h2>
+            <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+            <details style="margin-top:10px"><summary class="small" style="cursor:pointer;color:var(--blue);font-weight:700">Ver como tabla</summary><div class="table-wrap" style="margin-top:8px"><table id="chart-table"><thead><tr><th>Semana</th><th class="num">Visitas</th></tr></thead><tbody></tbody></table></div></details>
+          </div>
+          <div class="panel-card">
+            <h2>De dónde llegan las citas</h2>
+            <ul class="list" id="origen"></ul>
+          </div>
+        </div>
+        <div>
+          <div class="panel-card">
+            <h2>Para hacer hoy</h2>
+            <ul class="list">
+              <li><span><span class="who">Confirmar 4 citas de mañana</span><br><span class="meta">El recordatorio por correo ya salió</span></span><span class="tag">Citas</span></li>
+              <li><span><span class="who">Escribir a 5 pacientes sin volver</span><br><span class="meta">Más de 6 meses desde su última visita</span></span><span class="tag amber">Recontactar</span></li>
+              <li><span><span class="who">Pedir reseña a 2 pacientes</span><br><span class="meta">Atendidos esta semana</span></span><span class="tag green">Reseñas</span></li>
+            </ul>
+          </div>
+          <div class="panel-card">
+            <h2>Revisión mensual de resultados</h2>
+            <p class="small">Lo que Umarti Digital revisa contigo cada mes:</p>
+            <ul class="list small">
+              <li><span>Nota del blog más leída</span><strong>Limpieza dental</strong></li>
+              <li><span>Búsqueda que más trae visitas</span><strong>"dentista en Querétaro"</strong></li>
+              <li><span>Citas que no se presentaron</span><strong>3 de 58</strong></li>
+              <li><span>Perfil de Google: llamadas</span><strong>41</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pacientes -->
+    <section class="view" id="v-pacientes" role="tabpanel" aria-labelledby="t-pacientes" style="padding:0">
+      <div class="panel-card">
+        <h2>Pacientes y último contacto <input class="search" type="search" id="buscar" placeholder="Buscar paciente" aria-label="Buscar paciente"></h2>
+        <div class="table-wrap"><table class="stack" id="tabla-pacientes"><thead><tr><th>Paciente</th><th>Último tratamiento</th><th>Última visita</th><th>Último contacto</th><th>Canal</th><th>Estado</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- Próximas citas -->
+    <section class="view" id="v-citas" role="tabpanel" aria-labelledby="t-citas" style="padding:0">
+      <div class="panel-card">
+        <h2>Próximas citas</h2>
+        <div class="table-wrap"><table class="stack" id="tabla-citas"><thead><tr><th>Fecha</th><th>Hora</th><th>Paciente</th><th>Tipo</th><th>Reservó por</th><th>Recordatorio</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- Recontactar -->
+    <section class="view" id="v-recontactar" role="tabpanel" aria-labelledby="t-recontactar" style="padding:0">
+      <div class="panel-card">
+        <h2>No volvieron en 6 meses</h2>
+        <p class="small muted">Pacientes cuya última visita fue hace más de 6 meses. Un mensaje a tiempo recupera citas de limpieza y control.</p>
+        <ul class="list" id="lista-recontactar"></ul>
+        <p class="small muted" style="margin-top:10px">Mensaje sugerido: "Hola, [nombre]. Ya pasaron 6 meses desde tu última limpieza en Sonrisa Querétaro. ¿Te reservamos una cita? Puedes elegir día y hora aquí: [enlace]".</p>
+      </div>
+    </section>
+
+    <!-- Reseñas -->
+    <section class="view" id="v-resenas" role="tabpanel" aria-labelledby="t-resenas" style="padding:0">
+      <div class="kpis" style="grid-template-columns:repeat(3,minmax(0,1fr))" id="kpi-resenas"></div>
+      <div class="panel-card">
+        <h2>Reseñas pedidas</h2>
+        <ul class="list" id="lista-resenas"></ul>
+      </div>
+    </section>
+
+    <!-- Red Dental -->
+    <section class="view" id="v-red" role="tabpanel" aria-labelledby="t-red" style="padding:0">
+      <div class="construction">
+        <span class="badge">⚒ En construcción</span>
+        <h2 style="font-size:1.4rem">Red Dental (próximamente)</h2>
+        <p class="muted" style="max-width:640px">Un espacio donde el consultorio se conecta con <strong>técnicos dentales</strong> y <strong>depósitos dentales</strong>: catálogo y tienda con stock y precios en tiempo real, pedidos de trabajos de laboratorio y mensajería directa con tu técnico. Vista previa sin funciones.</p>
+        <div class="grid g2 mock" aria-hidden="true" style="margin-top:18px">
+          <div class="panel-card" style="margin:0">
+            <h2>Catálogo de depósitos <span class="tag gray">Tiempo real</span></h2>
+            <div class="grid g3" style="gap:10px">
+              <div class="product"><div class="ph"></div><strong class="small">Resina compuesta A2</strong><div class="small muted">Depósito de ejemplo · En stock</div></div>
+              <div class="product"><div class="ph"></div><strong class="small">Guantes de nitrilo (caja)</strong><div class="small muted">Depósito de ejemplo · En stock</div></div>
+              <div class="product"><div class="ph"></div><strong class="small">Limas endodónticas</strong><div class="small muted">Depósito de ejemplo · Pocas piezas</div></div>
+            </div>
+            <button class="btn btn-primary" type="button" disabled style="margin-top:12px">Agregar al pedido</button>
+          </div>
+          <div class="panel-card" style="margin:0">
+            <h2>Mensajes con tu técnico <span class="tag gray">Laboratorio de ejemplo</span></h2>
+            <div class="mock-chat">
+              <div class="bubble">Corona de zirconia del paciente 0142 lista para prueba el jueves.</div>
+              <div class="bubble me">Perfecto, ¿me confirmas el color A2?</div>
+              <div class="bubble">Confirmado, A2. Te envío fotos antes de mandarla.</div>
+            </div>
+            <input type="text" disabled placeholder="Escribe un mensaje..." style="margin-top:10px">
+          </div>
+        </div>
+        <p class="small muted" style="margin-top:16px">¿Eres técnico dental o tienes un depósito? Esta sección estará disponible más adelante.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="site-foot" style="padding-bottom:40px">
+  <div class="wrap">
+    <div class="made-by" style="border:0;padding:0">
+      <span>Sitio de demostración - Umarti Profesionales. Todos los datos son ficticios.</span>
+      <span>Hecho por Umarti Digital · <a href="https://umartidigital.com" rel="noopener">umartidigital.com</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="assets/panel.js"></script>
+</body>
+</html>
