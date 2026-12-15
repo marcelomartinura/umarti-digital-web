@@ -16,7 +16,8 @@ const ORIGENES = ['contacto' => '/contacto/', 'hub' => '/hub/',
                   'diag-pymes' => '/diagnostico/digitalizacion/',
                   'ecosistema-digital' => '/ecosistema-digital/',
                   'ecosistema-odontologia' => '/ecosistema-digital/odontologia/',
-                  'ecosistema-contables' => '/ecosistema-digital/estudios-contables/'];
+                  'ecosistema-contables' => '/ecosistema-digital/estudios-contables/',
+                  'demo-acceso' => '/demo/'];
 
 $origen = $_POST['origen'] ?? 'contacto';
 $volverA = ORIGENES[$origen] ?? '/contacto/';
@@ -77,6 +78,51 @@ if ($esDemo) {
     setcookie('eco_demo', '1', ['expires' => time() + 90 * 86400, 'path' => '/', 'secure' => true, 'samesite' => 'Lax']);
     // Ve el ejemplo aunque el correo falle; generate_lead solo si el envío fue real.
     volver(true, $ok);
+}
+
+if ($interesRaw === 'acceso-demo') {
+    // Solicitud de acceso a la demo en línea de Umarti Profesionales. No entra al enviar:
+    // Marcelo recibe el lead con un link firmado "Autorizar acceso" (demo/autorizar.php)
+    // y el visitante recibe su link personal cuando él lo autoriza.
+    require __DIR__ . '/demo/lib.php';
+    $pais = $_POST['pais'] ?? '';
+    if (!isset(DEMO_PAISES[$pais])) $pais = 'latam';
+    $rubro    = $limpiar($_POST['rubro'] ?? '', 120);
+    $telefono = $limpiar($_POST['telefono'] ?? '', 40);
+    $nombre   = mb_substr($nombre, 0, 120);
+    $mensaje  = mb_substr(trim((string)($_POST['mensaje'] ?? '')), 0, 2000);
+    if ($nombre === '' || !$email || $rubro === '' || ($_POST['consentimiento'] ?? '') !== '1') {
+        header('Location: /demo/?enviado=0&pais=' . $pais . '#acceso', true, 303);
+        exit;
+    }
+    $paisTxt = DEMO_PAISES[$pais];
+    $token = demo_firmar('aut', ['e' => $email, 'n' => $nombre, 'p' => $pais, 'r' => $rubro, 'w' => $telefono], DEMO_DIAS_AUTORIZAR);
+    if ($token !== null) {
+        $base = demo_base() . '/demo/autorizar.php?t=' . $token;
+        $links = "Autorizar acceso (demo de $paisTxt):\n$base\n\nAutorizar y elegir país:\n$base&elegir=1\n\n"
+               . "Los links vencen en " . DEMO_DIAS_AUTORIZAR . " días. Al autorizar, la persona recibe por correo su link personal "
+               . "(vence en " . DEMO_DIAS_LINK . " días) y en pantalla te queda el link para mandárselo también por WhatsApp.\n";
+    } else {
+        $links = "ATENCIÓN: no se pudo generar el link de autorización (falta el secreto del servidor; ver el error_log).\n"
+               . "Responde a esta persona a mano.\n";
+    }
+    $asunto = "Solicitud de acceso a la demo: $nombre ($rubro, $paisTxt)";
+    $cuerpo = "Pidió acceso a la demo en línea de Umarti Profesionales\n\n"
+            . "Nombre: $nombre\nEmail: $email\nWhatsApp: $telefono\nProfesión o rubro: $rubro\nPaís: $paisTxt\n"
+            . "Qué le gustaría ver o resolver: " . ($mensaje !== '' ? $mensaje : '(no completó)') . "\n"
+            . "Aceptó el aviso de privacidad: sí\nFecha: " . date('Y-m-d H:i:s T') . "\n\n" . $links;
+    $ok = demo_mail(DESTINO, $asunto, $cuerpo, $email);
+    if (!$ok) {
+        // No perder al lead: queda en el registro de errores de PHP (hPanel) y, si se puede,
+        // en un archivo fuera de la carpeta pública (al lado de public_html, no se sirve por web).
+        $linea = date('c') . "\tSOLICITUD DEMO SIN CORREO\t$nombre\t$email\t$telefono\t$rubro\t$paisTxt\t"
+               . str_replace(["\r", "\n", "\t"], ' ', $mensaje) . "\n";
+        error_log('umarti: ' . trim($linea));
+        @file_put_contents(dirname(__DIR__) . '/umarti-leads-demo-fallidos.log', $linea, FILE_APPEND | LOCK_EX);
+    }
+    header('Cache-Control: no-store');
+    header('Location: /demo/?enviado=1&pais=' . $pais . ($ok ? '&lead=1&lo=demo-acceso&li=acceso-demo&lp=%2Fdemo%2F' : '') . '#acceso', true, 303);
+    exit;
 }
 
 if ($interesRaw === 'newsletter') {

@@ -6,6 +6,8 @@
 <title data-t-titulo="panel">Panel de seguimiento (demo)</title>
 <meta name="description" content="Demo del panel de seguimiento de Umarti Profesionales (plan Integral) con datos ficticios de un consultorio dental.">
 <meta name="robots" content="noindex, nofollow">
+<script>/* Acceso: sin la cookie de acceso vuelve a /demo/. Respaldo: la firma la valida demo/ver.php (ver .htaccess). */
+(function(){if(location.protocol!=="file:"&&!/(^|;\s*)umarti_demo=[^;]/.test(document.cookie)){var q=new URLSearchParams(location.search),p=q.get("pais");location.replace("/demo/?ir=panel"+(p?"&pais="+encodeURIComponent(p):"")+location.hash);}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -22,6 +24,7 @@
       <a href="panel.html" aria-current="page">Panel (plan Integral)</a>
       <a href="precios.html">Planes y precios</a>
     </nav>
+    <span class="demo-bar__adapta">Ejemplo para odontología: lo adaptamos a tu profesión. <a href="/ecosistema-digital/#presupuesto">Quiero el mío adaptado</a></span>
   </div>
 </div>
 
@@ -49,6 +52,19 @@
       </div>
       <span class="tag amber">Datos ficticios de ejemplo</span>
     </div>
+
+  <div class="demo-adapta demo-adapta--panel" role="note" aria-label="Se adapta a tu profesión">
+    <div class="demo-adapta__box">
+      <div>
+        <p class="demo-adapta__tag">Ejemplo · rubro odontología</p>
+        <p class="demo-adapta__txt"><strong>Este es un ejemplo para el rubro odontología.</strong> Lo adaptamos a cualquier profesional o negocio según lo que necesites: colores, textos, contenido, herramientas, agenda y panel.</p>
+        <ul class="demo-adapta__chips" aria-label="Ejemplos de rubros">
+          <li>Contadores</li><li>Psicólogos</li><li>Nutricionistas</li><li>Clínicas estéticas</li><li>Fisioterapeutas</li><li>Médicos</li><li>Abogados</li><li>Y tu negocio</li>
+        </ul>
+      </div>
+      <a class="btn btn-primary" href="/ecosistema-digital/#presupuesto">Quiero el mío adaptado</a>
+    </div>
+  </div>
 
     <!-- Resumen -->
     <section class="view active" id="v-resumen" role="tabpanel" aria-labelledby="t-resumen" style="padding:0">

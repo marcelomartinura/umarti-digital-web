@@ -118,11 +118,18 @@ PAGES = [
          description="Ecosistema Digital para profesionales: sitio de tu rubro, agenda de turnos con recordatorios, botón de WhatsApp y panel de seguimiento. Para dentistas, nutricionistas, psicólogos, fisioterapeutas y contadores. Mira la demo y los planes.",
          head_logo="/assets/img/umarti-profesionales-dark", eco_head=True,
          hero_img=("/assets/img/profesionales/hero-profesionales", 1100, 663, "Demo de Umarti Profesionales: sitio de un consultorio dental ficticio en la computadora y su agenda de turnos en el celular"),
-         hero_actions='<div class="landing-actions landing-actions--hero"><a class="btn" href="#presupuesto" data-demo-cta>Solicitar demo</a> '
-                      '<a class="btn btn--ghost-light" href="/demo/dental/" data-ver-demo target="_blank" rel="noopener">Ver demo</a></div>',
+         hero_actions='<div class="landing-actions landing-actions--hero"><a class="btn" href="#presupuesto" data-demo-cta>Solicitar reunión de demo</a> '
+                      '<a class="btn btn--ghost-light" href="/demo/" data-ver-demo>Solicitar ver la demo en línea</a></div>',
          h1="Tu consulta en línea: sitio, turnos y seguimiento",
          lead="Umarti Profesionales es el ecosistema digital para profesionales: el sitio de tu rubro, agenda de turnos con recordatorios, WhatsApp y un panel para seguir a tus pacientes o clientes. Listo en días.",
          crumb="Ecosistema Digital"),
+    dict(path="/demo/", file="demo-acceso.html", nav="servicios", parent="ecosistema", form=True, noindex=True,
+         title="Solicitar acceso a la demo en línea de Umarti Profesionales | Umarti Digital",
+         description="Solicita tu acceso personal a la demo en línea de Umarti Profesionales: un consultorio dental de ejemplo, con sitio, agenda de turnos, panel y planes, que adaptamos a tu profesión.",
+         head_logo="/assets/img/umarti-profesionales-dark", eco_head=True,
+         h1="Solicitar acceso a la demo en línea",
+         lead="Recorre el sitio, la agenda de turnos y el panel de un consultorio de ejemplo. Déjanos tus datos y te enviamos tu acceso personal por correo.",
+         crumb="Demo en línea"),
     dict(path="/ecosistema-digital/odontologia/", file="ecosistema-odontologia.html", nav="servicios", parent="ecosistema", form=True,
          title="Sitio web para odontólogos y clínicas dentales con turnos en línea | Umarti Digital",
          description="Sitio web prediseñado para consultorios y clínicas odontológicas: tratamientos, equipo, turnos en línea con recordatorios, botón de WhatsApp, panel de seguimiento de pacientes y herramientas.",
@@ -1545,7 +1552,7 @@ def main():
     (ROOT / "404.html").write_text(render(p404, layout, body), encoding="utf-8")
 
     today = datetime.date.today().isoformat()
-    entradas = [(p["path"], today) for p in PAGES] + [(f"/hub/{a['slug']}/", a.get("modificada", a["fecha"])) for a in ARTICULOS]
+    entradas = [(p["path"], today) for p in PAGES if not p.get("noindex")] + [(f"/hub/{a['slug']}/", a.get("modificada", a["fecha"])) for a in ARTICULOS]
     urls = "\n".join(f"  <url>\n    <loc>{BASE}{u}</loc>\n    <lastmod>{d}</lastmod>\n  </url>"
                      for u, d in entradas)
     (ROOT / "sitemap.xml").write_text(
