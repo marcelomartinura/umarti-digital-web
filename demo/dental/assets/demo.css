@@ -297,3 +297,7 @@ details.more h4 { font-size: 1rem; margin-top: 1em; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 @media (max-width: 440px) { .country button { padding: 8px 10px; font-size: .82rem; } }
 section[id] { scroll-margin-top: 72px; }
+
+/* Selector de país de la demo (lo agrega assets/pais.js en la franja superior) */
+.demo-pais { display: inline-flex; align-items: center; gap: 8px; font-size: .82rem; color: #cfe0ee; }
+.demo-pais select { font: inherit; font-weight: 700; color: #12263a; background: #fff; border: 0; border-radius: 999px; padding: .3em 1.8em .3em .8em; width: auto; cursor: pointer; }

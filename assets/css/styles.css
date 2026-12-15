@@ -1157,3 +1157,31 @@ a.eco-cliente .eco-cliente__link::after { content: " →"; }
 .page-head--split h1 { font-size: clamp(2.2rem, 4.2vw, 3.4rem); }
 .page-head--split::after { display: none; }
 @media (max-width: 900px) { .page-head__split { grid-template-columns: 1fr; gap: 28px; } }
+
+/* Umarti Profesionales (/ecosistema-digital/): demo, planes por país y botón claro en el encabezado */
+.btn--ghost-light { background: transparent; color: var(--white); box-shadow: inset 0 0 0 2px rgba(255,255,255,.7); }
+.btn--ghost-light:hover { background: var(--white); color: var(--ink); }
+.pro-demo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 8px; }
+.pro-demo__item { display: flex; flex-direction: column; background: var(--white); border-radius: 18px; overflow: hidden; text-decoration: none; color: var(--ink); border: 1px solid var(--line); transition: border-color .2s, transform .2s; }
+.pro-demo__item:hover { border-color: var(--teal); transform: translateY(-2px); }
+.pro-demo__item img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
+.pro-demo__item > div { padding: 18px 22px 22px; }
+.pro-demo__item h3 { font-size: 1.12rem; margin: 8px 0 4px; }
+.pro-demo__item p { margin: 0; color: var(--slate); font-size: .93rem; }
+.pro-demo__tag { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--ink); color: var(--teal); font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.planes--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.planes--3 .plan-card .btn { align-self: flex-start; }
+.pro-rec { display: inline-block; vertical-align: middle; margin-left: 6px; padding: 3px 9px; border-radius: 999px; background: var(--teal); color: var(--ink); font-size: .68rem !important; font-weight: 800 !important; letter-spacing: .06em; text-transform: uppercase; }
+.pro-pais { margin-bottom: 24px; }
+.pro-pais__btns { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: var(--mist); border: 1px solid var(--line); }
+.pro-pais__btns button { font: inherit; font-weight: 700; font-size: .92rem; border: 0; border-radius: 999px; padding: .5em 1.1em; background: transparent; color: var(--ink-2); cursor: pointer; }
+.pro-pais__btns button[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+.pro-pais__nota { margin: 8px 0 0; font-size: .88rem; color: var(--slate); }
+.pro-terms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.pro-terms div { background: var(--mist); border-radius: 14px; padding: 14px 16px; font-size: .92rem; color: var(--ink-2); }
+.pro-terms strong { display: block; color: var(--ink); margin-bottom: 2px; }
+.pro-terms .pro-terms__launch { background: var(--ink); color: #C9D6DC; }
+.pro-terms .pro-terms__launch strong { color: var(--teal); }
+@media (max-width: 1000px) { .planes--3 { grid-template-columns: 1fr; max-width: 560px; } .pro-terms { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .pro-demo { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .pro-terms { grid-template-columns: 1fr; } .page-head .landing-actions .btn { flex: 1 1 auto; } }

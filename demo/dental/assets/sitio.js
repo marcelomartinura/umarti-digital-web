@@ -5,7 +5,8 @@
 
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
-  var fmt = new Intl.NumberFormat("es-MX");
+  // País de la demo (assets/pais.js): moneda, horarios, WhatsApp y textos.
+  var PAIS = window.DEMO_PAIS, CFG = PAIS.cfg, TX = CFG.js;
 
   function toast(msg) {
     var t = $("#toast");
@@ -36,7 +37,7 @@
   $$("[data-wa]").forEach(function (b) {
     b.addEventListener("click", function () {
       var msg = b.getAttribute("data-wa");
-      var url = "https://wa.me/524420000000?text=" + encodeURIComponent(msg);
+      var url = CFG.wa ? "https://wa.me/" + CFG.wa + "?text=" + encodeURIComponent(msg) : "(sin número en la demo)";
       if (waMenu.classList.contains("open")) {
         waPrev.style.display = "block";
         waPrev.textContent = "En el sitio real se abre WhatsApp con este mensaje listo para enviar: “" + msg + "”";
@@ -68,9 +69,9 @@
       return (s * 9301 + 49297) % 233280 / 233280 < 0.38;
     }
     function horarios(fecha) {
-      var fin = fecha.getDay() === 6 ? 14 : 19, out = [];
-      for (var h = 9; h < fin; h++) {
-        if (h === 14 && fecha.getDay() !== 6) continue; // comida
+      var H = CFG.horario, fin = fecha.getDay() === 6 ? H.sabHasta : H.hasta, out = [];
+      for (var h = H.desde; h < fin; h++) {
+        if (h === H.comida && fecha.getDay() !== 6) continue; // comida
         out.push(h + ":00");
         if (estado.dur <= 45) out.push(h + ":30");
       }
@@ -108,7 +109,7 @@
 
     function pintarHoras() {
       slotsEl.innerHTML = ""; form.style.display = "none";
-      if (!estado.dia) { slotsTitle.textContent = "Elige un día para ver los horarios disponibles"; paso(1); return; }
+      if (!estado.dia) { slotsTitle.textContent = TX.eligeDia; paso(1); return; }
       paso(2);
       var f = estado.dia;
       slotsTitle.textContent = "Horarios del " + DIAS_LARGOS[f.getDay()] + " " + f.getDate() + " de " + MESES[f.getMonth()] + " · " + estado.tipo + " (" + estado.dur + " min)";
@@ -147,16 +148,16 @@
       card.innerHTML =
         '<div class="confirm">' +
         '<div class="ok" aria-hidden="true">✓</div>' +
-        '<h3>¡Listo, ' + escapar(nombre.split(" ")[0]) + '! Tu cita quedó reservada.</h3>' +
+        '<h3>¡Listo, ' + escapar(nombre.split(" ")[0]) + '! ' + TX.citaR + '</h3>' +
         '<div class="summary">' +
         '<div><span>Tipo</span><strong>' + estado.tipo + '</strong></div>' +
         '<div><span>Fecha</span><strong>' + fecha + '</strong></div>' +
         '<div><span>Hora</span><strong>' + estado.hora + ' h (' + estado.dur + ' min)</strong></div>' +
-        '<div><span>Lugar</span><strong>Av. Ejemplo 123, Querétaro</strong></div>' +
+        '<div><span>Lugar</span><strong>' + CFG.lugar + '</strong></div>' +
         '</div>' +
-        '<p class="muted">Te enviamos la confirmación a <strong>' + escapar(mail) + '</strong>. Recibirás un recordatorio por correo 24 horas antes de tu cita.</p>' +
+        '<p class="muted">Te enviamos la confirmación a <strong>' + escapar(mail) + '</strong>. ' + TX.recordatorio + '</p>' +
         '<p class="small muted">Demo: no se envió ningún correo ni se guardó la reserva.</p>' +
-        '<button class="btn btn-ghost" type="button" id="again">Reservar otra cita</button>' +
+        '<button class="btn btn-ghost" type="button" id="again">' + TX.otra + '</button>' +
         '</div>';
       paso(3);
       $("#again").addEventListener("click", function () { location.hash = "agenda"; location.reload(); });
@@ -170,10 +171,17 @@
   /* Calculadora de presupuesto */
   function iniciarCalculadora() {
     var boxes = $$("#calc input[type=checkbox]"), qty = $("#calc-qty"), out = $("#calc-total");
+    // Precios del país elegido
+    boxes.forEach(function (b) {
+      var n = CFG.precios[b.getAttribute("data-k")];
+      if (n == null) return;
+      b.value = n;
+      $(".num", b.parentNode).textContent = PAIS.precio(n) + (b.hasAttribute("data-qty") ? " c/u" : "");
+    });
     function calc() {
       var total = 0;
       boxes.forEach(function (b) { if (b.checked) total += parseInt(b.value, 10) * (b.hasAttribute("data-qty") ? parseInt(qty.value, 10) : 1); });
-      out.textContent = "$" + fmt.format(total);
+      out.textContent = PAIS.precio(total);
     }
     boxes.forEach(function (b) { b.addEventListener("change", calc); });
     qty.addEventListener("change", function () { boxes.forEach(function (b) { if (b.hasAttribute("data-qty")) b.checked = true; }); calc(); });
@@ -185,15 +193,15 @@
     var input = $("#last-clean"), freq = $("#freq"), out = $("#clean-result");
     input.max = new Date().toISOString().slice(0, 10);
     function calc() {
-      if (!input.value) { out.textContent = "Elige una fecha para calcular."; return; }
+      if (!input.value) { out.textContent = TX.eligeFecha; return; }
       var p = input.value.split("-");
       var d = new Date(+p[0], +p[1] - 1, +p[2]);
       d.setMonth(d.getMonth() + parseInt(freq.value, 10));
       var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
-      var txt = d.toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" });
+      var txt = d.toLocaleDateString(CFG.locale, { day: "numeric", month: "long", year: "numeric" });
       out.innerHTML = d <= hoy
-        ? 'Tu limpieza tocaba el <strong style="font-size:1rem">' + txt + '</strong>. <a href="#agenda">Reserva ahora</a>.'
-        : 'Tu próxima limpieza: <strong style="font-size:1rem">' + txt + '</strong>. Te escribiremos para recordártelo.';
+        ? TX.tocaba + ' <strong style="font-size:1rem">' + txt + '</strong>. <a href="#agenda">' + TX.reservaAhora + '</a>.'
+        : TX.proxima + ' <strong style="font-size:1rem">' + txt + '</strong>. ' + TX.teEscribiremos;
     }
     input.addEventListener("change", calc); freq.addEventListener("change", calc);
   }

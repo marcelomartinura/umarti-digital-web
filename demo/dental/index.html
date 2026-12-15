@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sonrisa Querétaro · Consultorio dental (demo)</title>
+<title data-t-titulo="sitio">Sonrisa Querétaro · Consultorio dental (demo)</title>
 <meta name="description" content="Sitio de demostración de Umarti Profesionales: consultorio dental ficticio en Querétaro con agenda de citas en línea, WhatsApp y blog.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,7 +29,7 @@
   <div class="wrap">
     <a class="logo" href="#inicio">
       <svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#1f6fb2"/><path d="M11 10c2.3-1.2 4.6 0 7 0s4.7-1.2 7 0c2.3 1.2 2.3 5.8 1.2 9.2-1.2 2.4-1.2 7-3.5 7-1.2 0-1.2-4.6-4.7-4.6s-3.5 4.6-4.7 4.6c-2.3 0-2.3-4.6-3.5-7C8.7 15.8 8.7 11.2 11 10z" fill="#fff"/><circle cx="27" cy="9" r="3" fill="#7fd3b1"/></svg>
-      <span>Sonrisa Querétaro<small>Consultorio dental · ficticio</small></span>
+      <span><span data-t="nombre">Sonrisa Querétaro</span><small data-t="subnombre">Consultorio dental · ficticio</small></span>
     </a>
     <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
     <nav class="site-nav" id="menu" aria-label="Secciones">
@@ -38,7 +38,7 @@
       <a href="#herramientas">Herramientas</a>
       <a href="#blog">Blog</a>
       <a href="#ubicacion">Ubicación</a>
-      <a class="btn btn-primary" href="#agenda">Reserva tu cita</a>
+      <a class="btn btn-primary" href="#agenda" data-t="cta">Reserva tu cita</a>
     </nav>
   </div>
 </header>
@@ -47,16 +47,16 @@
   <section class="hero">
     <div class="wrap">
       <div>
-        <span class="eyebrow">Odontología general y estética en Querétaro</span>
+        <span class="eyebrow" data-t="eyebrow">Odontología general y estética en Querétaro</span>
         <h1>Tu sonrisa sana, sin esperas ni llamadas.</h1>
-        <p class="lead">Atención cercana, precios claros y citas en línea en menos de un minuto. Te recordamos tu cita por correo y te avisamos cuando te toque tu próxima limpieza.</p>
+        <p class="lead" data-t="lead">Atención cercana, precios claros y citas en línea en menos de un minuto. Te recordamos tu cita por correo y te avisamos cuando te toque tu próxima limpieza.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#agenda">Reserva tu cita</a>
-          <button class="btn btn-ghost" type="button" data-wa="Hola, tengo una consulta.">Escríbenos por WhatsApp</button>
+          <a class="btn btn-primary" href="#agenda" data-t="cta">Reserva tu cita</a>
+          <button class="btn btn-ghost" type="button" data-wa="Hola, tengo una consulta." data-t="wa_hero">Escríbenos por WhatsApp</button>
         </div>
         <ul class="hero-facts">
-          <li>Citas de lunes a sábado</li>
-          <li>Urgencias el mismo día</li>
+          <li data-t="fact1">Citas de lunes a sábado</li>
+          <li data-t="fact2">Urgencias el mismo día</li>
           <li>Presupuesto antes de empezar</li>
         </ul>
       </div>
@@ -69,7 +69,7 @@
           <path d="M186 100c6 6 18 8 24 8" stroke="#7fd3b1" stroke-width="6" stroke-linecap="round" fill="none"/>
           <g transform="translate(28 30)">
             <rect width="150" height="58" rx="12" fill="#fff" stroke="#dde7ef"/>
-            <text x="14" y="24" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#12263a">Próxima cita</text>
+            <text x="14" y="24" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#12263a" data-t="hero_prox">Próxima cita</text>
             <text x="14" y="44" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#4a5d70">Jue 17 · 10:30</text>
             <circle cx="128" cy="29" r="10" fill="#e3f4ec"/><path d="M123 29l4 4 6-7" stroke="#1f8a63" stroke-width="2.5" fill="none" stroke-linecap="round"/>
           </g>
@@ -88,47 +88,47 @@
       <div class="section-head">
         <span class="eyebrow">Servicios</span>
         <h2>Lo que hacemos, con precios orientativos</h2>
-        <p class="muted">El precio final se confirma en la primera consulta, después de revisar tu caso.</p>
+        <p class="muted" data-t="servicios_lead">El precio final se confirma en la primera consulta, después de revisar tu caso. Valores de ejemplo en pesos mexicanos.</p>
       </div>
       <div class="grid g3">
         <article class="card">
           <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div>
           <h3>Primera consulta y diagnóstico</h3>
           <p class="muted small">Revisión completa, plan de tratamiento y presupuesto por escrito.</p>
-          <p class="price">$400 <span>MXN</span></p>
+          <p class="price" data-precio="consulta">$400 <span>MXN</span></p>
         </article>
         <article class="card">
           <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></div>
           <h3>Limpieza dental profesional</h3>
           <p class="muted small">Retiro de sarro y placa, pulido y recomendaciones de cuidado.</p>
-          <p class="price">$650 <span>MXN</span></p>
+          <p class="price" data-precio="limpieza">$650 <span>MXN</span></p>
         </article>
         <article class="card">
           <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 4c2-1 4 0 6 0s4-1 6 0c2 1 2 5 1 8-1 2-1 7-3 7-1 0-1-4-4-4s-3 4-4 4c-2 0-2-5-3-7-1-3-1-7 1-8z"/></svg></div>
           <h3>Resinas (empastes)</h3>
           <p class="muted small">Restauraciones del color del diente para tratar caries.</p>
-          <p class="price">desde $900 <span>MXN por pieza</span></p>
+          <p class="price" data-precio="resina" data-pre="desde " data-suf=" por pieza">desde $900 <span>MXN por pieza</span></p>
         </article>
         <article class="card">
           <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v6M9 5h6"/><path d="M7 10c1.5-.8 3 0 5 0s3.5-.8 5 0c1.5.8 1.5 4 .8 6-.8 1.5-.8 5-2.3 5-.8 0-.8-3-3.5-3s-2.7 3-3.5 3c-1.5 0-1.5-3.5-2.3-5-.7-2-.7-5.2.8-6z"/></svg></div>
           <h3>Endodoncia</h3>
           <p class="muted small">Tratamiento de conducto para salvar una pieza con infección o dolor intenso.</p>
-          <p class="price">desde $3,500 <span>MXN</span></p>
+          <p class="price" data-precio="endodoncia" data-pre="desde ">desde $3,500 <span>MXN</span></p>
         </article>
         <article class="card">
           <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></div>
           <h3>Blanqueamiento</h3>
           <p class="muted small">En consultorio, con valoración previa de encías y esmalte.</p>
-          <p class="price">desde $3,800 <span>MXN</span></p>
+          <p class="price" data-precio="blanqueamiento" data-pre="desde ">desde $3,800 <span>MXN</span></p>
         </article>
         <article class="card">
           <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18"/><rect x="5" y="9" width="3" height="6" rx="1"/><rect x="10.5" y="9" width="3" height="6" rx="1"/><rect x="16" y="9" width="3" height="6" rx="1"/></svg></div>
           <h3>Ortodoncia</h3>
           <p class="muted small">Brackets o alineadores. Valoración con estudio y plan de pagos.</p>
-          <p class="price">desde $1,200 <span>MXN al mes</span></p>
+          <p class="price" data-precio="ortodoncia" data-pre="desde " data-suf=" al mes">desde $1,200 <span>MXN al mes</span></p>
         </article>
       </div>
-      <p class="note-demo">Ejemplo: los servicios y precios de esta página son ficticios y solo ilustran cómo se ve la sección.</p>
+      <p class="note-demo" data-t="servicios_nota">Ejemplo: los servicios y precios de esta página son ficticios (valores orientativos en pesos mexicanos) y solo ilustran cómo se ve la sección.</p>
     </div>
   </section>
 
@@ -136,8 +136,8 @@
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">Agenda en línea</span>
-        <h2>Reserva tu cita</h2>
-        <p class="muted">Elige el tipo de cita, el día y la hora. Recibes la confirmación al instante y un recordatorio por correo.</p>
+        <h2 data-t="agenda_h2">Reserva tu cita</h2>
+        <p class="muted" data-t="agenda_lead">Elige el tipo de cita, el día y la hora. Recibes la confirmación al instante y un recordatorio por correo.</p>
       </div>
 
       <!--
@@ -159,12 +159,12 @@
       <div class="booking" id="booking">
         <div>
           <p class="steps" id="steps"><span class="on">1. Tipo</span><span>2. Día y hora</span><span>3. Tus datos</span></p>
-          <div class="type-list" role="group" aria-label="Tipo de cita">
+          <div class="type-list" role="group" aria-label="Tipo de cita" data-ta="aria-label:tipo_aria">
             <button class="type-opt" type="button" data-type="Primera consulta" data-dur="45" aria-pressed="true"><strong>Primera consulta</strong><span>45 min · diagnóstico y presupuesto</span></button>
             <button class="type-opt" type="button" data-type="Limpieza dental" data-dur="60" aria-pressed="false"><strong>Limpieza dental</strong><span>60 min · retiro de sarro y pulido</span></button>
             <button class="type-opt" type="button" data-type="Urgencia" data-dur="30" aria-pressed="false"><strong>Urgencia</strong><span>30 min · dolor, golpe o pieza rota</span></button>
           </div>
-          <p class="small muted" style="margin-top:14px">Horario: lunes a viernes de 9:00 a 19:00 y sábados de 9:00 a 14:00. Domingos cerrado.</p>
+          <p class="small muted" style="margin-top:14px" data-t="horario">Horario: lunes a viernes de 9:00 a 19:00 y sábados de 9:00 a 14:00. Domingos cerrado.</p>
         </div>
 
         <div class="card" id="booking-card" aria-live="polite">
@@ -184,9 +184,9 @@
                 <div class="field"><label for="f-name">Nombre</label><input id="f-name" required autocomplete="off" placeholder="Tu nombre"></div>
                 <div class="field"><label for="f-mail">Correo</label><input id="f-mail" type="email" required autocomplete="off" placeholder="demo@ejemplo.com"></div>
               </div>
-              <div class="field"><label for="f-tel">WhatsApp (opcional)</label><input id="f-tel" type="tel" autocomplete="off" placeholder="442 000 0000"></div>
-              <p class="small muted" id="form-error" style="color:var(--red);display:none">Completa tu nombre y un correo válido.</p>
-              <button class="btn btn-primary" type="submit" style="width:100%">Confirmar cita</button>
+              <div class="field"><label for="f-tel">WhatsApp (opcional)</label><input id="f-tel" type="tel" autocomplete="off" placeholder="442 000 0000" data-ta="placeholder:tel"></div>
+              <p class="small muted" id="form-error" style="color:var(--red);display:none" data-t="f_error">Completa tu nombre y un correo válido.</p>
+              <button class="btn btn-primary" type="submit" style="width:100%" data-t="confirmar">Confirmar cita</button>
             </form>
           </div>
         </div>
@@ -205,22 +205,22 @@
           <div class="avatar" style="background:#1f6fb2" aria-hidden="true">LE</div>
           <h3>Dra. Laura Ejemplo</h3>
           <p class="small muted">Odontología general y estética · Directora del consultorio</p>
-          <p class="small">Cédula profesional 0000000 (ejemplo).</p>
+          <p class="small" data-t="mat1">Cédula profesional 0000000 (ejemplo).</p>
         </article>
         <article class="card">
           <div class="avatar" style="background:#1f8a63" aria-hidden="true">AM</div>
           <h3>Dr. Andrés Muestra</h3>
           <p class="small muted">Ortodoncia y alineadores</p>
-          <p class="small">Cédula de especialidad 0000000 (ejemplo).</p>
+          <p class="small" data-t="mat2">Cédula de especialidad 0000000 (ejemplo).</p>
         </article>
         <article class="card">
           <div class="avatar" style="background:#5b6f86" aria-hidden="true">SP</div>
           <h3>Sofía Prueba</h3>
           <p class="small muted">Recepción y seguimiento de pacientes</p>
-          <p class="small">Te confirma la cita y responde por WhatsApp.</p>
+          <p class="small" data-t="recep">Te confirma la cita y responde por WhatsApp.</p>
         </article>
       </div>
-      <p class="note-demo">Ejemplo: personas y cédulas ficticias.</p>
+      <p class="note-demo" data-t="equipo_nota">Ejemplo: personas y cédulas ficticias.</p>
     </div>
   </section>
 
@@ -235,19 +235,19 @@
         <blockquote class="card review" style="margin:0">
           <span class="tag amber">Reseña de ejemplo</span>
           <p class="stars" aria-label="5 de 5 estrellas" style="margin:10px 0 6px">★★★★★</p>
-          <p>"Reservé desde el celular a las 11 de la noche y al otro día ya estaba atendida. Muy clara con el presupuesto."</p>
+          <p data-t="res1">"Reservé desde el celular a las 11 de la noche y al otro día ya estaba atendida. Muy clara con el presupuesto."</p>
           <footer>Paciente ficticia · limpieza y resinas</footer>
         </blockquote>
         <blockquote class="card review" style="margin:0">
           <span class="tag amber">Reseña de ejemplo</span>
           <p class="stars" aria-label="5 de 5 estrellas" style="margin:10px 0 6px">★★★★★</p>
-          <p>"Llegué con dolor un sábado y me atendieron el mismo día. Me explicaron todo antes de empezar."</p>
+          <p data-t="res2">"Llegué con dolor un sábado y me atendieron el mismo día. Me explicaron todo antes de empezar."</p>
           <footer>Paciente ficticio · urgencia</footer>
         </blockquote>
         <blockquote class="card review" style="margin:0">
           <span class="tag amber">Reseña de ejemplo</span>
           <p class="stars" aria-label="4 de 5 estrellas" style="margin:10px 0 6px">★★★★☆</p>
-          <p>"Me gustó que me escribieran a los seis meses para la siguiente limpieza. Ya no se me olvida."</p>
+          <p data-t="res3">"Me gustó que me escribieran a los seis meses para la siguiente limpieza. Ya no se me olvida."</p>
           <footer>Paciente ficticia · seguimiento</footer>
         </blockquote>
       </div>
@@ -258,7 +258,7 @@
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">Herramientas del rubro</span>
-        <h2>Infórmate antes de tu cita</h2>
+        <h2 data-t="herr_h2">Infórmate antes de tu cita</h2>
         <p class="muted">Guías y calculadoras útiles para pacientes. Cada rubro de Umarti Profesionales trae las suyas.</p>
       </div>
 
@@ -267,10 +267,10 @@
         <table class="stack">
           <thead><tr><th>Tratamiento</th><th>Duración aprox.</th><th>Sesiones</th><th>Después del tratamiento</th></tr></thead>
           <tbody>
-            <tr><td data-label="Tratamiento"><strong>Limpieza dental</strong></td><td data-label="Duración">45 a 60 min</td><td data-label="Sesiones">1</td><td data-label="Después">Puedes comer normal. Evita café y vino unas horas si hubo pulido.</td></tr>
-            <tr><td data-label="Tratamiento"><strong>Resina</strong></td><td data-label="Duración">30 a 60 min por pieza</td><td data-label="Sesiones">1</td><td data-label="Después">Espera a que pase la anestesia antes de comer.</td></tr>
-            <tr><td data-label="Tratamiento"><strong>Endodoncia</strong></td><td data-label="Duración">60 a 90 min</td><td data-label="Sesiones">1 a 2</td><td data-label="Después">Puede haber molestia unos días. Luego suele hacer falta una corona.</td></tr>
-            <tr><td data-label="Tratamiento"><strong>Blanqueamiento</strong></td><td data-label="Duración">60 a 90 min</td><td data-label="Sesiones">1 a 2</td><td data-label="Después">Evita alimentos con colorantes por 48 h.</td></tr>
+            <tr><td data-label="Tratamiento"><strong>Limpieza dental</strong></td><td data-label="Duración">45 a 60 min</td><td data-label="Sesiones">1</td><td data-label="Después" data-t="tr1">Puedes comer normal. Evita café y vino unas horas si hubo pulido.</td></tr>
+            <tr><td data-label="Tratamiento"><strong>Resina</strong></td><td data-label="Duración">30 a 60 min por pieza</td><td data-label="Sesiones">1</td><td data-label="Después" data-t="tr2">Espera a que pase la anestesia antes de comer.</td></tr>
+            <tr><td data-label="Tratamiento"><strong>Endodoncia</strong></td><td data-label="Duración">60 a 90 min</td><td data-label="Sesiones">1 a 2</td><td data-label="Después" data-t="tr3">Puede haber molestia unos días. Luego suele hacer falta una corona.</td></tr>
+            <tr><td data-label="Tratamiento"><strong>Blanqueamiento</strong></td><td data-label="Duración">60 a 90 min</td><td data-label="Sesiones">1 a 2</td><td data-label="Después" data-t="tr4">Evita alimentos con colorantes por 48 h.</td></tr>
             <tr><td data-label="Tratamiento"><strong>Ortodoncia</strong></td><td data-label="Duración">Controles de 20 a 30 min</td><td data-label="Sesiones">Mensuales, 12 a 24 meses</td><td data-label="Después">Higiene extra con cepillo interdental.</td></tr>
           </tbody>
         </table>
@@ -279,19 +279,19 @@
       <div class="grid g2">
         <div class="card">
           <h3>Calculadora de presupuesto orientativo</h3>
-          <p class="small muted">Marca lo que crees que necesitas. Es una referencia: el presupuesto real se da en consulta.</p>
+          <p class="small muted" data-t="calc_lead">Marca lo que crees que necesitas. Es una referencia: el presupuesto real se da en consulta.</p>
           <div id="calc">
-            <label class="check-row"><input type="checkbox" value="400" checked> Primera consulta <span class="num">$400</span></label>
-            <label class="check-row"><input type="checkbox" value="650"> Limpieza dental <span class="num">$650</span></label>
-            <label class="check-row"><input type="checkbox" value="900" data-qty> Resinas <select id="calc-qty" aria-label="Cantidad de resinas" style="width:auto;padding:.25em .5em;margin-left:8px"><option>1</option><option>2</option><option>3</option><option>4</option></select> <span class="num">$900 c/u</span></label>
-            <label class="check-row"><input type="checkbox" value="3500"> Endodoncia <span class="num">$3,500</span></label>
-            <label class="check-row"><input type="checkbox" value="3800"> Blanqueamiento <span class="num">$3,800</span></label>
+            <label class="check-row"><input type="checkbox" value="400" data-k="consulta" checked> Primera consulta <span class="num">$400</span></label>
+            <label class="check-row"><input type="checkbox" value="650" data-k="limpieza"> Limpieza dental <span class="num">$650</span></label>
+            <label class="check-row"><input type="checkbox" value="900" data-k="resina" data-qty> Resinas <select id="calc-qty" aria-label="Cantidad de resinas" style="width:auto;padding:.25em .5em;margin-left:8px"><option>1</option><option>2</option><option>3</option><option>4</option></select> <span class="num">$900 c/u</span></label>
+            <label class="check-row"><input type="checkbox" value="3500" data-k="endodoncia"> Endodoncia <span class="num">$3,500</span></label>
+            <label class="check-row"><input type="checkbox" value="3800" data-k="blanqueamiento"> Blanqueamiento <span class="num">$3,800</span></label>
           </div>
-          <div class="result-box" aria-live="polite">Total orientativo: <strong id="calc-total">$400</strong> <span class="small">MXN</span></div>
+          <div class="result-box" aria-live="polite">Total orientativo: <strong id="calc-total">$400</strong> <span class="small" data-moneda>MXN</span></div>
         </div>
         <div class="card">
           <h3>¿Cuándo te toca tu próxima limpieza?</h3>
-          <p class="small muted">Lo habitual es cada 6 meses, salvo que tu dentista te indique otra frecuencia.</p>
+          <p class="small muted" data-t="limp_lead">Lo habitual es cada 6 meses, salvo que tu dentista te indique otra frecuencia.</p>
           <div class="field"><label for="last-clean">Fecha de tu última limpieza</label><input type="date" id="last-clean"></div>
           <div class="field"><label for="freq">Frecuencia indicada</label>
             <select id="freq"><option value="6">Cada 6 meses (habitual)</option><option value="4">Cada 4 meses</option><option value="3">Cada 3 meses</option><option value="12">Cada 12 meses</option></select>
@@ -322,8 +322,8 @@
             <h4>Cuándo puede hacer falta más seguido</h4>
             <p>Si tus encías sangran con frecuencia, si usas brackets, si fumas o si tu dentista detectó enfermedad periodontal, puede indicarte una limpieza cada 3 o 4 meses.</p>
             <h4>Cómo no olvidarlo</h4>
-            <p>Al reservar en línea te llega un recordatorio por correo, y a los seis meses te escribimos para tu próxima cita.</p>
-            <a class="btn btn-primary" href="#agenda">Reserva tu limpieza</a>
+            <p data-t="blog_p3">Al reservar en línea te llega un recordatorio por correo, y a los seis meses te escribimos para tu próxima cita.</p>
+            <a class="btn btn-primary" href="#agenda" data-t="blog_btn1">Reserva tu limpieza</a>
           </details>
         </article>
         <article class="card post">
@@ -333,12 +333,12 @@
           <p class="muted small">Algunas medidas simples ayudan a pasar el rato, pero el dolor dental casi siempre necesita revisión.</p>
           <details class="more">
             <summary>Leer nota</summary>
-            <p>Enjuágate con agua tibia, usa hilo dental con cuidado por si hay comida atrapada y evita alimentos muy fríos, muy calientes o duros del lado que duele.</p>
+            <p data-t="blog2_p1">Enjuágate con agua tibia, usa hilo dental con cuidado por si hay comida atrapada y evita alimentos muy fríos, muy calientes o duros del lado que duele.</p>
             <h4>No hagas esto</h4>
-            <p>No pongas aspirinas ni otros productos directamente sobre la encía: pueden lastimarla. No te automediques: pregunta a tu dentista o médico qué tomar.</p>
+            <p data-t="blog2_p2">No pongas aspirinas ni otros productos directamente sobre la encía: pueden lastimarla. No te automediques: pregunta a tu dentista o médico qué tomar.</p>
             <h4>Cuándo es urgente</h4>
-            <p>Si hay hinchazón en la cara, fiebre, sangrado que no para o el dolor no te deja dormir, pide una cita de urgencia el mismo día.</p>
-            <a class="btn btn-primary" href="#agenda">Pide una urgencia</a>
+            <p data-t="blog2_p3">Si hay hinchazón en la cara, fiebre, sangrado que no para o el dolor no te deja dormir, pide una cita de urgencia el mismo día.</p>
+            <a class="btn btn-primary" href="#agenda" data-t="blog_btn2">Pide una urgencia</a>
           </details>
         </article>
       </div>
@@ -350,16 +350,16 @@
     <div class="wrap grid g2" style="align-items:center">
       <div>
         <span class="eyebrow">Ubicación</span>
-        <h2>Visítanos en Querétaro</h2>
-        <p><strong>Av. Ejemplo 123, Col. Centro, Santiago de Querétaro, Qro.</strong><br><span class="small muted">Dirección ficticia de demostración.</span></p>
+        <h2 data-t="ubic_h2">Visítanos en Querétaro</h2>
+        <p><strong data-t="direccion">Av. Ejemplo 123, Col. Centro, Santiago de Querétaro, Qro.</strong><br><span class="small muted">Dirección ficticia de demostración.</span></p>
         <ul class="hours">
-          <li><span>Lunes a viernes</span><strong>9:00 a 19:00</strong></li>
-          <li><span>Sábado</span><strong>9:00 a 14:00</strong></li>
+          <li><span>Lunes a viernes</span><strong data-t="h_sem">9:00 a 19:00</strong></li>
+          <li><span>Sábado</span><strong data-t="h_sab">9:00 a 14:00</strong></li>
           <li><span>Domingo</span><strong>Cerrado</strong></li>
-          <li><span>Teléfono</span><strong>442 000 0000</strong></li>
+          <li><span>Teléfono</span><strong data-t="tel">442 000 0000</strong></li>
           <li><span>Correo</span><strong>demo@ejemplo.com</strong></li>
         </ul>
-        <p class="small muted" style="margin-top:12px">Estacionamiento en la calle · Consultorio en planta baja.</p>
+        <p class="small muted" style="margin-top:12px" data-t="ubic_extra">Estacionamiento en la calle · Consultorio en planta baja.</p>
       </div>
       <div class="map" role="img" aria-label="Mapa ilustrativo de la ubicación ficticia del consultorio">
         <svg viewBox="0 0 480 320">
@@ -387,7 +387,7 @@
 
 <footer class="site-foot">
   <div class="wrap">
-    <div><strong style="color:#fff">Sonrisa Querétaro</strong> · Consultorio dental ficticio · Av. Ejemplo 123, Querétaro · 442 000 0000 · demo@ejemplo.com</div>
+    <div data-t="pie"><strong style="color:#fff">Sonrisa Querétaro</strong> · Consultorio dental ficticio · Av. Ejemplo 123, Querétaro · 442 000 0000 · demo@ejemplo.com</div>
     <div class="made-by">
       <span>Sitio de demostración - Umarti Profesionales. Todos los datos son ficticios.</span>
       <span>Hecho por Umarti Digital · <a href="https://umartidigital.com" rel="noopener">umartidigital.com</a></span>
@@ -397,9 +397,9 @@
 
 <div class="wa-float">
   <div class="wa-menu" id="wa-menu" role="dialog" aria-label="Escribir por WhatsApp">
-    <header><strong>Sonrisa Querétaro</strong>Normalmente responde en minutos</header>
+    <header><strong data-clinica>Sonrisa Querétaro</strong>Normalmente responde en minutos</header>
     <div class="opts">
-      <button class="opt" type="button" data-wa="Hola, quiero agendar una cita.">Quiero agendar</button>
+      <button class="opt" type="button" data-wa="Hola, quiero agendar una cita." data-ta="data-wa:wa_msg1" data-t="wa_agendar">Quiero agendar</button>
       <button class="opt" type="button" data-wa="Hola, tengo una consulta.">Tengo una consulta</button>
       <button class="opt" type="button" data-wa="Hola, tengo una urgencia dental.">Tengo una urgencia</button>
     </div>
@@ -412,6 +412,7 @@
 
 <div class="toast" id="toast" role="status"></div>
 
+<script src="assets/pais.js"></script>
 <script src="assets/sitio.js"></script>
 </body>
 </html>

@@ -113,12 +113,15 @@ PAGES = [
          h1="Conversemos", crumb="Contacto",
          lead="Cuéntame dónde está hoy tu operación. Sin compromiso."),
     dict(path="/ecosistema-digital/", file="ecosistema-digital.html", nav="servicios", parent="servicios", form=True,
-         title="Ecosistema Digital: sitio web, turnos, agente con IA y CRM para tu rubro | Umarti Digital",
-         description="Sitios prediseñados por rubro con dominio, agenda de turnos, agente de atención con IA, CRM, cursos, blog y herramientas. Para odontología, estudios contables, salud, comercios y pymes.",
-         head_logo="/assets/img/umarti-ecosistema-dark",
-         hero_img=("/assets/img/ecosistema/hero-ecosistema", 1100, 663, "Sitio web de una clínica en una computadora y un agente de atención con IA en el celular"),
-         h1="Cuenta con la estructura digital que soñaste",
-         lead="Tu sitio prediseñado para tu rubro, con dominio, agenda, agente con IA, CRM y herramientas: todo lo digital de tu negocio en un solo ecosistema.",
+         title="Umarti Profesionales: sitio web, agenda de turnos y WhatsApp para profesionales | Umarti Digital",
+         og_title="Umarti Profesionales: tu consulta en línea | Umarti Digital",
+         description="Ecosistema Digital para profesionales: sitio de tu rubro, agenda de turnos con recordatorios, botón de WhatsApp y panel de seguimiento. Para dentistas, nutricionistas, psicólogos, fisioterapeutas y contadores. Mira la demo y los planes.",
+         head_logo="/assets/img/umarti-profesionales-dark", eco_head=True,
+         hero_img=("/assets/img/profesionales/hero-profesionales", 1100, 663, "Demo de Umarti Profesionales: sitio de un consultorio dental ficticio en la computadora y su agenda de turnos en el celular"),
+         hero_actions='<div class="landing-actions landing-actions--hero"><a class="btn" href="#presupuesto" data-demo-cta>Solicitar demo</a> '
+                      '<a class="btn btn--ghost-light" href="/demo/dental/" data-ver-demo target="_blank" rel="noopener">Ver demo</a></div>',
+         h1="Tu consulta en línea: sitio, turnos y seguimiento",
+         lead="Umarti Profesionales es el ecosistema digital para profesionales: el sitio de tu rubro, agenda de turnos con recordatorios, WhatsApp y un panel para seguir a tus pacientes o clientes. Listo en días.",
          crumb="Ecosistema Digital"),
     dict(path="/ecosistema-digital/odontologia/", file="ecosistema-odontologia.html", nav="servicios", parent="ecosistema", form=True,
          title="Sitio web para odontólogos y clínicas dentales con turnos en línea | Umarti Digital",
@@ -1184,7 +1187,7 @@ def page_header(page):
     trail = ' <span class="crumbs__sep" aria-hidden="true">/</span> '.join(parts)
     bg = page.get("hero_bg")
     cls = ' page-head--img' if bg else ''
-    if page.get("head_logo", "").endswith("ecosistema-dark"):
+    if page.get("head_logo", "").endswith("ecosistema-dark") or page.get("eco_head"):
         cls += ' page-head--eco'
     style = f' style="--hero-bg:url({bg})"' if bg else ''
     fig = page.get("hero_img")
@@ -1198,7 +1201,7 @@ def page_header(page):
       <div>
       <nav class="crumbs" aria-label="Ruta">{trail}</nav>
 {head_logo(page)}      <h1>{e(page["h1"])}</h1>
-      <p class="page-head__lead">{e(page["lead"])}</p>
+      <p class="page-head__lead">{e(page["lead"])}</p>{page.get("hero_actions", "")}
       </div>
       <picture class="page-head__fig"><source srcset="{src}.webp?v={v}" type="image/webp"><img src="{src}.jpg?v={v}" alt="{e(alt)}" width="{w}" height="{h}" fetchpriority="high"></picture>
     </div>

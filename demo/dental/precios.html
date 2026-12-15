@@ -16,7 +16,7 @@
 
 <div class="demo-bar" role="note">
   <div class="wrap">
-    <span><strong>Sitio de demostración - Umarti Profesionales.</strong> Mira cómo quedaría el tuyo.</span>
+    <span><strong>Sitio de demostración - Umarti Profesionales.</strong> <span data-t="pr_bar">Mira cómo quedaría el tuyo.</span></span>
     <nav aria-label="Navegación de la demo">
       <a href="index.html">Sitio (plan Profesional)</a>
       <a href="panel.html">Panel (plan Integral)</a>
@@ -32,9 +32,9 @@
       <h1 style="max-width:780px;margin:0 auto .4em">Tu consulta en línea: sitio, agenda y seguimiento de pacientes.</h1>
       <p class="lead" style="margin:0 auto 26px">Para profesionales independientes: odontólogos, psicólogos, nutricionistas, contadores, abogados. Sitios prediseñados para tu rubro, listos en días.</p>
       <div class="country" role="group" aria-label="País para ver los precios">
-        <button type="button" data-c="MX" aria-pressed="false">México (MXN)</button>
-        <button type="button" data-c="AR" aria-pressed="false">Argentina (ARS)</button>
-        <button type="button" data-c="US" aria-pressed="false">Otro país (USD)</button>
+        <button type="button" data-c="mx" aria-pressed="false">México (MXN)</button>
+        <button type="button" data-c="ar" aria-pressed="false">Argentina (ARS)</button>
+        <button type="button" data-c="latam" aria-pressed="false">Otro país (USD)</button>
       </div>
       <p class="small muted" id="detected" style="margin-top:10px"></p>
     </div>
@@ -88,9 +88,9 @@
       </div>
 
       <div class="terms">
-        <div class="term launch"><strong>Oferta de lanzamiento</strong>50 % de descuento en el alta para los primeros 5 clientes, a cambio de un testimonio y permiso para mostrar tu sitio.</div>
+        <div class="term launch"><strong>Oferta de lanzamiento</strong><span data-t="pr_launch">50 % de descuento en el alta para los primeros 5 clientes, a cambio de un testimonio y permiso para mostrar tu sitio.</span></div>
         <div class="term"><strong>Permanencia mínima</strong>6 meses.</div>
-        <div class="term"><strong>Pago anual</strong>Pagas 10 meses y te regalamos 2.</div>
+        <div class="term"><strong>Pago anual</strong><span data-t="pr_anual">Pagas 10 meses y te regalamos 2.</span></div>
         <div class="term"><strong>Precios finales</strong>Sujetos a confirmación.</div>
       </div>
     </div>
@@ -98,9 +98,9 @@
 
   <section class="section-soft">
     <div class="wrap grid g3">
-      <div><span class="eyebrow">1 · Eliges tu plan</span><p>Nos cuentas tu especialidad, servicios y horarios en una llamada corta.</p></div>
+      <div><span class="eyebrow">1 · Eliges tu plan</span><p data-t="pr_paso1">Nos cuentas tu especialidad, servicios y horarios en una llamada corta.</p></div>
       <div><span class="eyebrow">2 · Lo armamos</span><p>Adaptamos el sitio de tu rubro con tus datos, fotos y textos.</p></div>
-      <div><span class="eyebrow">3 · Empiezas a recibir citas</span><p>Publicamos tu sitio y te mostramos cómo pedir cambios desde tu panel.</p></div>
+      <div><span class="eyebrow" data-t="pr_paso3_t">3 · Empiezas a recibir citas</span><p data-t="pr_paso3">Publicamos tu sitio y te mostramos cómo pedir cambios desde tu panel.</p></div>
     </div>
   </section>
 </main>
@@ -114,49 +114,38 @@
   </div>
 </footer>
 
+<script src="assets/pais.js"></script>
 <script>
 (function () {
   "use strict";
   // Precios aprobados (15/12/2026). alta = pago único de alta; mes = cuota mensual.
   var PRECIOS = {
-    MX: { esencial: [4490, 1790], profesional: [6290, 2690], integral: [8090, 3590] },
-    AR: { esencial: [315000, 125000], profesional: [430000, 180000], integral: [565000, 250000] },
-    US: { esencial: [250, 100], profesional: [350, 150], integral: [450, 200] }
+    mx: { esencial: [4490, 1790], profesional: [6290, 2690], integral: [8090, 3590] },
+    ar: { esencial: [315000, 125000], profesional: [430000, 180000], integral: [565000, 250000] },
+    latam: { esencial: [250, 100], profesional: [350, 150], integral: [450, 200] }
   };
   var MONEDA = {
-    MX: function (n) { return "$" + new Intl.NumberFormat("en-US").format(n) + " MXN"; },
-    AR: function (n) { return "$" + new Intl.NumberFormat("es-AR").format(n) + " ARS"; },
-    US: function (n) { return "USD " + new Intl.NumberFormat("en-US").format(n); }
+    mx: function (n) { return "$" + new Intl.NumberFormat("en-US").format(n) + " MXN"; },
+    ar: function (n) { return "$" + new Intl.NumberFormat("es-AR").format(n) + " ARS"; },
+    latam: function (n) { return "USD " + new Intl.NumberFormat("en-US").format(n); }
   };
-  var NOMBRE = { MX: "México", AR: "Argentina", US: "otro país" };
+  // El país lo resuelve assets/pais.js (?pais= o zona horaria).
+  var PAIS = window.DEMO_PAIS, c = PAIS.codigo;
 
-  function detectar() {
-    var tz = "";
-    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
-    var mx = ["America/Mexico_City", "America/Monterrey", "America/Merida", "America/Cancun", "America/Chihuahua",
-      "America/Ciudad_Juarez", "America/Hermosillo", "America/Mazatlan", "America/Matamoros", "America/Ojinaga",
-      "America/Tijuana", "America/Bahia_Banderas", "Mexico/General", "Mexico/BajaNorte", "Mexico/BajaSur"];
-    if (mx.indexOf(tz) > -1) return { c: "MX", tz: tz };
-    if (tz.indexOf("America/Argentina/") === 0 || tz === "America/Buenos_Aires" || tz === "America/Cordoba" || tz === "America/Mendoza" || tz === "America/Catamarca" || tz === "America/Jujuy") return { c: "AR", tz: tz };
-    return { c: "US", tz: tz };
-  }
-
-  function pintar(c) {
-    document.querySelectorAll(".country button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.c === c)); });
-    document.querySelectorAll("[data-plan]").forEach(function (el) {
-      var p = PRECIOS[c][el.dataset.plan], f = MONEDA[c];
-      if (el.dataset.k === "mes") el.innerHTML = f(p[1]) + " <small>/ mes</small>";
-      else el.textContent = "+ " + f(p[0]) + " de alta (pago único)";
-    });
-  }
-
-  var d = detectar();
-  pintar(d.c);
-  document.getElementById("detected").textContent = "Mostramos precios para " + NOMBRE[d.c] + " según tu zona horaria. Puedes cambiarlo arriba.";
+  document.querySelectorAll(".country button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.c === c)); });
+  document.querySelectorAll("[data-plan]").forEach(function (el) {
+    var p = PRECIOS[c][el.dataset.plan], f = MONEDA[c];
+    if (el.dataset.k === "mes") el.innerHTML = f(p[1]) + " <small>/ mes</small>";
+    else el.textContent = "+ " + f(p[0]) + " de alta (pago único)";
+  });
+  var vos = c === "ar";
+  document.getElementById("detected").textContent = PAIS.porUrl
+    ? "Precios para " + PAIS.cfg.nombre + "."
+    : "Mostramos precios para " + PAIS.cfg.nombre + " según tu zona horaria. " + (vos ? "Podés" : "Puedes") + " cambiarlo arriba.";
+  // Cambiar de país recarga la página con ?pais= (así cambian también los textos y los enlaces de la demo).
   document.querySelectorAll(".country button").forEach(function (b) {
     b.addEventListener("click", function () {
-      pintar(b.dataset.c);
-      document.getElementById("detected").textContent = "Precios para " + NOMBRE[b.dataset.c] + ".";
+      if (b.dataset.c !== c) location.href = PAIS.url("precios.html", b.dataset.c);
     });
   });
 })();

@@ -92,11 +92,12 @@ if ($interesRaw === 'newsletter') {
              : ($interesRaw === 'digitalizacion' ? 'Propuesta de digitalización optimizada'
              : ($interesRaw === 'profesionales' ? 'Propuesta Umarti Profesionales'
              : ($interesRaw === 'ecosistema-digital' ? 'Propuesta Ecosistema Digital'
+             : ($interesRaw === 'demo-profesionales' ? 'Solicitar demo Umarti Profesionales'
              : ($interesRaw === 'expansion' ? 'Reunión LATAM Market Expansion'
              : ($interesRaw === 'soluciones' ? 'Diagnóstico con partners especializados'
              : ($interesRaw === 'diag-auto' ? 'Diagnóstico de procesos comerciales (automotriz)'
              : ($interesRaw === 'diag-inmo' ? 'Diagnóstico de captación y seguimiento (inmobiliaria)'
-             : ($interesRaw === 'diag-pymes' ? 'Diagnóstico de digitalización (pyme)' : 'Agendar una llamada de 20 minutos')))))))));
+             : ($interesRaw === 'diag-pymes' ? 'Diagnóstico de digitalización (pyme)' : 'Agendar una llamada de 20 minutos'))))))))));
     $mensaje  = mb_substr(trim((string)($_POST['mensaje'] ?? '')), 0, 3000);
     if ($interesRaw === 'expansion') {
         $extra = "Sitio web: " . $limpiar($_POST['web'] ?? '') . "\nMercado objetivo: " . $limpiar($_POST['mercado'] ?? '')
@@ -105,6 +106,10 @@ if ($interesRaw === 'newsletter') {
     }
     if ($interesRaw === 'soluciones') {
         $mensaje = "Industria: " . $limpiar($_POST['industria'] ?? '') . "\nQuiere resolver: " . $limpiar($_POST['necesidad'] ?? '') . "\n\n" . $mensaje;
+    }
+    if ($interesRaw === 'demo-profesionales') {
+        $plan = $limpiar($_POST['plan'] ?? '', 40);
+        $mensaje = "Plan que le interesa: " . ($plan !== '' ? $plan : 'todavía no sabe') . "\n\n" . $mensaje;
     }
     if ($nombre === '' || $empresa === '' || !$email) volver(false);
     $asunto = "Nuevo contacto desde umartidigital.com: $empresa ($pais) - $interes";
