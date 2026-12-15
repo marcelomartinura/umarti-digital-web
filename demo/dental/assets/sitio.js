@@ -1,4 +1,4 @@
-/* Demo Umarti Profesionales · sitio del consultorio ficticio
+/* Demo Umarti Ecosistema Digital · sitio del consultorio ficticio
    Menú móvil, WhatsApp simulado, agenda simulada (luego Cal.com) y herramientas. */
 (function () {
   "use strict";

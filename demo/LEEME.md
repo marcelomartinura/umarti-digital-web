@@ -1,4 +1,4 @@
-# Acceso a la demo de Umarti Profesionales
+# Acceso a la demo de Umarti Ecosistema Digital
 
 La demo (`/demo/dental/`) solo se ve con un acceso que autoriza Marcelo.
 

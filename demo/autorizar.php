@@ -48,8 +48,8 @@ $link = demo_base() . '/demo/entrar.php?t=' . $acceso;
 $primer = trim(explode(' ', trim($nombre))[0] ?? '');
 $vos = ($d['p'] ?? '') === 'ar';   // voseo según el país de quien pidió, no el de la demo elegida
 $cuerpo = "Hola" . ($primer !== '' ? " $primer" : '') . ",\n\n"
-        . ($vos ? "Gracias por tu interés en Umarti Profesionales. Ya podés entrar a la demo en línea con este link personal:\n\n"
-                : "Gracias por tu interés en Umarti Profesionales. Ya puedes entrar a la demo en línea con este link personal:\n\n")
+        . ($vos ? "Gracias por tu interés en Umarti Ecosistema Digital. Ya podés entrar a la demo en línea con este link personal:\n\n"
+                : "Gracias por tu interés en Umarti Ecosistema Digital. Ya puedes entrar a la demo en línea con este link personal:\n\n")
         . "$link\n\n"
         . "La demo es un ejemplo de un consultorio de odontología, con datos ficticios: el sitio, la agenda de turnos, el panel de seguimiento y los planes. "
         . "Lo adaptamos a tu profesión" . ($rubro !== '' ? " ($rubro)" : '')
@@ -57,10 +57,10 @@ $cuerpo = "Hola" . ($primer !== '' ? " $primer" : '') . ",\n\n"
         . ($vos ? "Si querés, la recorremos juntos en una llamada corta y te mostramos cómo quedaría la tuya. Respondé este correo y coordinamos.\n\n"
                 : "Si quieres, la recorremos juntos en una llamada corta y te mostramos cómo quedaría la tuya. Responde este correo y coordinamos.\n\n")
         . "El link es personal y vence en " . DEMO_DIAS_LINK . " días.\n\nUn saludo,\nMarcelo\nUmarti Digital\nhttps://www.umartidigital.com/ecosistema-digital/\n";
-$ok = demo_mail($email, 'Tu acceso a la demo de Umarti Profesionales', $cuerpo, DEMO_RESPONDER);
+$ok = demo_mail($email, 'Tu acceso a la demo de Umarti Ecosistema Digital', $cuerpo, DEMO_RESPONDER);
 if (!$ok) error_log('umarti: no se pudo enviar el acceso a la demo a ' . $email . ' (el link quedó en pantalla para mandarlo a mano)');
 
-$msgWa = "Hola" . ($primer !== '' ? " $primer" : '') . ", " . ($vos ? "te paso tu acceso a la demo de Umarti Profesionales (es un ejemplo de odontología que adaptamos a tu profesión): " : "te comparto tu acceso a la demo de Umarti Profesionales (es un ejemplo de odontología que adaptamos a tu profesión): ") . $link;
+$msgWa = "Hola" . ($primer !== '' ? " $primer" : '') . ", " . ($vos ? "te paso tu acceso a la demo de Umarti Ecosistema Digital (es un ejemplo de odontología que adaptamos a tu profesión): " : "te comparto tu acceso a la demo de Umarti Ecosistema Digital (es un ejemplo de odontología que adaptamos a tu profesión): ") . $link;
 $numero = preg_replace('/\D/', '', $tel);
 $wa = 'https://wa.me/' . ($numero !== '' ? $numero : '') . '?text=' . rawurlencode($msgWa);
 

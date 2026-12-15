@@ -1,5 +1,5 @@
 <?php
-// Funciones del acceso a la demo de Umarti Profesionales: secreto, tokens firmados y correo.
+// Funciones del acceso a la demo de Umarti Ecosistema Digital: secreto, tokens firmados y correo.
 // La usan contact.php y demo/{autorizar,entrar,ver}.php. No se abre directo (ver .htaccess).
 if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) { http_response_code(404); exit; }
 
@@ -123,7 +123,7 @@ function demo_pagina($titulo, $html) {
        . '<meta name="robots" content="noindex, nofollow"><title>' . demo_e($titulo) . ' | Umarti Digital</title>'
        . '<link rel="stylesheet" href="/assets/css/styles.css"><link rel="icon" href="/favicon.png">'
        . '</head><body class="page-inner"><main class="demo-admin"><div class="demo-admin__card">'
-       . '<p class="eyebrow eyebrow--dark">Umarti Profesionales · demo</p>'
+       . '<p class="eyebrow eyebrow--dark">Umarti Ecosistema Digital · demo</p>'
        . $html . '</div></main></body></html>';
     exit;
 }

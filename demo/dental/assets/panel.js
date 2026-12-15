@@ -1,4 +1,4 @@
-/* Demo Umarti Profesionales · panel de seguimiento con datos ficticios.
+/* Demo Umarti Ecosistema Digital · panel de seguimiento con datos ficticios.
    Las fechas se calculan a partir de hoy para que la demo siempre se vea actual. */
 (function () {
   "use strict";

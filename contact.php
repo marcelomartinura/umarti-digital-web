@@ -81,7 +81,7 @@ if ($esDemo) {
 }
 
 if ($interesRaw === 'acceso-demo') {
-    // Solicitud de acceso a la demo en línea de Umarti Profesionales. No entra al enviar:
+    // Solicitud de acceso a la demo en línea de Umarti Ecosistema Digital. No entra al enviar:
     // Marcelo recibe el lead con un link firmado "Autorizar acceso" (demo/autorizar.php)
     // y el visitante recibe su link personal cuando él lo autoriza.
     require __DIR__ . '/demo/lib.php';
@@ -107,7 +107,7 @@ if ($interesRaw === 'acceso-demo') {
                . "Responde a esta persona a mano.\n";
     }
     $asunto = "Solicitud de acceso a la demo: $nombre ($rubro, $paisTxt)";
-    $cuerpo = "Pidió acceso a la demo en línea de Umarti Profesionales\n\n"
+    $cuerpo = "Pidió acceso a la demo en línea de Umarti Ecosistema Digital\n\n"
             . "Nombre: $nombre\nEmail: $email\nWhatsApp: $telefono\nProfesión o rubro: $rubro\nPaís: $paisTxt\n"
             . "Qué le gustaría ver o resolver: " . ($mensaje !== '' ? $mensaje : '(no completó)') . "\n"
             . "Aceptó el aviso de privacidad: sí\nFecha: " . date('Y-m-d H:i:s T') . "\n\n" . $links;
@@ -136,9 +136,9 @@ if ($interesRaw === 'newsletter') {
     $interes  = $interesRaw === 'presentacion' ? 'Recibir la presentación comercial'
              : ($interesRaw === 'presencia' ? 'Presupuesto de presencia digital'
              : ($interesRaw === 'digitalizacion' ? 'Propuesta de digitalización optimizada'
-             : ($interesRaw === 'profesionales' ? 'Propuesta Umarti Profesionales'
+             : ($interesRaw === 'profesionales' ? 'Propuesta Umarti Ecosistema Digital'
              : ($interesRaw === 'ecosistema-digital' ? 'Propuesta Ecosistema Digital'
-             : ($interesRaw === 'demo-profesionales' ? 'Solicitar demo Umarti Profesionales'
+             : ($interesRaw === 'demo-profesionales' ? 'Solicitar demo Umarti Ecosistema Digital'
              : ($interesRaw === 'expansion' ? 'Reunión LATAM Market Expansion'
              : ($interesRaw === 'soluciones' ? 'Diagnóstico con partners especializados'
              : ($interesRaw === 'diag-auto' ? 'Diagnóstico de procesos comerciales (automotriz)'
