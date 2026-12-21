@@ -112,7 +112,7 @@
         pr_paso3_t: "3 · Empezás a recibir turnos",
         pr_paso3: "Publicamos tu sitio y te mostramos cómo pedir cambios desde tu panel.",
         pr_anual: "Pagás 10 meses y te regalamos 2.",
-        pr_launch: "50 % de descuento en el abono mensual de todos los planes."
+        pr_launch: "50 % de descuento en el abono mensual durante el primer año, en todos los planes."
       }
     },
 

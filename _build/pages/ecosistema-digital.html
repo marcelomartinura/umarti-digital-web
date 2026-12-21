@@ -130,7 +130,7 @@
           <h3>Esencial</h3>
           <p class="plan-card__desc">Tu página profesional, lista en días.</p>
           <ul class="ticks plan-card__list"><li>Sitio prediseñado de tu rubro</li><li>Dominio y alojamiento</li><li>Panel para pedir cambios</li><li>Herramientas de tu rubro</li></ul>
-          <p class="plan-card__price" data-plan="esencial"><span>Alta USD 250</span> <s>USD 100</s> USD 50 por mes</p>
+          <p class="plan-card__price" data-plan="esencial"><span>Alta USD 250</span> <s>USD 100</s> USD 50 por mes el primer año</p>
           <a class="btn btn--ghost" href="#presupuesto" data-demo-cta data-plan-cta="Esencial">Solicitar demo</a>
         </article>
         <article class="plan-card plan-card--top">
@@ -138,7 +138,7 @@
           <h3>Profesional <small class="pro-rec">Recomendado</small></h3>
           <p class="plan-card__desc">Tu sitio atiende y agenda por ti.</p>
           <ul class="ticks plan-card__list"><li>Todo lo de Esencial</li><li>Agenda de turnos con recordatorios</li><li>Botón de WhatsApp</li><li>1 nota mensual en tu blog</li><li>Landing page para campañas</li></ul>
-          <p class="plan-card__price" data-plan="profesional"><span>Alta USD 350</span> <s>USD 150</s> USD 75 por mes</p>
+          <p class="plan-card__price" data-plan="profesional"><span>Alta USD 350</span> <s>USD 150</s> USD 75 por mes el primer año</p>
           <a class="btn" href="#presupuesto" data-demo-cta data-plan-cta="Profesional">Solicitar demo</a>
         </article>
         <article class="plan-card">
@@ -146,12 +146,12 @@
           <h3>Integral</h3>
           <p class="plan-card__desc">Tu negocio digital completo, con seguimiento.</p>
           <ul class="ticks plan-card__list"><li>Todo lo de Profesional</li><li>Panel de seguimiento de pacientes o clientes</li><li>Revisión mensual de resultados</li><li>Gestión de tu perfil de Google</li><li>2 notas por mes en tu blog</li></ul>
-          <p class="plan-card__price" data-plan="integral"><span>Alta USD 450</span> <s>USD 200</s> USD 100 por mes</p>
+          <p class="plan-card__price" data-plan="integral"><span>Alta USD 450</span> <s>USD 200</s> USD 100 por mes el primer año</p>
           <a class="btn btn--ghost" href="#presupuesto" data-demo-cta data-plan-cta="Integral">Solicitar demo</a>
         </article>
       </div>
       <div class="pro-terms">
-        <div class="pro-terms__launch"><strong>Oferta de lanzamiento</strong>50 % de descuento en el abono mensual de todos los planes.</div>
+        <div class="pro-terms__launch"><strong>Oferta de lanzamiento</strong>50 % de descuento en el abono mensual durante el primer año, en todos los planes.</div>
         <div><strong>Permanencia mínima</strong>6 meses.</div>
         <div><strong>Pago anual</strong>Pagas 10 meses y te regalamos 2.</div>
         <div><strong>Precios finales</strong>Sujetos a confirmación.</div>
@@ -169,8 +169,8 @@
         <article class="plan-card plan-card--top">
           <h3>Sitio web estándar</h3>
           <p class="plan-card__desc">Todo lo que tu negocio necesita para estar en internet.</p>
-          <ul class="ticks plan-card__list"><li>Diseño con tu marca, pensado para el celular</li><li>Inicio, servicios o productos, quiénes somos y contacto</li><li>Botón de WhatsApp y formulario de contacto</li><li>Ubicación en el mapa y enlaces a tus redes</li></ul>
-          <p class="plan-card__price" data-negocio><span>Pago único</span> USD 250</p>
+          <ul class="ticks plan-card__list"><li>Diseño con tu marca, pensado para el celular</li><li>Inicio, servicios o productos, quiénes somos y contacto</li><li>Botón de WhatsApp y formulario de contacto</li><li>Ubicación en el mapa y enlaces a tus redes</li><li>Dominio y alojamiento incluidos</li></ul>
+          <p class="plan-card__price" data-negocio><span>Precio de lanzamiento · pago único</span> <s>USD 400</s> USD 250</p>
           <a class="btn" href="#presupuesto" data-plan-cta="Sitio web estándar (negocios)">Quiero mi sitio</a>
         </article>
         <article class="plan-card">
@@ -257,8 +257,8 @@
     };
     // Oferta de lanzamiento: 50 % de descuento en el abono mensual (se muestra el precio tachado).
     var DESCUENTO_MES = 0.5;
-    // Comercios y negocios: sitio web estándar, pago único (USD 250 y su equivalente por país).
-    var NEGOCIO = { mx: 4490, ar: 315000, latam: 250 };
+    // Comercios y negocios: sitio web estándar, pago único. [precio de lista, precio de lanzamiento]
+    var NEGOCIO = { mx: [7190, 4490], ar: [504000, 315000], latam: [400, 250] };
     var FMT = {
       mx: function (n) { return "$" + new Intl.NumberFormat("en-US").format(n) + " MXN"; },
       ar: function (n) { return "$" + new Intl.NumberFormat("es-AR").format(n) + " ARS"; },
@@ -283,10 +283,10 @@
       document.querySelectorAll("[data-plan]").forEach(function (el) {
         var p = PRECIOS[c][el.getAttribute("data-plan")];
         var mes = Math.round(p[1] * (1 - DESCUENTO_MES));
-        el.innerHTML = "<span>Alta " + FMT[c](p[0]) + "</span> <s>" + FMT[c](p[1]) + "</s> " + FMT[c](mes) + " por mes";
+        el.innerHTML = "<span>Alta " + FMT[c](p[0]) + "</span> <s>" + FMT[c](p[1]) + "</s> " + FMT[c](mes) + " por mes el primer año";
       });
       document.querySelectorAll("[data-negocio]").forEach(function (el) {
-        el.innerHTML = "<span>Pago único</span> " + FMT[c](NEGOCIO[c]);
+        el.innerHTML = "<span>Precio de lanzamiento · pago único</span> <s>" + FMT[c](NEGOCIO[c][0]) + "</s> " + FMT[c](NEGOCIO[c][1]);
       });
       document.getElementById("pro-pais-nota").textContent = NOTA[c] + (auto ? " Detectado por tu zona horaria." : "");
       document.getElementById("pro-pais-form").value = FORM[c];
