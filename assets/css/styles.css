@@ -1224,3 +1224,4 @@ a.eco-cliente .eco-cliente__link::after { content: " →"; }
 .eco-negocio .plan-card { background: var(--white); }
 .eco-negocio .plan-card.plan-card--top { background: var(--ink); }
 @media (max-width: 700px) { .eco-negocio { grid-template-columns: 1fr; } }
+.eco-negocio__nota { margin: -2px 0 14px; font-size: .86rem; color: #C9D6DC; }

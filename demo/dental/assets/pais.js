@@ -111,7 +111,7 @@
         pr_paso2: "Adaptamos el sitio de tu rubro con tus datos, fotos y textos.",
         pr_paso3_t: "3 · Empezás a recibir turnos",
         pr_paso3: "Publicamos tu sitio y te mostramos cómo pedir cambios desde tu panel.",
-        pr_anual: "Pagás 10 meses y te regalamos 2.",
+        pr_anual: "El 31 de marzo de 2027, para quienes contraten hasta esa fecha.",
         pr_launch: "50 % de descuento en el abono mensual durante el primer año, en todos los planes."
       }
     },
