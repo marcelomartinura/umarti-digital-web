@@ -91,7 +91,7 @@
       </div>
 
       <div class="terms">
-        <div class="term launch"><strong>Oferta de lanzamiento</strong><span data-t="pr_launch">50 % de descuento en el alta para los primeros 5 clientes, a cambio de un testimonio y permiso para mostrar tu sitio.</span></div>
+        <div class="term launch"><strong>Oferta de lanzamiento</strong><span data-t="pr_launch">50 % de descuento en el abono mensual de todos los planes.</span></div>
         <div class="term"><strong>Permanencia mínima</strong>6 meses.</div>
         <div class="term"><strong>Pago anual</strong><span data-t="pr_anual">Pagas 10 meses y te regalamos 2.</span></div>
         <div class="term"><strong>Precios finales</strong>Sujetos a confirmación.</div>
@@ -138,7 +138,8 @@
   document.querySelectorAll(".country button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.c === c)); });
   document.querySelectorAll("[data-plan]").forEach(function (el) {
     var p = PRECIOS[c][el.dataset.plan], f = MONEDA[c];
-    if (el.dataset.k === "mes") el.innerHTML = f(p[1]) + " <small>/ mes</small>";
+    // Oferta de lanzamiento: 50 % de descuento en el abono mensual, con el precio de lista tachado.
+    if (el.dataset.k === "mes") el.innerHTML = "<s>" + f(p[1]) + "</s> " + f(Math.round(p[1] / 2)) + " <small>/ mes</small>";
     else el.textContent = "+ " + f(p[0]) + " de alta (pago único)";
   });
   var vos = c === "ar";

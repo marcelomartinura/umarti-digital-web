@@ -1216,3 +1216,11 @@ a.eco-cliente .eco-cliente__link::after { content: " →"; }
 .demo-admin .form__legal { color: var(--slate); }
 .demo-admin__link { display: grid; gap: 6px; font-weight: 700; margin: 0 0 12px; }
 .demo-admin__link input { font: inherit; font-weight: 400; font-size: .85rem; padding: 10px 12px; border-radius: 10px; width: 100%; }
+/* Ecosistema Digital: precio mensual con descuento, plan gratis del directorio y bloque para negocios */
+.plan-card__price s { font-weight: 600; opacity: .55; margin-right: 4px; text-decoration-thickness: 2px; }
+.plan-card--free { border-style: dashed; }
+.plan-card--free .plan-card__num { background: var(--mist); color: var(--ink); }
+.eco-negocio { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 860px; }
+.eco-negocio .plan-card { background: var(--white); }
+.eco-negocio .plan-card.plan-card--top { background: var(--ink); }
+@media (max-width: 700px) { .eco-negocio { grid-template-columns: 1fr; } }

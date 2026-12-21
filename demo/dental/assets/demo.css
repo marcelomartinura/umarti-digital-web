@@ -314,3 +314,5 @@ section[id] { scroll-margin-top: 72px; }
 .demo-adapta__chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .demo-adapta__chips li { padding: 4px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: .85rem; font-weight: 600; color: var(--ink); }
 .demo-adapta--panel { margin: 0 0 20px; padding: 20px; border-radius: var(--radius); }
+
+.plan .amount s { display: block; font-size: 1rem; font-weight: 600; color: var(--ink-3); }
